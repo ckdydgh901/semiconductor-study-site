@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포토레지스트의 구성과 성질</title>
+<meta name="description" content="Resin·PAC·Solvent의 역할, 열·화학·광학적 성질">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-composition">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">PR 구성</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>포토레지스트의 구성과 성질</h1>
+      <p class="meta">Resin·PAC·Solvent의 역할, 열·화학·광학적 성질</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/photoresists_composition_properties.pdf" target="_blank" rel="noopener">MicroChemicals, Composition and Properties of AZ® and TI Photoresists</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 수치는 업체(AZ·TI resist) 기준이라 다른 제품과 다를 수 있고, 그래프에서 읽은 값은 대략값입니다.</div>
+    </header>
+<section><h2 id="s1">1. 무엇으로 이루어져 있나</h2>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:23%"><col style="width:40%"><col style="width:37%"></colgroup><thead><tr><th>성분</th><th>역할</th><th>예·비고</th></tr></thead><tbody><tr><td>Resin</td><td>패턴의 몸체. 식각·도금·implant·lift-off에서 아래를 보호</td><td>대부분의 positive·image reversal은 Novolac</td></tr><tr><td>PAC (DNQ)</td><td>노광 전후의 용해 속도를 바꿈</td><td>DNQ sulfonate 계열</td></tr><tr><td>Solvent</td><td>코팅할 수 있는 점도를 만듦</td><td>PGMEA 등</td></tr><tr><td>첨가제</td><td>산화 방지, 접착 촉진, 표면장력 조절</td><td>일부는 염료 첨가. 균일도를 눈으로 확인하기 위함</td></tr></tbody></table></div><figure class="fig-own"><svg viewBox="0 0 700 210" role="img" aria-label="액상 PR과 soft bake 후 막의 solvent 비율"><text x="0" y="18" text-anchor="start">① 병 안의 액상 PR</text><rect class="b2" x="0" y="28" width="455" height="38"/><rect class="b1" x="455" y="28" width="245" height="38"/><text class="inv" x="227" y="52" text-anchor="middle">Solvent 약 55~85 %</text><text class="inv" x="577" y="52" text-anchor="middle">고형분 (Resin, DNQ 등)</text><text x="0" y="112" text-anchor="start">② Spin coating + soft bake 후의 막</text><rect class="b2" x="0" y="122" width="28" height="38"/><rect class="b1" x="28" y="122" width="672" height="38"/><text class="inv" x="364" y="146" text-anchor="middle">고형분</text><text class="sm" x="0" y="182" text-anchor="start">Solvent 약 2~5 % 남음</text><text class="sm" x="0" y="204" text-anchor="start">막대 길이는 대표값 기준 (점도에 따라 달라짐)</text></svg><figcaption>Solvent는 대부분 빠지지만 전부는 아니다 (직접 그린 개략도)</figcaption></figure>
+<ul><li>감광성 없이 표면 전체를 보호하는 코팅용 제품(AZ 520D)도 있다.</li><li>PL 177, AZ 520D는 가시광을 흡수하는 염료를 넣어 도포 균일도와 결함을 눈으로 확인할 수 있게 한다. 이 염료는 감광성을 더하지 않는다.</li><li>Image reversal PR에는 reversal 과정에서 노광부를 현상액에 녹지 않게 하는 첨가제가 들어 있다.</li><li>PGMEA는 thinner·edge bead 제거용 AZ EBR Solvent로도 판매된다.</li></ul><p class="meta">원문 p.1~3</p>
+</section>
+<section><h2 id="s2">2. Resin</h2>
+<p>이론상 어떤 PR이든 거의 모든 공정에 쓸 수 있지만, 대부분은 특정 용도에 맞춰 resin을 최적화한다.</p>
+<p>Novolac은 phenol과 formaldehyde를 중합한 phenolic resin이다. 화학증폭형(CAR) 일부는 다른 resin을 쓴다.</p>
+<figure class="srcfig"><img src="images/fig38.png" width="520" height="250" alt="phenolic resin 구조식"><figcaption>Fig. 38. Phenolic resin(Novolac)의 구조식, 원문 p.1 (출처: MicroChemicals, Composition and Properties of AZ® and TI Photoresists)</figcaption></figure>
+<div class="table-wrap tbl c2"><table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>그림에서 볼 것</th><th>의미</th></tr></thead><tbody><tr><td>육각형 고리와 OH</td><td>Benzene ring마다 OH가 하나씩 붙은 phenol 단위</td></tr><tr><td>고리 사이의 연결</td><td>Methylene(–CH₂–) bridge</td></tr><tr><td>대괄호 [ ]</td><td>반복 단위. 반복 수가 곧 사슬 길이 → 2-1의 성질 차이로 이어짐</td></tr></tbody></table></div><h3 id="s2-1">2-1. 사슬 길이는 절충</h3>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:23%"><col style="width:40%"><col style="width:37%"></colgroup><thead><tr><th>사슬</th><th>좋아지는 점</th><th>손해 보는 점</th></tr></thead><tbody><tr><td>긴 사슬 위주</td><td>연화 온도가 높아 열에 덜 뭉개짐</td><td>현상 때 깎이는 속도가 느려짐 (노광부·비노광부 모두)</td></tr><tr><td>짧은 사슬 위주</td><td>기판 접착이 좋아짐 (습식 식각·도금)</td><td>연화 온도가 낮아짐</td></tr></tbody></table></div><p>제품은 용도에 맞게 길이가 다른 사슬을 섞는다.</p>
+<h3 id="s2-2">2-2. Negative PR의 경우</h3>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:23%"><col style="width:40%"><col style="width:37%"></colgroup><thead><tr><th>제품 예</th><th>구성</th><th>굳는 방식</th></tr></thead><tbody><tr><td>AZ nLOF 2000, AZ 15 nXT</td><td>Phenolic resin + melamine cross-linker</td><td>노광으로 carboxylic acid 생성 → 이후 bake에서 가교</td></tr><tr><td>AZ 125 nXT (초후막)</td><td>저분자 resin + acrylic monomer</td><td>노광 즉시 radical 중합 (bake 없이 현상 가능)</td></tr></tbody></table></div><h3 id="s2-3">2-3. Acrylic resin의 구조</h3>
+<figure class="srcfig"><img src="images/fig39.png" width="560" height="166" alt="acrylic resin 구조식"><figcaption>Fig. 39. Acrylic resin의 구조식, 원문 p.1 (출처: MicroChemicals, Composition and Properties of AZ® and TI Photoresists)</figcaption></figure>
+<ul><li>C–C 주사슬에 ester기가 반복해서 매달린 구조다. 그림의 O-C-O-R은 O=C–O–R (C=O 이중결합)이다.</li><li>R은 치환기를 나타내는 표시다.</li></ul><p class="meta">원문 p.1~2</p>
+</section>
+<section><h2 id="s3">3. 광반응과 용해 속도</h2>
+<p>PR이란 특정 파장에 노광되면(필요하면 이후 bake까지 거쳐) 화학적으로 변해, 노광부와 비노광부의 현상액 용해 속도가 달라지는 물질이다. 이 차이로 패턴 mask를 만든다.</p>
+<p>Positive PR의 DNQ는 대략 <b class="k">320~440 nm</b> 빛을 받으면 N₂를 내놓고 H₂O와 결합해 <b class="k">carboxylic acid</b>가 된다.</p>
+<figure class="srcfig"><img src="images/fig40.png" width="440" height="387" alt="DNQ 첨가와 노광에 따른 알칼리 용해도 변화"><figcaption>Fig. 40. DNQ를 넣으면 용해도가 낮아지고, 노광하면 크게 높아진다, 원문 p.2 (출처: MicroChemicals, Composition and Properties of AZ® and TI Photoresists)</figcaption></figure>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:32%"><col style="width:36%"><col style="width:32%"></colgroup><thead><tr><th>상태 (그림의 가로선)</th><th>용해 속도</th><th>이유</th></tr></thead><tbody><tr><td>Phenol resin만</td><td>기준</td><td>DNQ를 넣지 않은 상태</td></tr><tr><td>Resin + DNQ (노광 전)</td><td>기준보다 1~2자릿수 낮음</td><td>DNQ가 inhibitor로 작용</td></tr><tr><td>Resin + DNQ (노광 후)</td><td>3~4자릿수 증가. Resin만일 때보다 높음</td><td>DNQ → carboxylic acid</td></tr></tbody></table></div><p>그림의 선 높이는 비례가 아닌 개념도다.</p>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:23%"><col style="width:40%"><col style="width:37%"></colgroup><thead><tr><th>종류</th><th>노광 후 일어나는 일</th><th>현상 결과</th></tr></thead><tbody><tr><td>Positive</td><td>DNQ → carboxylic acid</td><td>노광부가 녹음</td></tr><tr><td>Image reversal</td><td>노광 → bake로 노광부의 carboxylic acid를 중화 → mask 없이 전면 노광(flood exposure)</td><td>처음에 빛을 안 받은 곳이 녹음</td></tr><tr><td>Negative (가교형)</td><td>산 또는 radical이 가교를 일으킴</td><td>노광부가 남음</td></tr></tbody></table></div><p class="meta">원문 p.2</p>
+</section>
+<section><h2 id="s4">4. Solvent</h2>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:26%"><col style="width:18%"><col style="width:56%"></colgroup><thead><tr><th>Solvent</th><th>끓는점</th><th>쓰는 곳</th></tr></thead><tbody><tr><td>PGMEA</td><td>148 °C</td><td>대부분의 AZ·TI PR. Thinner, edge bead 제거에도 사용</td></tr><tr><td>Butyl acetate</td><td>127 °C</td><td>일부 제품 (예: AZ 701 MiR)</td></tr><tr><td>Ethyl lactate</td><td>154 °C</td><td>일부 제품 (예: AZ 701 MiR, ECI 3000)</td></tr></tbody></table></div><ul><li>끓는점이 높아야 도포 중과 그 직후까지 점도가 낮게 유지된다. 그동안 막이 기판 전체에서 고른 두께로 얇아지고, μm~mm 규모의 불균일이 평탄해진다.</li><li>병이 열려 있거나 도포하는 동안 빨리 마르지 않아 재현성과 안전에도 유리하다.</li><li>액상에서는 약 55~85 %, soft bake 후 막에는 약 2~5 % 남는다.</li></ul><div class="table-wrap tbl c3"><table><colgroup><col style="width:23%"><col style="width:40%"><col style="width:37%"></colgroup><thead><tr><th>코팅 방식</th><th>Solvent 구성</th><th>이유</th></tr></thead><tbody><tr><td>Spin</td><td>고비점 위주</td><td>균일한 두께</td></tr><tr><td>Spray</td><td>농도가 훨씬 높고, 저비점(acetone, MEK) + 고비점(PGMEA)</td><td>날아가는 중에 상당량 증발해 흘러내림을 막음. 비율로 모서리 덮임과 평탄도를 조절</td></tr><tr><td>Dip</td><td>저비점 + 고비점</td><td>세워 둔 기판에서 흘러내리지 않게 빨리 마르되, 몇 분은 퍼질 수 있어야 함</td></tr></tbody></table></div><ul><li>Spray용: 기판 요철 위에서 다시 흘러내리지 않게 상당량이 날아가는 동안 증발하되, 방울끼리 이어져 막이 되지 못할 만큼 말라 버리면 안 된다. 증발이 빠른 solvent가 우세하면 모서리 덮임이, 느린 solvent가 많으면 표면 평탄도가 좋아진다.</li><li>Dip용: 저비점 solvent가 초기 점도(곧 막 두께)를 정하고, 고비점 solvent가 균일화와 평탄화를 맡는다.</li></ul><p class="meta">원문 p.2~3</p>
+</section>
+<section><h2 id="s5">5. 열에 대한 성질</h2>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:23%"><col style="width:40%"><col style="width:37%"></colgroup><thead><tr><th>현상</th><th>대략의 온도</th><th>내용</th></tr></thead><tbody><tr><td>연화·reflow</td><td>100~110 °C 또는 130~135 °C (제품별)</td><td>가교 안 된 resin은 녹는점 없이 점점 물러짐. 사각 단면이 렌즈 모양으로</td></tr><tr><td>취성</td><td>약 130 °C부터</td><td>O₂와 반응해 갈색이 되고 균열 위험. 두꺼울수록 천천히 냉각</td></tr><tr><td>열가교</td><td>약 130 °C부터 (positive)</td><td>화학적 안정성 증가, 대신 벗기기 어려워짐</td></tr><tr><td>수축</td><td>온도가 오를수록</td><td>남은 solvent와 휘발 성분이 빠짐. 가교형 negative도 약간 변형 가능</td></tr></tbody></table></div><ul><li>연화 100~110 °C: AZ 1500, 4500, 4999, 9200, 40 XT, ECI 3000, PL 177</li><li>연화 130~135 °C: AZ 701 MiR, TI 35ESX</li><li>취성으로 생기는 균열은 대개 현미경으로만 보이지만, 막 두께를 관통하면 습식 식각·도금에서 결함이 된다. 온도가 높고 막이 두꺼울수록 천천히 냉각하고 조심해서 다룬다.</li></ul><ul><li>연화로 단면이 둥글어져도 구조가 기판에 닿은 접촉선은 대개 유지된다.</li><li>가교형 negative는 더 높은 온도를 거칠수록 가교도가 더 올라간다.</li></ul><p>가교된 PR(negative, 열가교된 positive)은 reflow가 없다. Positive는 deep UV 경화로 표면만 가교해 둥글어짐을 막을 수 있다.</p>
+<p class="meta">원문 p.3~4</p>
+</section>
+<section><h2 id="s6">6. 화학적 내성</h2>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:28%"><col style="width:24%"><col style="width:48%"></colgroup><thead><tr><th>환경</th><th>버티는가</th><th>비고</th></tr></thead><tbody><tr><td>일반 산 수용액,<br>진한 HCl, H₃PO₄, H₂SO₄, HF</td><td>대체로 충분</td><td>식각·도금에 사용 가능</td></tr><tr><td>HNO₃, H₂O₂ + H₂SO₄</td><td>공격받음</td><td>강한 산화성</td></tr><tr><td>HF 사용 시 주의</td><td>막은 버티지만</td><td>F⁻가 막을 통과해 기판을 식각 → 조기 박리 가능</td></tr><tr><td>알칼리</td><td>산보다 훨씬 약함</td><td>비노광 positive도 pH 약 9~10부터 녹기 시작. 0.5 % NaOH/KOH면 노광된 positive(와 비노광 negative)가 현상됨</td></tr><tr><td>KOH·TMAH Si 식각</td><td>mask로 사용 불가</td><td>SiO₂, Si₃N₄, Cr 같은 hard mask 필요</td></tr><tr><td>유기 용매</td><td>positive·IR은 대부분에 녹음</td><td>DUV 경화, hard bake, 가교형 negative로 일시적 개선</td></tr><tr><td>도금액</td><td>산성은 대체로 가능</td><td>알칼리성은 막을 공격하고 도금액을 오염</td></tr></tbody></table></div><ul><li>AZ 15 nXT, 125 nXT 같은 가교형 negative를 쓰면 약알칼리성 도금액에서도 PR mask를 사용할 수 있다.</li></ul><p>가교(140 °C 넘는 hard bake, 또는 가교형 negative)를 하면 알칼리 내성이 크게 좋아진다.</p>
+<p class="meta">원문 p.4</p>
+</section>
+<section><h2 id="s7">7. 건식 식각 내성</h2>
+<ul><li>Plasma에서의 안정성은 화학 구조에 좌우되므로 phenolic resin계 제품끼리는 비슷하다.</li><li>남은 solvent가 적을수록(충분한 soft bake) 더 안정하다.</li><li>Plasma에 O₂가 많을수록 PR이 빨리 깎인다. Profile을 기판으로 옮길 때 이용하기도 한다.</li><li>연화 온도가 중요한 선택 기준이다. 대부분의 positive는 100~110 °C 부근이라, 식각 온도를 낮추거나 negative를 쓰는 편이 효과적이다.</li></ul><p class="meta">원문 p.4~5</p>
+</section>
+<section><h2 id="s8">8. 광학 흡수와 점도</h2>
+<ul><li>흡수 영역은 단파장 가시광~근자외선이며, Hg lamp의 <b class="k">g(435 nm), h(405 nm), i(365 nm)</b> 선에 맞춰져 있다. 수 μm 두께의 막이 적갈색으로 보이는 이유다.</li><li>g선 흡수가 없는 제품(AZ 5214 E, 9260)과 i선 위주 제품(AZ 40 XT, nLOF 2000, 15 nXT, 125 nXT)이 있다.</li><li>화학증폭형이 아닌 positive·IR은 노광하면 약 300 nm까지 거의 투명해진다(bleaching). 그래서 두꺼운 막도 바닥까지 노광할 수 있다.</li></ul><figure class="srcfig"><img src="images/fig41.png" width="520" height="548" alt="제품별 노광 전 PR 막의 흡수 스펙트럼"><figcaption>Fig. 41. 노광 전 PR 막의 흡수 스펙트럼. PAC의 종류와 농도에 따라 다르다, 원문 p.5 (출처: MicroChemicals, Composition and Properties of AZ® and TI Photoresists)</figcaption></figure>
+<h3 id="s8-1">8-1. 그래프 읽는 법</h3>
+<ul><li>가로축은 파장, 세로축은 흡수 계수(1/μm). 높을수록 그 파장의 빛이 막에서 많이 흡수된다.</li><li>세로 점선은 i선(365 nm), h선(405 nm), g선(435 nm).</li><li><b class="k">노광 전</b> 막의 값이다. 노광하면 bleaching으로 흡수가 줄어든다.</li></ul><div class="table-wrap tbl c3"><table><colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup><thead><tr><th>제품</th><th>i선 / h선 / g선 흡수 계수 (1/μm)</th><th>눈에 띄는 점</th></tr></thead><tbody><tr><td>AZ 1512HS</td><td>1.25 / 1.07 / 0.69</td><td>세 파장 모두 흡수가 큼</td></tr><tr><td>AZ 6632</td><td>1.04 / 1.03 / 0.65</td><td>h선 흡수가 큼</td></tr><tr><td>AZ 1518</td><td>1.03 / 0.88 / 0.58</td><td>박막용 1500 계열</td></tr><tr><td>AZ 701MiR</td><td>0.72 / 0.93 / 0.57</td><td>h선 흡수가 i선보다 큼</td></tr><tr><td>AZ 4562</td><td>0.56 / 0.52 / 0.34</td><td>후막용, 흡수가 낮음</td></tr><tr><td>AZ 5214E</td><td>0.53 / 0.51 / 0.11</td><td>g선 흡수가 거의 없음</td></tr><tr><td>AZ 9260</td><td>0.39 / 0.40 / 0.05</td><td>g선 흡수가 거의 없음, 후막용</td></tr><tr><td>nLOF 2000</td><td>0.47 / 0.03 / 0.01</td><td>i선용 negative</td></tr></tbody></table></div><p>표의 값은 원문 PDF 그래프의 좌표를 읽은 것이다(오차 약 ±0.02).</p>
+<h3 id="s8-2">8-2. 점도</h3>
+<div class="table-wrap tbl c2"><table><colgroup><col style="width:60%"><col style="width:40%"></colgroup><thead><tr><th>PR 두께 구분</th><th>점도(상온, 대략)</th></tr></thead><tbody><tr><td>Dip·spray용 희석액</td><td>수 cSt</td></tr><tr><td>박막 (예: AZ 1505)</td><td>10 cSt 미만</td></tr><tr><td>후막 (예: AZ 9260, 고형분 40 % 초과)</td><td>약 500 cSt</td></tr><tr><td>초후막 (예: AZ 40 XT, 125 nXT)</td><td>약 5000 cSt</td></tr></tbody></table></div><p class="meta">원문 p.5</p>
+</section>
+
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

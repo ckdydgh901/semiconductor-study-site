@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin coating</title>
+<meta name="description" content="원리, 두께 조절, edge bead와 결함, 후막 도포">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-spin-coating">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">Spin coating</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Spin coating</h1>
+      <p class="meta">원리, 두께 조절, edge bead와 결함, 후막 도포</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/spin_coating_photoresist.pdf" target="_blank" rel="noopener">MicroChemicals, Spin-coating</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 수치는 업체(AZ·TI resist) 기준이라 다른 제품과 다를 수 있고, 그래프에서 읽은 값은 대략값입니다.</div>
+    </header>
+<section><h2 id="s1">1. 원리</h2>
+<p>Spin coating은 막의 균일도와 처리량(throughput)이 좋아, 기판에 PR을 입히는 방법 가운데 압도적으로 많이 쓰인다.</p>
+<p>보통 PR 수 mL를 기판에 dispense하고 수천 rpm으로 회전시킨다. 기판을 먼저 돌리면서 dispense하면 <b class="k">dynamic spin coating</b>, dispense한 직후에 돌리면 <b class="k">static spin coating</b>이다.</p>
+<p>원심력 때문에 PR이 퍼져 원하는 두께의 균일한 막이 되고, 남는 PR은 기판 가장자리 밖으로 날아간다(spin-off). 이와 동시에 solvent 일부가 증발한다. 그 결과 막이 더 얇아지는 것이 멈추고, 도포 뒤 wafer를 옮겨도 흘러내리지 않을 만큼 막이 안정해진다.</p>
+<figure class="srcfig"><img src="images/fig53.png" width="340" height="423" alt="회전하는 Si wafer에 PR을 dispense하는 모습"><figcaption>Fig. 53. 회전하는 기판에 dispense한 PR은 원심력으로 얇아지며, solvent 증발로 마르면 spin-off가 멈춘다, 원문 p.1 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<p class="meta">원문 p.1</p>
+</section>
+<section><h2 id="s2">2. 장점과 한계</h2>
+<h3 id="s2-1">2-1. 장점</h3>
+<ul><li>도포 자체는 보통 10~20초면 끝난다. Dispense와 wafer 이송을 합쳐도 1분이 안 되는 짧은 cycle time이라 양산 요구에 맞는다.</li><li>막이 매우 매끄럽고, 두께를 아주 정확하고 재현성 있게 조절할 수 있다.</li><li>두께 균일도가 매우 좋다. 다만 이는 원형 기판(wafer)일 때의 이야기다.</li></ul><h3 id="s2-2">2-2. 한계</h3>
+<ul><li><b class="k">사각 기판, 그리고 원형 기판이라도 후막</b>: 가장자리와 특히 모서리에서 생기는 공기 난류가 PR 건조를 앞당긴다. 그러면 그 부분의 PR이 날아가지 못해 기판 가장자리 근처에 PR이 벽처럼 남는다.</li><li><b class="k">요철(textured) 기판</b>: 두께 균일도가 나빠진다. 구조의 모서리에서는 PR이 밀려나고, 홈이나 구멍에는 의도치 않게 다른 두께로 쌓인다.</li><li>Dispense한 PR 대부분이 날아가므로 PR 이용률(yield)은 보통 수 %에 불과하다. 반도체 제조에서는 대개 작은 문제이고, 저가 제품에서만 중요한 비용 요인이 된다.</li></ul><p class="meta">원문 p.1</p>
+</section>
+<section><h2 id="s3">3. 막 두께를 정하는 요인</h2>
+<h3 id="s3-1">3-1. Spin speed</h3>
+<p>PR이 말라서 spin-off가 멈출 때까지 돌리는 일반적인 경우, 두께는 좋은 근사로 <b class="k">spin speed의 제곱근에 반비례</b>한다. Spin speed를 2배로 하면 두께는 약 1.4분의 1로 줄어든다. 따라서 PR 하나로 얻을 수 있는 두께에는 일정한 범위가 있고, 그 범위 안에서는 rpm을 바꿔 두께를 맞춘다.</p>
+<figure class="srcfig"><img src="images/fig54.png" width="420" height="418" alt="spin speed에 따른 상대 막 두께"><figcaption>Fig. 54. 임의의 PR에서 spin speed에 따른 두께 (4000 rpm에서 1로 정규화한 임의 단위), 원문 p.2 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<div class="table-wrap tbl c2"><table><colgroup><col style="width:40%"><col style="width:60%"></colgroup><thead><tr><th>Spin speed</th><th>상대 두께 (4000 rpm = 1)</th></tr></thead><tbody><tr><td>1000 rpm</td><td>약 2.0</td></tr><tr><td>2000 rpm</td><td>약 1.4</td></tr><tr><td>4000 rpm</td><td>1.0 (기준)</td></tr><tr><td>6000 rpm</td><td>약 0.82</td></tr><tr><td>8000 rpm</td><td>약 0.71</td></tr></tbody></table></div><p>AZ 1500, 4500, 9200, ECI 3000 계열처럼 많은 AZ PR은 이름의 마지막 두 자리가 4000 rpm(일부는 3000 rpm)으로 spin coating했을 때의 두께를 100 nm 단위로 나타낸다. 예를 들어 AZ 1518은 1.8 μm이다.</p>
+<h3 id="s3-2">3-2. Spin time</h3>
+<p>PR이 아직 날아가고 있는 동안에 회전을 멈추면, spin time으로도 두께를 조절할 수 있다. PR 점도가 높을수록, spin speed가 낮을수록 이렇게 조절할 수 있는 시간 구간이 넓다.</p>
+<p>흔히 쓰는 3000~4000 rpm에서, AZ 6632처럼 묽은 PR은 최종 두께 3 μm가 몇 초 만에 정해진다. 반면 AZ 9260처럼 점도가 높은 PR은 7 μm가 되려면 약 20초가 걸린다. 그 뒤에도 두께가 줄어드는 것은 회전 중이나 softbake에서 solvent가 증발하기 때문이다.</p>
+<figure class="srcfig"><img src="images/fig55.png" width="750" height="391" alt="spin time에 따른 막 두께와 잔류 solvent"><figcaption>Fig. 55. 점도가 높은 AZ 9260(왼쪽, 3000 rpm)과 묽은 AZ 6632(오른쪽, 4000 rpm)의 spin time에 따른 두께. 안쪽 그래프는 도포 직후 solvent 농도, 원문 p.2 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<div class="table-wrap tbl c4"><table><colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>AZ 9260 (3000 rpm) spin time</th><th>도포 직후 두께</th><th>Softbake 후 두께</th><th>도포 직후 solvent</th></tr></thead><tbody><tr><td>5초</td><td>약 21.4 μm</td><td>약 11.4 μm</td><td>약 47 %</td></tr><tr><td>10초</td><td>약 15.4 μm</td><td>약 8.7 μm</td><td>약 44 %</td></tr><tr><td>20초</td><td>약 12.4 μm</td><td>약 7.8 μm</td><td>약 37 %</td></tr><tr><td>40초</td><td>약 11.1 μm</td><td>약 7.7 μm</td><td>약 31 %</td></tr><tr><td>120초</td><td>약 10.5 μm</td><td>약 7.5 μm</td><td>약 29 %</td></tr></tbody></table></div><div class="table-wrap tbl c4"><table><colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>AZ 6632 (4000 rpm) spin time</th><th>도포 직후 두께</th><th>Softbake 후 두께</th><th>도포 직후 solvent</th></tr></thead><tbody><tr><td>3초</td><td>약 5.6 μm</td><td>약 3.5 μm</td><td>약 37 %</td></tr><tr><td>8초</td><td>약 4.1 μm</td><td>약 3.15 μm</td><td>약 23 %</td></tr><tr><td>20초 이상</td><td>약 4.1 μm</td><td>약 3.15 μm</td><td>약 23 %</td></tr></tbody></table></div><ul><li>Softbake 조건은 100 °C, 20분이다. 표의 값은 그래프를 눈으로 읽은 대략값이다.</li><li>9260은 약 20초가 지나면 softbake 후 두께가 거의 더 줄지 않는다. 도포 직후 두께가 계속 줄어드는 것은 주로 회전 중에 남은 solvent가 증발하기 때문이다.</li><li>6632는 몇 초 만에 spin-off가 끝난다.</li></ul><p>Spin-off 도중에 멈추는 방식은 시간에 매우 민감하다. 재현성을 생각하면, 일반적인 spin profile(2000~4000 rpm, 20~30초)에서 원하는 두께가 나오는 PR을 쓰는 것이 좋다.</p>
+<h3 id="s3-3">3-3. 잔류 solvent</h3>
+<p>Spin coating 중에 막의 solvent 농도는 처음에 빠르게 줄다가 어떤 값에서 포화한다. 이 값은 보통 막 두께와 solvent 종류에 따라 달라지며, 도포 직후의 대표값은 약 <b class="k">10 %(박막) ~ 35 %(후막)</b>이다. 더 높은 온도의 softbake를 거쳐야 약 3~5 %까지 내려간다. 특히 후막에서는 기판에 가까운 쪽의 농도가 표면 쪽보다 훨씬 높다.</p>
+<h3 id="s3-4">3-4. 온도</h3>
+<p>온도가 높으면 solvent 증발이 빨라지고 PR 점도는 낮아진다. 두 효과는 두께에 서로 반대로 작용하므로, 몇 °C 정도의 변화는 두께를 크게 바꾸지 않아 엄격하지 않은 공정에서는 대개 허용된다.</p>
+<h3 id="s3-5">3-5. 분위기와 장비</h3>
+<ul><li>온도와 습도 외에, spin coater 내부 공기의 solvent 농도도 두께에 영향을 준다. 공기가 solvent로 포화될수록 증발이 느려지고, spin-off가 더 오래 이어져 최종 두께가 얇아진다.</li><li>그래서 coater의 PR 잔여물을 청소한 직후나 오랫동안 쓰지 않은 뒤에는 dummy wafer를 먼저 몇 장 도포해 두면 이후 wafer의 두께가 일정해진다.</li><li>장비 자체의 영향도 크다. <b class="k">Gyrset</b>(기판과 함께 회전하는 덮개)을 쓰면 기판 위의 상대적인 공기 흐름과 증발 속도가 줄어, 두께가 절반 이하로 얇아질 수 있다.</li></ul><p class="meta">원문 p.1~3</p>
+</section>
+<section><h2 id="s4">4. Edge bead</h2>
+<p>특히 후막이나 사각 기판을 도포할 때 PR 막의 가장자리가 두껍게 솟는데, 이것이 edge bead다. 접촉 노광(contact exposure)에서 문제가 된다.</p>
+<ul><li>Softbake 뒤에도 edge bead에는 solvent가 많이 남아 mask가 달라붙을 수 있다.</li><li>Edge bead가 mask와 PR 사이의 원치 않는 spacer가 된다. 그 결과 해상도 저하, 치수 오차, 의도보다 낮은 sidewall angle이 생기는 경우가 많다.</li></ul><h3 id="s4-1">4-1. 제거하거나 줄이는 방법</h3>
+<p>자동 edge bead removal(EBR)을 쓸 수 없을 때는 다음 방법이 도움이 된다.</p>
+<div class="table-wrap tbl c2"><table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>Dynamic EBR (원형 기판)</td><td>약 500 rpm으로 돌리면서 가는 분사 노즐이 달린 세척병으로 AZ EBR solvent를 뿌린다. Acetone처럼 증기압이 높은 solvent는 쓰지 않는다</td></tr><tr><td>PR 선택</td><td>충분히 높은 spin speed(3000~4000 rpm)에서 목표 두께가 나오는 PR을 쓴다</td></tr><tr><td>아주 두꺼운 막</td><td>더 높은 spin speed로 짧게 돌린다</td></tr><tr><td>끝에서 급가속</td><td>막은 충분히 말랐지만 edge bead는 아직 spin-off될 만큼 액상일 때, 도포 끝에 spin speed를 급격히 올려 털어낸다</td></tr><tr><td>다중 코팅</td><td>두 층 이상을 각각 더 높은 spin speed로 겹쳐 도포한다</td></tr><tr><td>Softbake 전 대기</td><td>두께와 잔류 solvent에 맞춰 기다린다. 높은 softbake 온도에서 점도가 급격히 떨어져 edge bead가 더 커지는 것을 막는다 (다단 건조: 상온 → 50 °C → 95 °C)</td></tr><tr><td>기판 holder</td><td>기판이 꼭 맞게 들어가는 홈(cavity)이 있는 holder를 쓴다</td></tr><tr><td>비원형 기판</td><td>가능하면 가장자리 조각을 edge bead째 잘라 내거나, clean room wiper로 닦아 낸다</td></tr></tbody></table></div><p class="meta">원문 p.3</p>
+</section>
+<section><h2 id="s5">5. 불균일과 결함</h2>
+<h3 id="s5-1">5-1. 요철 기판</h3>
+<p>2단 spin profile이 도움이 될 수 있다. 약 500 rpm의 짧은 회전으로 PR을 구조 위에 먼저 펼친 뒤, 더 높은 속도로 원하는 두께까지 얇게 만든다. 저속 단계에서 PR이 너무 일찍 마르지 않도록 이 단계는 몇 초를 넘기지 않는다. 그래도 결과가 만족스럽지 않으면 dip coating이나 spray coating 같은 다른 방법을 검토한다.</p>
+<h3 id="s5-2">5-2. 비원형 기판</h3>
+<p>공기 소용돌이 때문에 가장자리, 특히 모서리 위의 PR이 먼저 마른다. 그 지점의 PR이 날아가지 못해 edge bead가 생긴다.</p>
+<h3 id="s5-3">5-3. 장비와 PR</h3>
+<ul><li>불균일한 도포는 부적절한 장비 때문인 경우가 많다. Spin coater 덮개의 구멍은 회전 중에 PR 위에 난류를 만들어 건조를 불균일하게 한다. 덮개 안쪽이 끊김 없이 매끈하도록 구멍을 안에서 테이프 등으로 막는 것이 좋다.</li><li>Coater 안쪽 벽은 날아간 PR이 방울이 되어 기판으로 되튀지 않고 아래로 흐르도록 기울어져 있어야 한다.</li><li>Spin coating에는 고비점(high-boiling) solvent를 쓴 PR만 사용한다. 저비점 solvent는 도포 중에 너무 빨리 말라 기판 전체에 균일한 두께가 만들어지지 않는다. Dip·spray용이라고 표시되지 않은 AZ·TI PR은 spin coating에 최적화되어 있다.</li></ul><h3 id="s5-4">5-4. Comet과 미도포 영역</h3>
+<ul><li>혜성 모양의 끊김이나 얇아짐(comet)은 PR 속의 기포·입자나 기판 위의 입자에서 시작하는 경우가 많다.</li><li>도포되지 않은 영역은 PR 양이 너무 적거나 중심에서 벗어나 dispense해도 생긴다. 알맞은 양은 기판 크기, 막 두께, PR 점도, spin profile에 따라 다르다.</li><li>매끈한 기판에서는 최종 spin speed까지의 <b class="k">가속을 크게(1000 rpm/s 초과)</b> 하면 미도포 영역이 억제된다.</li><li>요철 기판은 2단 profile이 필요할 수 있다. 비교적 많은 양의 PR을 저속(예: 1000 rpm)에서 몇 초 동안 펼친 뒤, 최종 속도까지 올려 원하는 두께를 만든다.</li></ul><figure class="srcfig"><img src="images/fig56.png" width="420" height="354" alt="가속도에 따른 도포 결과"><figcaption>Fig. 56. 가파른 정도가 다른 3가지 ramp의 도포 결과. 화살표 방향으로 가속이 낮아질수록 막이 갈라질 위험(resist crack)이 커진다, 원문 p.4 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<h3 id="s5-5">5-5. 입자인가, 기포인가</h3>
+<p>방사형 줄무늬 불균일은 도포된 PR 속의 입자나 기포에서 시작하는 경우가 많다. 둘 다 보통 현미경 크기라 눈으로는 어느 쪽인지 가리기 어렵다. 업체의 경험으로는 <b class="k">기포를 입자로 잘못 보는 경우가 많다.</b></p>
+<figure class="srcfig"><img src="images/fig57.png" width="750" height="296" alt="spin coating 후 줄무늬 불균일과 갇힌 기포"><figcaption>Fig. 57. 흔히 입자 탓으로 여기는 불균일(왼쪽)이 실제로는 섞여 들어간 공기 기포(오른쪽)에서 온 경우가 많다, 원문 p.4 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<p>오른쪽 확대 사진에는 갇힌 기포(enclosed air bubble), 그 둘레에 PR이 뭉친 부분(bead)과 얇아진 부분(thinned out)이 표시되어 있고, 화살표는 wafer 가장자리 방향을 가리킨다.</p>
+<h3 id="s5-6">5-6. 입자와 덩어리(clot)</h3>
+<ul><li>도포 전에 이미 기판에 있는 입자는 isopropyl alcohol 세정으로 제거한다.</li><li>Clean room 공기에서 오는 입자인데 clean room 등급을 높일 수 없다면, 도포 직전에 N₂ gun으로 일부를 불어낸다.</li><li>PR 자체에서도 입자가 생긴다. 유효기간 초과, 잘못된 보관 조건(너무 높은 온도), 지나친 희석이 원인이며, 이런 PR은 더 쓰지 않는다. AZ 1500·6600 계열은 AZ 4562·9260 같은 일반 후막용보다 입자가 훨씬 잘 생긴다.</li><li>특히 많이 희석한 PR은 gel화되기 시작해, 도포한 막에 PR과 같은 색의 mm 크기 덩어리가 생길 수 있다.</li></ul><h3 id="s5-7">5-7. 기포</h3>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:18%"><col style="width:42%"><col style="width:40%"></colgroup><thead><tr><th>종류</th><th>원인</th><th>대책</th></tr></thead><tbody><tr><td>공기 기포</td><td>병 운반(clean room 안), 다른 용기로 옮겨 담기, dispense용 pipette 작업 중에 액상 PR에 섞여 들어감</td><td>용기를 움직이지 않고 기다린다. 필요한 시간은 점도에 크게 좌우되어, 묽은 PR 약 20분에서 고점도 PR 수 시간까지</td></tr><tr><td>N₂ 기포</td><td>DNQ계 positive·image reversal PR은 PAC가 서서히 열분해되며 N₂를 만든다. 보관 후 병을 열면 녹아 있던 N₂가 갑자기 팽창해 기포가 될 수 있다</td><td>닫은 병을 흔든 뒤 뚜껑을 살짝 풀어 둔다(묽은 PR 약 20분 ~ 후막용 수 시간). 열린 용기를 초음파 세척조에 두는 것도 도움이 된다</td></tr></tbody></table></div><h3 id="s5-8">5-8. 국부적인 wetting 불량</h3>
+<p>접착(adhesion)이나 wetting이 아주 나쁜 지점에서도 도포 결함이 생긴다. 이전 공정, 불충분한 기판 세정, adhesion promoter의 잘못된 사용, 오염된 약품이나 DI water 방울이 마르며 남긴 잔여물이 원인이 될 수 있다.</p>
+<p class="meta">원문 p.3~5</p>
+</section>
+<section><h2 id="s6">6. 막 두께 측정</h2>
+<ul><li>투과(transmission) 또는 반사(reflection) 분광 같은 광학적 방법으로 잰다.</li><li>간단한 방법으로, dummy wafer 위의 softbake한 PR을 scalpel이나 tweezers로 긁고 surface profilometer로 긁힌 깊이를 잰다.</li><li>현상한 PR 구조를 재서 원래의 softbake 후 두께를 알 수 있는 것은, 남는 영역(positive는 비노광부, image reversal·negative는 노광부)이 현상액에 의해 눈에 띄게 얇아지지 않았다고 볼 수 있을 때뿐이다.</li></ul><p class="meta">원문 p.6</p>
+</section>
+<section><h2 id="s7">7. 후막과 초후막</h2>
+<p>원하는 두께를 표준 spin speed(약 2000~4000 rpm)에서 얻을 수 있는 PR을 고르는 것이 우선이다. Positive인 AZ 4562·9260이나 negative인 AZ nLOF 2070·15 nXT로는 10 μm까지, positive AZ 40 XT나 negative AZ 125 nXT로는 약 50~100 μm까지 가능하다.</p>
+<p>더 두꺼운 막이 필요하면 원리상 두 가지 길이 있다. Spin speed를 낮추거나 spin time을 줄이는 것이다. 다만 spin speed를 낮추면 edge bead가 심해지고, 때로는 PR이 기판에서 끊겨 날아가지 않아 두께가 재현되지 않는다.</p>
+<h3 id="s7-1">7-1. 후막용 spin profile</h3>
+<figure class="srcfig"><img src="images/fig58.png" width="400" height="375" alt="ramp와 plateau로 이루어진 spin profile"><figcaption>Fig. 58. 가파른 ramp(짧은 T₁, T₃)와 조절 가능한 짧은 plateau(T₂)를 쓰면 더 두꺼우면서 균일한 막을 얻는다, 원문 p.6 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<ul><li>0에서 약 1500~2000 rpm까지 짧은 ramp(약 1000 rpm/s)로 올린다 (T₁).</li><li>그 속도를 몇 초만 유지한다 (plateau, T₂).</li><li>0 rpm까지 빠르게 감속한다 (T₃).</li><li>두께는 T₂를 몇 번 바꿔 시험해 맞춘다.</li></ul><h3 id="s7-2">7-2. 다중 코팅 (AZ 9260 예)</h3>
+<p>두께 균일도를 크게 잃지 않으면서 solvent를 고르게 증발시키려면 두 번 이상 나눠 도포하는 것이 권장된다. 매번 1500 rpm으로 몇 초만 돌린 뒤, 막이 평탄해지고 마르도록 기다린다. 짧은 softbake로 새 층을 안정시켜야 다음 도포가 아래층을 녹이지 않는다. Softbake는 균일도를 위해 2단계로 할 수 있다. 첫 단계(60 °C)에서 부드럽게 말려, 이어지는 높은 온도에서 점도가 급감해 막이 흘러내리는 것을 막는다.</p>
+<figure class="srcfig"><img src="images/fig59.png" width="760" height="232" alt="AZ 9260 다중 코팅 공정 순서"><figcaption>Fig. 59. AZ 9260 다중 코팅 순서. 코팅할 때마다 softbake해 다음 층이 아래층을 녹이지 않게 하고, 최종 건조는 마지막에 한다, 원문 p.6 (출처: MicroChemicals, Spin-coating)</figcaption></figure>
+<div class="table-wrap tbl c2"><table><colgroup><col style="width:38%"><col style="width:62%"></colgroup><thead><tr><th>순서</th><th>조건</th></tr></thead><tbody><tr><td>Spin coating</td><td>Ramp 900 rpm/s → 1500 rpm, 3초 → ramp −900 rpm/s</td></tr><tr><td>증발 대기</td><td>상온에서 20~30분</td></tr><tr><td>Softbake 1</td><td>60 °C, 5분</td></tr><tr><td>Softbake 2</td><td>100 °C, 5분</td></tr><tr><td>마무리</td><td>Edge bead removal, 최종 softbake 100 °C 30분</td></tr></tbody></table></div><ul><li>1회(cycle)당 약 35 μm가 쌓인다.</li><li>다중 코팅에는 점도가 충분히 높은(solvent가 적은) PR(AZ 9260, 4562)이 필요하다. 그렇지 않으면 두 번째 도포가 먼저 도포한 막을 일부 또는 전부 녹여 두께가 크게 불균일해진다.</li></ul><h3 id="s7-3">7-3. 초후막용 PR</h3>
+<p>약 30~300 μm의 아주 두꺼운 막은 positive AZ 40 XT나 negative AZ 125 nXT로 가장 쉽게 얻는다. 두 화학증폭형(chemically amplified) PR은 softbake, 노광, 현상도 AZ 4562·9260 같은 기존 PR보다 훨씬 빠르다. 기존 PR은 막이 두꺼워질수록 softbake, rehydration, 현상에 긴 시간이 필요하다.</p>
+<p class="meta">원문 p.6~7</p>
+</section>
+
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

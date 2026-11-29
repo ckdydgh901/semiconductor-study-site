@@ -1,0 +1,29 @@
+/* 반도체 자료(ref) 영역: 고정 열 너비 표, 직접 그린 개략도, PC에만 있는 원문 그림 */
+.tbl table { table-layout: fixed; width: 100%; }
+.tbl th { text-align: left; vertical-align: middle; white-space: normal; }
+.tbl th:first-child { text-align: center; }
+.tbl td, .tbl td:first-child { white-space: normal; vertical-align: middle; text-align: left; word-break: keep-all; overflow-wrap: break-word; }
+.tbl td:first-child { text-align: center; font-weight: 500; overflow-wrap: normal; }
+.tbl.c3 table { min-width: 560px; }
+@media (max-width: 700px) {
+  .tbl th, .tbl td { padding: 7px 6px; }
+  .tbl.c3 table { min-width: 0; font-size: .8rem; }
+}
+.srcfig img { display: block; margin: 0 auto; background: #fff; padding: 8px; }
+.srcfig .figref { display: none; }
+.srcfig.missing img, .srcfig.missing figcaption { display: none; }
+.srcfig.missing .figref { display: block; margin: 0; font-size: .85rem; color: var(--text-mute); }
+.fig-own { overflow-x: auto; }
+.fig-own svg { min-width: 560px; width: 100%; height: auto; max-width: 720px; display: block; margin: 0 auto; }
+.fig-own text { fill: var(--text); font: 14px 'Noto Sans KR', sans-serif; }
+.fig-own .sm { font-size: 12px; fill: var(--text-sub); }
+.fig-own .box { fill: var(--bg-soft); stroke: var(--border); }
+.fig-own .b1 { fill: var(--blue); }
+.fig-own .b2 { fill: var(--blue-mid); }
+.fig-own .w { fill: var(--callout-bar); }
+.fig-own .o { fill: var(--orange); }
+.fig-own .ln { stroke: var(--blue); stroke-width: 2; fill: none; }
+.fig-own .ax { stroke: var(--text-mute); stroke-width: 1; fill: none; }
+.fig-own .inv { fill: var(--bg); }
+.tbl.c4 table { min-width: 560px; }
+@media (max-width: 700px) { .tbl.c4 table { min-width: 0; font-size: .76rem; } }

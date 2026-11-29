@@ -374,3 +374,4 @@ window.SITE.topics = window.SITE.topics
     return x < y ? -1 : x > y ? 1 : a.i - b.i;
   })
   .map(function (o) { return o.t; });
+if (typeof document !== 'undefined' && document.currentScript) document.write('<script src="' + document.currentScript.src.replace(/topics\.js.*$/, 'local-ref/topics.local.js') + '"><\/script>'); // 반도체 자료 영역

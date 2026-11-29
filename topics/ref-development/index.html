@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development</title>
+<meta name="description" content="현상액의 종류와 선택, 농도·온도·소모, exposure dose의 영향">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-development">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">Development</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Development</h1>
+      <p class="meta">현상액의 종류와 선택, 농도·온도·소모, exposure dose의 영향</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/development_photoresist.pdf" target="_blank" rel="noopener">MicroChemicals, Development of Photoresist</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 수치는 업체(AZ·TI resist) 기준이라 다른 제품과 다를 수 있고, 그래프에서 읽은 값은 대략값입니다.</div>
+    </header>
+<section><h2 id="s1">1. 현상이 하는 일과 현상액</h2>
+<p>노광을 마친 PR에는 앞으로 PR mask가 될 모양이 <b class="k">잠상(latent image)</b>으로만 들어 있다. 노광부와 비노광부가 화학적으로 달라졌을 뿐이다. 현상은 노광부(positive) 또는 비노광부(negative)를 녹여 내어 원하는 PR 구조를 만드는 단계다.</p>
+<h3 id="s1-1">1-1. 알칼리 수용액 현상액</h3>
+<p>AZ의 positive·negative PR은 대부분 알칼리 수용액으로 현상한다. 현상액의 바탕은 묽은 NaOH 또는 KOH 용액이거나, 금속 이온이 없는(metal ion free) 유기 염기 <b class="k">TMAH</b>(TetraMethylAmmoniumHydroxide) 수용액이다.</p>
+<ul><li>CO₂에 중화되는 것을 막는 buffer: 보관 수명(shelf life)을 늘린다.</li><li>Wetting agent(계면활성제): puddle 현상용.</li><li>끈질긴 PR 잔사를 없애는 첨가제.</li></ul><h3 id="s1-2">1-2. CO₂ 관리</h3>
+<p>개봉한 현상액 용기는 꼭 닫아 두고, 필요 이상으로 열어 두지 않는다. 공기 중 CO₂가 들어가면, chemical buffer가 있어도 다 소모된 뒤에는 pH와 활성이 떨어져 현상 속도가 낮아진다.</p>
+<ul><li>현상액을 채워 둔 용기도 공기의 CO₂를 흡수한다. 얼마나 빨리 흡수하는지는 표면적과 부피의 비가 좌우한다.</li><li>Beaker의 현상액은 적어도 하루에 한 번 갈고, 큰 tank는 며칠에서 몇 주까지 안정할 수 있다.</li><li>공정을 쉬는 동안 액면 위를 질소 층(N₂ curtain)으로 덮어 CO₂ 유입을 막으면 수명이 크게 늘어난다.</li></ul><h3 id="s1-3">1-3. 유기 용매 현상</h3>
+<p>가교형 negative PR은 일반적으로, 가교된 부분이 녹지 않는 유기 용매로도 현상할 수 있다. 다만 MicroChemicals의 AZ negative PR은 보통 알칼리 수용액으로 현상하는 제품이라 주의해야 한다. 유기 용매에 너무 오래 담그면 가교된 부분이 swelling하고, 가교도와 접착력에 따라 기판에서 떨어져 나갈 수 있다.</p>
+<p class="meta">원문 p.1~2</p>
+</section>
+<section><h2 id="s2">2. 현상액 고르기</h2>
+<h3 id="s2-1">2-1. PR과의 궁합</h3>
+<ul><li>모든 PR이 모든 현상액으로 잔사 없이 현상되는 것은 아니다. 예를 들어 NaOH계 AZ 351은 KOH계나 TMAH계 현상액보다 AZ 4500 계열에 덜 맞고, AZ 111 XFS는 AZ 303을 써야 한다.</li><li>Negative 공정에서 산란, 회절, 반사 때문에 어두워야 할 부분이 일부 노광될 우려가 있으면 AZ 826 MIF가 유리할 수 있다. 약하게 가교된 부분을 없애는 첨가제가 들어 있기 때문이다.</li></ul><h3 id="s2-2">2-2. MIC와 MIF</h3>
+<p>NaOH계 AZ 351B나 KOH계 AZ 400K 같은 <b class="k">MIC(metal ion containing)</b> 현상액은 TMAH계 <b class="k">MIF(metal ion free)</b> 현상액보다 일반적으로 훨씬 싸고, 성능이나 처리 용량에 근본적인 차이는 없다. 따라서 선택의 핵심은 MIF가 꼭 필요한가이다.</p>
+<p>MIF가 필요한 대표적인 경우는, 현상액에서 남은 Na⁺·K⁺ 잔류물이 이후 고온 공정에서 반도체 기판으로 확산해 불순물로서 전기적 특성에 영향을 주는 일을 반드시 막아야 할 때다.</p>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:14%"><col style="width:42%"><col style="width:44%"></colgroup><thead><tr><th>구분</th><th>예</th><th>공급 형태</th></tr></thead><tbody><tr><td>MIC</td><td>AZ 351B, AZ 400K, AZ Developer</td><td>보통 농축액으로 공급, 사용 전에 DI water로 희석</td></tr><tr><td>MIF</td><td>AZ 326 MIF, 726 MIF, 826 MIF (2.38 % TMAH)</td><td>희석되어 바로 쓰는 형태. 필요한 경우에만 조금 더 희석</td></tr></tbody></table></div><h3 id="s2-3">2-3. 기판과의 궁합</h3>
+<ul><li>대부분의 현상액은 pH가 약 13으로 높아서, Al·Cu처럼 알칼리에 약한 금속과 여러 compound semiconductor를 공격한다. 이때 식각된 물질이 기판의 다른 곳으로 옮겨 갈 위험도 있다.</li><li>AZ Developer(MIC, sodium metasilicate·phosphate계)는 Al 침식이 최소가 되도록 만든 것으로, 다른 알칼리 민감 재료도 다른 알칼리 현상액보다 훨씬 덜 공격한다.</li></ul><h3 id="s2-4">2-4. 장비·방식과의 궁합</h3>
+<ul><li>Dip 현상(beaker, tank)에는 사실상 모든 현상액을 쓸 수 있다. 다만 현상액을 기계적으로 순환시키면 AZ 726·826 MIF에 든 계면활성제 같은 성분이 거품을 일으켜 문제가 될 수 있다.</li><li>Spray 현상에서도 계면활성제가 든 현상액은 거품 때문에 현상이 불균일해질 수 있다.</li><li>반면 puddle 현상에서는 이 계면활성제(wetting agent)가 기판을 빠르고 고르게 적셔 전면에 균일한 현상 결과를 얻기 위한 필수 조건이다.</li><li><b class="k">MIC와 MIF를 섞지 않는다.</b> TMAH계 현상액이 아주 조금만 섞여도 AZ 400K·351B 같은 MIC 현상액의 현상 속도가 크게 떨어진다. 두 종류를 함께 쓴다면 dispense 계통이나 용기에서 ppm 수준의 교차 오염도 없도록 극히 깨끗하게 관리한다.</li></ul><p class="meta">원문 p.2~3</p>
+</section>
+<section><h2 id="s3">3. 분자 수준에서의 현상</h2>
+<h3 id="s3-1">3-1. Positive와 image reversal</h3>
+<p>Positive PR의 노광, positive mode로 쓰는 image reversal PR의 노광, negative mode image reversal PR의 flood exposure는 모두 <b class="k">DNQ계 PAC가 indene carboxylic acid로 바뀌는 반응</b>에 바탕을 둔다.</p>
+<ul><li>노광 전의 PAC는 phenol resin 사슬의 소수성(hydrophobic) 쪽에 있다.</li><li>노광으로 생긴 indene carboxylic acid는 OH기가 있는 친수성(hydrophilic) 쪽으로 옮겨 간다.</li><li>거기에서 resin의 proton(H⁺)을 떼어 낸다(deprotonation).</li><li>그 결과 resin 분자가 음전하를 띠게 되고, 알칼리 현상액에 대한 용해도가 높아진다.</li></ul><figure class="srcfig"><img src="images/fig96.png" width="732" height="400" alt="DNQ계 PR의 분자 수준 현상 모식도"><figcaption>Fig. 96. DNQ계 PR의 현상 과정. 노광 전 PAC는 resin의 소수성 쪽에, 노광 후 indene carboxylic acid는 친수성 쪽에 있으며 resin의 proton을 떼어 낸다, 원문 p.1 (출처: MicroChemicals, Development of Photoresist)</figcaption></figure>
+<p>모형의 색: C 검정, H 연회색, O 파랑, N 빨강, S 노랑.</p>
+<h3 id="s3-2">3-2. Negative</h3>
+<p>Negative PR은 비노광 resin이 현상액에 물리적으로 충분히 잘 녹고, 노광되어 충분히 가교된 부분은 거의 깎이지 않는 것을 이용한다.</p>
+<p class="meta">원문 p.1, 3</p>
+</section>
+<section><h2 id="s4">4. 현상액 농도와 selectivity</h2>
+<p><b class="k">Selectivity(선택도)</b>는 녹아야 할 부분의 용해 속도를, 기판에 남아야 할 부분의 용해 속도로 나눈 값이다. Positive PR에서는 <b>development rate</b>(노광부가 깎이는 속도)를 <b>dark erosion rate</b>(비노광부가 단위 시간에 깎이는 두께)로 나눈다.</p>
+<p>현상액 농도를 올리면 dark erosion이 development rate보다 더 빠르게 늘어난다. 그래서 현상액을 희석할수록 selectivity가 높아진다. AZ 400K를 AZ 400K : H₂O = 1 : 2에서 1 : 4로 두 배 더 희석하면 selectivity가 약 5배가 되지만, 대신 현상 속도는 훨씬 낮아진다.</p>
+<figure class="srcfig"><img src="images/fig97.png" width="520" height="490" alt="희석비에 따른 development rate, dark erosion, selectivity"><figcaption>Fig. 97. AZ 400K 희석비에 따른 development rate(파랑, μm/min)와 dark erosion(검정, 단위 100 nm/min). 안쪽 그래프는 selectivity, 원문 p.2 (출처: MicroChemicals, Development of Photoresist)</figcaption></figure>
+<div class="table-wrap tbl c4"><table><colgroup><col style="width:25%"><col style="width:27%"><col style="width:26%"><col style="width:22%"></colgroup><thead><tr><th>H₂O : AZ 400K</th><th>Development rate</th><th>Dark erosion</th><th>Selectivity</th></tr></thead><tbody><tr><td>2</td><td>약 12 μm/min</td><td>약 185 nm/min</td><td>약 65</td></tr><tr><td>2.5</td><td>약 9 μm/min</td><td>약 40 nm/min</td><td>약 220</td></tr><tr><td>3</td><td>약 6 μm/min</td><td>약 25 nm/min</td><td>약 220</td></tr><tr><td>3.5</td><td>약 2.8 μm/min</td><td>10 nm/min 안팎</td><td>약 300</td></tr><tr><td>4</td><td>약 1.8 μm/min</td><td>10 nm/min 미만</td><td>약 300</td></tr><tr><td>6</td><td>약 0.45 μm/min</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>실험 조건: 30 μm AZ 9260, 100 °C 30분 bake, 현상액 온도 22 °C.</li><li>두 곡선의 세로축 단위가 다르다(μm/min과 100 nm/min). 표의 값은 그래프를 눈으로 읽은 대략값이다.</li></ul><h3 id="s4-1">4-1. 권장 희석비</h3>
+<p>농축 현상액은 공정 요구에 맞춰 희석해서 써야 한다.</p>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:30%"><col style="width:28%"><col style="width:42%"></colgroup><thead><tr><th>현상액</th><th>희석 (농축액 : 물)</th><th>용도</th></tr></thead><tbody><tr><td>AZ 400K, AZ 351B</td><td>1 : 4</td><td>대부분의 공정</td></tr><tr><td>〃</td><td>1 : 3까지</td><td>아주 두꺼운 막</td></tr><tr><td>〃</td><td>1 : 5 또는 1 : 6</td><td>박막의 아주 미세한(sub-μm) 구조에서 고해상도</td></tr><tr><td>AZ Developer</td><td>1 : 0 (원액) ~ 1 : 1</td><td>희석 가능한 범위</td></tr><tr><td>AZ 326/726/826 MIF</td><td>원액 (ready-to-use)</td><td>박막에서 아주 높은 해상도가 필요하면 4 : 1 ~ 2 : 1로 희석</td></tr></tbody></table></div><p class="meta">원문 p.2~4</p>
+</section>
+<section><h2 id="s5">5. 현상액 온도</h2>
+<p>Development rate가 온도에 따라 어떻게 변하는지는 현상액, PR, 그리고 앞선 공정 조건에 따라 다르다. 용해, 물질 이동, complex 형성 같은 현상 과정의 모든 부분 반응이 열활성화 에너지를 가지기 때문이다.</p>
+<p>현상액 온도가 일정하지 않게 되는 원인은 여러 가지다.</p>
+<ul><li>Clean room 온도의 변동</li><li>Clean room 온도와 현상액을 보관하던 곳의 온도 차</li><li>농축 현상액을 희석할 때의 혼합열</li><li>희석용 DI water의 온도 변동</li><li>흐름이나 배기(exhaust)에 의한 증발 냉각</li></ul><p>현상액 온도를 가끔씩이라도 재면 under·over development를 피하는 데 도움이 된다. 농도를 일정하게 유지할 수 없다면 그것이 development rate에 주는 영향을 파악해 두고, 중요한 공정에서는 필요에 따라 현상 시간을 조정한다.</p>
+<figure class="srcfig"><img src="images/fig98.png" width="460" height="441" alt="현상액 온도에 따른 AZ 4562의 development rate"><figcaption>Fig. 98. 6 μm AZ 4562의 development rate(막 전체 현상의 평균값)와 현상액 온도: KOH계 AZ 400K 1:4와 TMAH계 AZ 726 MIF, 원문 p.3 (출처: MicroChemicals, Development of Photoresist)</figcaption></figure>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup><thead><tr><th>현상액 온도</th><th>AZ 400K 1:4</th><th>AZ 726 MIF</th></tr></thead><tbody><tr><td>14 °C</td><td>약 2.7 μm/min</td><td>약 2.0 μm/min</td></tr><tr><td>17~18 °C</td><td>약 2.3 μm/min</td><td>약 2.0</td></tr><tr><td>24 °C</td><td>약 1.7 μm/min (최저)</td><td>약 2.0</td></tr><tr><td>27~28 °C</td><td>약 1.9 μm/min</td><td>약 2.0</td></tr><tr><td>31~32 °C</td><td>약 2.6 μm/min</td><td>약 2.0</td></tr></tbody></table></div><ul><li>AZ 726 MIF는 이 온도 범위에서 development rate가 거의 변하지 않는다.</li><li>AZ 400K는 약 25 °C 부근에서 최저가 되는 U자 모양이다.</li><li>온도가 높은 쪽에서 속도가 빨라지는 것은 현상 반응 속도가 커지기 때문이다.</li><li>의외로 보이는 낮은 온도 쪽의 속도 증가는, 낮은 온도에서는 이미 녹아 나온 PR이 이룬 complex가 더 안정해 PR 막에 다시 결합하는 것이 억제되기 때문이다.</li></ul><p class="meta">원문 p.3~4</p>
+</section>
+<section><h2 id="s6">6. 녹은 PR에 의한 현상액 소모</h2>
+<p>처리하는 기판이 많으면, tank 현상에서 development rate가 떨어지는 주원인이 공기 중 CO₂에 의한 중화가 아닐 수 있다. 이미 녹아 들어간 PR 때문에 현상액이 소모(exhaustion)되는 것이다.</p>
+<ul><li>PAC마다 가시광 흡수가 꽤 달라서, 현상조가 물든 색은 현상액을 갈아야 할 시점의 정확한 기준이 되지 못한다.</li><li>경험칙: 현상한 PR이 현상액에 1/1000(부피 또는 무게)만큼 녹아 있으면 속도가 눈에 띄게 떨어지므로 이때 교체하는 것이 좋다.</li><li>1 : 100에 이르면 현상액의 OH⁻ 이온이 상당 부분 소모되어 development rate가 0에 가까워진다.</li></ul><figure class="srcfig"><img src="images/fig99.png" width="460" height="445" alt="녹은 PR 농도에 따른 development rate"><figcaption>Fig. 99. AZ 9260을 AZ 400K 1:3.5와 AZ 726 MIF로 현상할 때, 현상액에 녹은 PR 비율(vol.-%)에 따른 development rate, 원문 p.3 (출처: MicroChemicals, Development of Photoresist)</figcaption></figure>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup><thead><tr><th>녹은 PR (vol.-%)</th><th>AZ 400K 1:3.5</th><th>AZ 726 MIF</th></tr></thead><tbody><tr><td>0</td><td>약 3.1 μm/min</td><td>약 1.45 μm/min</td></tr><tr><td>약 0.05</td><td>약 2.5</td><td>약 1.2</td></tr><tr><td>약 0.1</td><td>약 2.1</td><td>약 1.0</td></tr><tr><td>약 0.18~0.22</td><td>약 1.45</td><td>약 0.87</td></tr><tr><td>약 0.35~0.44</td><td>약 0.8 (0.44에서)</td><td>약 0.53 (0.355에서)</td></tr></tbody></table></div><p>0.1 vol.-%가 1/1000에 해당한다. 표의 값은 그래프를 눈으로 읽은 대략값이다.</p>
+<h3 id="s6-1">6-1. 소모에 대한 대응</h3>
+<ul><li>현상액 속의 PR 농도가 높아질수록, 현상 후 기판의 드러난 표면에 PR 잔사가 남지 않게 빠르고 충분히 rinse하는 것이 더 중요해진다.</li><li>Tank 현상의 현상액 소비를 줄이려면 2단 현상이 유용할 수 있다. 첫 번째 bath가 소모되면 버리고 두 번째 tank의 현상액으로 대체한 뒤, 두 번째 tank를 새 현상액으로 채운다.</li><li>두꺼운 PR을 puddle 현상할 때는 puddle을 두 번 이상 연달아 하는 것이 권장된다. 단계 사이에는 소모된 현상액을 잠깐 spin-off하되, <b>말리지 않는다</b>.</li><li>Puddle·spray 현상에서는 기판 한 장에 필요한 현상액 부피를 얼마로 할지도 자주 문제가 된다.</li></ul><p class="meta">원문 p.3~5</p>
+</section>
+<section><h2 id="s7">7. 노광 dose와 development rate</h2>
+<h3 id="s7-1">7-1. Positive PR</h3>
+<p>DNQ계 positive PR을 노광할 때는 다음 세 가지가 이후 development rate의 모양을 결정한다.</p>
+<ul><li>아직 변환되지 않은 PAC 농도는 dose가 늘수록 지수함수적으로 0에 가까워진다(이미 변환된 PAC의 증가가 점점 둔해진다).</li><li>PR이 bleaching되므로, 특히 광학적으로 두꺼운 막에서는 PR 표면에서 기판 쪽으로 노광이 진행된다.</li><li>Development rate는 변환된 PAC 농도에 선형으로 비례하지 않고, 계단 함수에 가깝게 의존한다.</li></ul><p>특정 dose부터는 PAC가 모두 변환되어 development rate가 포화한다. 두꺼운 막에서는 bleaching을 동반한 노광이 표면에서 기판 쪽으로 진행되어야 막 전체가 현상될 수 있게 된다.</p>
+<figure class="srcfig"><img src="images/fig100.png" width="460" height="460" alt="exposure dose에 따른 얇은 막과 두꺼운 막의 development rate"><figcaption>Fig. 100. AZ 400K 1:4에서 AZ 9260의 exposure dose에 따른 development rate: 0.7 μm(검정)와 8.8 μm(파랑), 원문 p.4 (출처: MicroChemicals, Development of Photoresist)</figcaption></figure>
+<div class="table-wrap tbl c3"><table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>Exposure dose</th><th>0.7 μm 막</th><th>8.8 μm 막</th></tr></thead><tbody><tr><td>약 35 mJ/cm²</td><td>약 0.15 μm/min</td><td>—</td></tr><tr><td>약 100 mJ/cm²</td><td>약 1.05</td><td>약 0.2</td></tr><tr><td>약 140 mJ/cm²</td><td>약 1.4</td><td>약 1.1</td></tr><tr><td>약 210~220 mJ/cm²</td><td>약 2.1</td><td>약 2.0</td></tr><tr><td>약 300 mJ/cm²</td><td>약 2.8</td><td>약 2.2 (포화)</td></tr><tr><td>약 420 mJ/cm² 이상</td><td>약 3.5 (포화)</td><td>약 2.2</td></tr></tbody></table></div><p>가로축은 로그 눈금이다. 빛의 침투 깊이가 한정되어 있고 노광 중 bleaching이 일어나기 때문에, 얇은 막과 두꺼운 막의 곡선 모양이 다르다. 표의 값은 눈으로 읽은 대략값이다.</p>
+<h3 id="s7-2">7-2. Negative와 image reversal</h3>
+<p>Negative PR과 negative mode의 image reversal PR에서는, 현상되는 곳이 비노광부(negative) 또는 flood exposure를 받은 부분(image reversal)이다. 그래서 development rate는 패턴을 정하는 exposure dose에 간접적으로만 의존한다.</p>
+<ul><li>현상되어야 할 부분도 회절광과 산란광으로 어느 정도 dose를 받는다. 따라서 exposure dose를 늘릴수록 특히 아주 미세한 구조가 현상하기 어려워진다.</li><li>Image reversal PR은 flood exposure의 dose가 PAC를 완전히 변환할 만큼 충분해야 한다.</li><li>Photomask를 통해 노광한 부분은, dose가 어느 값보다 낮으면 가교나 reversal 반응이 완전히 일어나지 않아 깎임이 눈에 띄게 늘어난다.</li></ul><p class="meta">원문 p.4~5</p>
+</section>
+<section><h2 id="s8">8. Surface inhibition layer (T-topping)</h2>
+<p>현상한 positive PR 구조의 윗부분이 처마처럼 튀어나오는 경우(<b class="k">T-topping</b>)가 있다. PR 표면의 development rate가 억제되어 생기는 현상이다. Negative나 image reversal PR에서 reversal 반응으로 일부러 만드는 undercut과는 다른 것이다.</p>
+<p>이런 surface inhibition layer의 원인은 문헌에서 논쟁 중이다. 원문은 완전한 목록은 아니라고 전제하고 다음 설명들을 소개한다.</p>
+<h3 id="s8-1">8-1. 표면 가교</h3>
+<p>Hg lamp는 250 nm 부근의 deep UV도 아주 약하게 낸다. 이 빛과 공기 중 산소가 phenol resin 사슬의 결합을 끊고, 이어지는 bake(예: PEB)에서 표면 근처가 열적으로 가교되어 현상액에 잘 녹지 않게 된다는 설명이다. 그러나 dose가 아주 크지 않으면(아주 두꺼운 막의 공정처럼) 이 약한 UV로는 resin 사슬이 크게 끊어지지 않는다. 또 PR 안에서 O₂의 확산 계수가 커서, 표면 근처에서만 일어나는 열산화로는 설명이 다 되지 않는다.</p>
+<h3 id="s8-2">8-2. 성분의 공간적 편석(segregation)</h3>
+<p>PR/공기 계면과 PR/기판 계면은 극성·비극성 조건이 서로 다르다. 이 때문에 resin 분자가 크기에 따라 분리되어, 현상액에 잘 녹지 않는 성분이 PR 표면에 모일 수 있다는 이론적 가능성이다. 노광에서 생긴 indene carboxylic acid나 잔류 solvent처럼 development rate에 영향을 주는 다른 성분의 깊이 방향 농도 기울기도 함께 거론된다.</p>
+<h3 id="s8-3">8-3. 현상 시작의 지연</h3>
+<p>현상이 시작될 때 현상될 PR 표면이 거칠어지는데, 눈으로 뿌옇게 보일 때도 있다. 이렇게 현상액과 닿는 유효 면적이 늘어나는 것은 초기의 낮은 development rate를 설명해 주지만, 앞에서 말한 resist profile의 overhang은 설명하지 못한다.</p>
+<p class="meta">원문 p.5~6</p>
+</section>
+
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

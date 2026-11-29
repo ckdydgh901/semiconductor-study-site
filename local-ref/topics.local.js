@@ -1,0 +1,68 @@
+/* 반도체 자료 영역과 주제 목록 (ref 주제는 여기에서 관리한다). */
+window.SITE.areas.push({
+      id: "ref",
+      name: "반도체 자료",
+      desc: "업체 기술 자료(MicroChemicals Application Notes)를 다시 정리한 lithography 노트, 공정 순서대로"
+    });
+window.SITE.topics.push(
+    {
+      id: "ref-composition",
+      area: "ref",
+      title: "포토레지스트의 구성과 성질",
+      short: "PR 구성",
+      category: "재료",
+      summary: "Resin·PAC·Solvent의 역할, 광반응과 용해 속도, 열·화학·광학적 성질.",
+      tags: ["PR", "Novolac", "DNQ", "PAC", "PGMEA", "Resin", "Solvent", "흡수 스펙트럼", "점도"],
+      updated: "2026-11-29"
+    },
+    {
+      id: "ref-spin-coating",
+      area: "ref",
+      title: "Spin coating",
+      short: "Spin coating",
+      category: "도포",
+      summary: "원리와 두께 조절, edge bead와 도포 결함, 후막 도포.",
+      tags: ["Spin coating", "rpm", "Edge bead", "Comet", "기포", "후막", "다중 코팅"],
+      updated: "2026-11-29"
+    },
+    {
+      id: "ref-softbake",
+      area: "ref",
+      title: "Softbake",
+      short: "Softbake",
+      category: "Bake",
+      summary: "Solvent를 얼마나, 어떻게 빼는가. 덜 굽거나 더 구웠을 때와 장비·기판의 영향.",
+      tags: ["Softbake", "Prebake", "Solvent", "Dark erosion", "Hotplate", "Oven"],
+      updated: "2026-11-29"
+    },
+    {
+      id: "ref-exposure",
+      area: "ref",
+      title: "Exposure",
+      short: "Exposure",
+      category: "노광",
+      summary: "광반응, 노광 장비와 광원, dose, bleaching, contrast, 회절, grey-tone, N₂ 발생.",
+      tags: ["Exposure", "g-line", "h-line", "i-line", "Stepper", "Mask aligner", "Contrast", "Bleaching", "회절", "Grey-tone"],
+      updated: "2026-11-29"
+    },
+    {
+      id: "ref-development",
+      area: "ref",
+      title: "Development",
+      short: "Development",
+      category: "현상",
+      summary: "현상액의 종류와 선택, 분자 수준의 현상, 농도·온도·소모와 exposure dose의 영향.",
+      tags: ["Development", "TMAH", "KOH", "MIF", "Selectivity", "Dark erosion", "T-topping"],
+      updated: "2026-11-29"
+    },
+    {
+      id: "ref-hardbake",
+      area: "ref",
+      title: "Hardbake, Reflow, DUV 경화",
+      short: "Hardbake",
+      category: "Bake",
+      summary: "현상 후 가열이 패턴에 하는 일: 가교, 취성, reflow, deep UV 경화.",
+      tags: ["Hardbake", "Reflow", "Deep UV", "가교", "연화 온도"],
+      updated: "2026-11-29"
+    }
+);
