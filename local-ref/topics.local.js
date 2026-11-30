@@ -264,5 +264,15 @@ window.SITE.topics.push(
       summary: "금속별 전해액과 전극 반응, 도금 mask용 PR 공정, micro switch 응용.",
       tags: ["Au", "Ni", "Cu", "Ag", "전해액", "도금 mask"],
       updated: "2026-11-30"
+    },
+    {
+      id: "ref-solvents",
+      area: "ref",
+      title: "유기 solvent와 용해도",
+      short: "유기 Solvent",
+      category: "재료",
+      summary: "분자 사이 상호작용, 용해 조건, Hansen diagram, 증기압·안전 지표, 물성표.",
+      tags: ["Solvent", "용해도", "Hansen", "증기압", "인화점"],
+      updated: "2026-11-30"
     }
 );
