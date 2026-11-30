@@ -304,5 +304,55 @@ window.SITE.topics.push(
       summary: "Slicing부터 polishing까지와 flat, 비저항, 두께, TTV·bow·warp 규격.",
       tags: ["Wafer", "Wire saw", "Flat", "TTV", "비저항"],
       updated: "2026-11-30"
+    },
+    {
+      id: "ref-wafer-films",
+      area: "ref",
+      title: "Wafer의 산화·박막·SOI",
+      short: "산화·박막",
+      category: "웨이퍼",
+      summary: "열산화, PECVD·LPCVD, 금속화, epitaxy, SOI, dicing.",
+      tags: ["SiO₂", "Si₃N₄", "Epitaxy", "SOI"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-si-crystal",
+      area: "ref",
+      title: "Silicon 결정학",
+      short: "Si 결정학",
+      category: "웨이퍼",
+      summary: "Diamond lattice, 방향과 면의 표기, 주 결정면과 이방성 식각.",
+      tags: ["Diamond lattice", "{100}", "{111}", "이방성"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-quartz",
+      area: "ref",
+      title: "Quartz wafer: 성장, 결정학, 사양",
+      short: "Quartz",
+      category: "웨이퍼",
+      summary: "Hydrothermal 합성, 나선 구조, 결정면, α-β 전이, wafer 사양.",
+      tags: ["Quartz", "SiO₂", "X-cut", "압전"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-fused-silica",
+      area: "ref",
+      title: "Fused silica wafer",
+      short: "Fused silica",
+      category: "웨이퍼",
+      summary: "Amorphous SiO₂, 합성 방법, JGS1~3 등급.",
+      tags: ["Fused silica", "JGS", "UV 투과"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-glass",
+      area: "ref",
+      title: "Borosilicate glass wafer",
+      short: "Borosilicate",
+      category: "웨이퍼",
+      summary: "조성, float process, 사양과 세 재료의 물성 비교.",
+      tags: ["Borosilicate", "Float process", "유리"],
+      updated: "2026-11-30"
     }
 );
