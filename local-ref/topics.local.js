@@ -234,5 +234,35 @@ window.SITE.topics.push(
       summary: "PR 선택, 증착 조건, flood exposure, 용액과 fence 대책.",
       tags: ["Lift-off", "Undercut", "Evaporation", "Sputtering"],
       updated: "2026-11-30"
+    },
+    {
+      id: "ref-ion-implant",
+      area: "ref",
+      title: "Ion implantation",
+      short: "Ion implantation",
+      category: "도핑",
+      summary: "가속 전압과 ion 속도, 충돌과 range 분포, PR mask의 두께와 제거.",
+      tags: ["Ion implantation", "Dopant", "Range", "Channelling"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-plating-basics",
+      area: "ref",
+      title: "전기도금의 기초",
+      short: "도금 기초",
+      category: "도금",
+      summary: "Nernst 식, 표준 전위, galvanic cell, 전기분해, 전극 과정과 막 성장.",
+      tags: ["전기도금", "Nernst", "표준 전위", "Overvoltage", "Helmholtz"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-plating-metals",
+      area: "ref",
+      title: "Au·Ni·Sn·Cu·Ag 전기도금",
+      short: "금속별 도금",
+      category: "도금",
+      summary: "금속별 전해액과 전극 반응, 도금 mask용 PR 공정, micro switch 응용.",
+      tags: ["Au", "Ni", "Cu", "Ag", "전해액", "도금 mask"],
+      updated: "2026-11-30"
     }
 );
