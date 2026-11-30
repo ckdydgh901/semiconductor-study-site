@@ -16,6 +16,26 @@ window.SITE.topics.push(
       updated: "2026-11-29"
     },
     {
+      id: "ref-selection",
+      area: "ref",
+      title: "PR 선택 기준",
+      short: "선택 기준",
+      category: "재료",
+      summary: "Resist mode, coating 방식, 용도, 해상도, 노광, 두께로 PR 고르기.",
+      tags: ["PR 선택", "막 두께", "Lift-off", "도금", "식각"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-storage",
+      area: "ref",
+      title: "PR의 보관과 취급",
+      short: "보관과 취급",
+      category: "재료",
+      summary: "유효기간, 보관 온도와 조명, 덜어 담기·희석, PR과 현상액의 노화.",
+      tags: ["보관", "노화", "Yellow light", "희석", "습도"],
+      updated: "2026-11-30"
+    },
+    {
       id: "ref-pretreatment",
       area: "ref",
       title: "기판 전처리",
@@ -34,6 +54,26 @@ window.SITE.topics.push(
       summary: "원리와 두께 조절, edge bead와 도포 결함, 후막 도포.",
       tags: ["Spin coating", "rpm", "Edge bead", "Comet", "기포", "후막", "다중 코팅"],
       updated: "2026-11-29"
+    },
+    {
+      id: "ref-spray-coating",
+      area: "ref",
+      title: "Spray coating",
+      short: "Spray coating",
+      category: "도포",
+      summary: "분무 coating의 원리, edge coverage와 거칠기의 절충.",
+      tags: ["Spray coating", "Edge coverage", "Droplet", "Solvent"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-dip-coating",
+      area: "ref",
+      title: "Dip coating",
+      short: "Dip coating",
+      category: "도포",
+      summary: "끌어올림 coating의 원리, 인상 속도, tank와 장비 요건.",
+      tags: ["Dip coating", "인상 속도", "Tank", "Solvent"],
+      updated: "2026-11-30"
     },
     {
       id: "ref-softbake",

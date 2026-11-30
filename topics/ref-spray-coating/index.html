@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spray coating</title>
+<meta name="description" content="분무 droplet으로 PR 막을 쌓는 원리, edge coverage와 거칠기의 절충">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-spray-coating">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">Spray coating</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Spray coating</h1>
+      <p class="meta">분무 droplet으로 PR 막을 쌓는 원리, edge coverage와 거칠기의 절충</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/spray_coating_photoresist.pdf" target="_blank" rel="noopener">MicroChemicals, Spray Coating</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 원문 그림은 공개 페이지에 싣지 않으며 원문 링크에서 볼 수 있습니다. 수치와 조건은 업체 자료 기준이고, 그래프에서 읽은 값은 대략값입니다.</div>
+    </header>
+<section><h2 id="s1">1. 원리</h2><p>기판 크기나 표면 형상 때문에 spin coating으로는 필요한 균일도를 얻을 수 없을 때, <b class="k">spray coating</b>이 대안이다.</p><p>PR을 μm 크기의 droplet으로 분무해 막을 쌓는다. Droplet은 예컨대 N₂를 쓰는 nozzle이나 초음파 분무로 만들어지고, 공기나 N₂ 흐름에 실려 기판에 내려앉아 서로 합쳐지며 연속된(closed) PR 막이 된다.</p><div class="flow"><span class="chip c1">Droplet 생성</span><span class="arrow">→</span><span class="chip c2">비행 중 solvent 증발</span><span class="arrow">→</span><span class="chip c1">기판에 착지</span><span class="arrow">→</span><span class="chip c2">연속막 형성</span></div><figure class="srcfig"><img src="images/fig60.png" onerror="this.parentNode.classList.add('missing')" width="360" height="477" alt="분무한 PR이 연속막이 되는 과정"><p class="figref">원문 Fig. 60 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 60. 분무한 PR이 기판 위에서 연속막이 되기까지의 모식도, 원문 p.1 (출처: MicroChemicals, Spray Coating)</figcaption></figure><p class="meta">원문 p.1</p></section>
+<section><h2 id="s2">2. 장점과 한계</h2><div class="table-wrap tbl c2"><table><colgroup><col style="width:42%"><col style="width:58%"></colgroup><thead><tr><th>장점</th><th>한계</th></tr></thead><tbody><tr><td>PR 이용률이 (적어도 이론상) 매우 높음</td><td>실제로는 droplet 대부분이 배기로 가고, 이용률은 보통 <b>5~15 %</b>. 그래도 spin coating보다는 훨씬 높음</td></tr><tr><td>Spin이 불가능하거나 균일도·edge coverage가 안 나오는 임의 형상의 기판에 coating 가능</td><td>단차 위의 미세한 난류 때문에 두께가 균일하지 않음. 대개 <b>위쪽 모서리는 얇아지고</b> sidewall 근처 홈은 두꺼워짐</td></tr><tr><td></td><td><b>1 μm 미만</b>의 얇은 연속막은 어려움. 착지 위치가 통계적으로 분포하므로, droplet이 서로 이어지려면 최소한의 밀도가 필요</td></tr></tbody></table></div><p class="meta">원문 p.1</p></section>
+<section><h2 id="s3">3. 분무 장비와 PR</h2><h3 id="s3-1">3-1. 분무 방식</h3><ul><li><b>Nozzle</b>: 일반 airbrush처럼 PR을 분무하는, 기술적으로 가장 단순한 방식. Nozzle의 저압 쪽에 응결하는 대기의 수분이나 particle로 PR이 오염되지 않게 <b>순수한 N₂</b>를 쓴다.</li><li><b>초음파 분무</b>: 고주파 기계 진동을 PR에 가해 분무하고, carrier gas로 기판까지 보낸다.</li></ul><h3 id="s3-2">3-2. PR의 점도</h3><p>어떤 방식이든 보통 <b>몇 cSt</b>의 낮은 점도가 필요하다. 점도를 바꾸면 droplet 생성 속도와 지름 분포가 달라진다. Solvent로 희석할 때는 PR과 맞지 않는 solvent가 있다는 점과, 많이 희석한 PR은 노화가 빨라 particle이 생긴다는 점을 고려해야 한다.</p><p class="meta">원문 p.1~2</p></section>
+<section><h2 id="s4">4. 비행 중과 착지</h2><h3 id="s4-1">4-1. Solvent 증발</h3><p>단차 있는 기판에서 edge coverage를 얻으려면, nozzle에서 기판까지 날아가는 동안 solvent의 <b>일정 비율이 증발해야</b> 한다. 점도가 올라가야 착지한 PR이 크게 흘러 모이며 모서리에서 물러나는 것을 막는다. 그러면서도 μm 크기에서는 막이 평탄해질 만큼의 유동성은 남아야 한다.</p><p>반대로 너무 많이 증발하면 연속막이 만들어지지 않는다. 최악의 경우 droplet이 solvent를 거의 잃고 수지 particle이 되어 기판에 붙지 않는다.</p><p>증발 속도는 온도, 상대 속도, 공기의 증기 포화도, solvent 조성·농도와 droplet 지름, 내부 확산에 좌우된다.</p><p>실제로는 증기압이 다른 solvent를 <b>2종 이상</b> 섞어(예: PGMEA + MEK 또는 acetone) 희석해, 공정마다 점도를 맞춘다.</p><h3 id="s4-2">4-2. 기판까지의 수송</h3><p>Droplet은 낙하 속도가 1 mm/s에도 훨씬 못 미쳐 carrier gas가 필요하다. 표면 바로 위의 laminar·turbulent flow는 모서리와 trench의 균일한 coating을 어렵게 한다.</p><h3 id="s4-3">4-3. 막이 만들어지는 모습</h3><p>평탄한(단차 없는) Si wafer에서는 불규칙하게 내려앉은 droplet이 점점 겹치며 연속막이 되고, 남은 solvent가 아직 많아 평탄해지기 시작한다.</p><figure class="srcfig"><img src="images/fig62.png" onerror="this.parentNode.classList.add('missing')" width="700" height="513" alt="spray coating 중 연속막이 만들어지는 순간 사진"><p class="figref">원문 Fig. 62 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 62. Spray coating 중의 연속 촬영(왼쪽 위에서 시계 방향). 흩어진 droplet이 겹쳐 연속막이 되고 평탄해진다, 원문 p.3 (출처: MicroChemicals, Spray Coating)</figcaption></figure><p class="meta">원문 p.2~3</p></section>
+<section><h2 id="s5">5. Wetting, edge coverage, 거칠기</h2><h3 id="s5-1">5-1. Wetting</h3><p>Droplet이 기판을 잘 적셔야 연속막이 생긴다. 이를 위해 <a href="../ref-pretreatment/index.html">기판 전처리</a>를 최적화해야 하며, 좋은 wetting과 접착은 전처리로 얻는다.</p><h3 id="s5-2">5-2. 매끄러움과 edge coverage의 절충</h3><div class="table-wrap tbl c3"><table><colgroup><col style="width:36%"><col style="width:38%"><col style="width:26%"></colgroup><thead><tr><th>착지한 PR의 상태</th><th>Edge coverage</th><th>표면</th></tr></thead><tbody><tr><td>점도가 낮은(남은 solvent가 많은) 상태가 오래감</td><td>나쁨. PR이 크게 흘러 모서리는 아주 얇거나 덮이지 않음</td><td>비교적 매끄러움</td></tr><tr><td>점도가 지나치게 높음</td><td>좋음. 흐르지 않음</td><td>거침. 극단적으로는 droplet 모양 그대로 남음</td></tr></tbody></table></div><figure class="srcfig"><img src="images/fig61.png" onerror="this.parentNode.classList.add('missing')" width="742" height="232" alt="단차 기판 위 PR 단면 모델"><p class="figref">원문 Fig. 61 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 61. 단차 기판 위 PR의 계산 단면. 왼쪽: 최적의 edge coverage, 가운데: 점도가 너무 낮은 상태가 오래감, 오른쪽: wetting·접착이 좋지 않음, 원문 p.2 (출처: MicroChemicals, Spray Coating)</figcaption></figure><p class="meta">원문 p.3</p></section>
+<section><h2 id="s6">6. 조절하는 방법</h2><p>최적점을 찾으려면 착지 후의 <b>점도와 그 시간 변화</b>를 맞춰야 하며, 바꿀 수 있는 변수가 많다. 아래는 edge coverage를 높이는(대신 표면이 덜 매끄러워지는) 방향이다.</p><div class="table-wrap tbl c2"><table><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th>어디서</th><th>방법</th></tr></thead><tbody><tr><td>비행 중 증발을 빠르게</td><td>Spray resist의 고비점 solvent(PGMEA 등) 초기 비율을 낮춤</td></tr><tr><td>비행 중 증발을 빠르게</td><td>Droplet을 작게 (초기 solvent 농도를 높이거나 nozzle 설정 조정)</td></tr><tr><td>비행 중 증발을 빠르게</td><td>Nozzle과 기판의 거리를 늘려 비행 시간을 길게</td></tr><tr><td>쌓인 막의 증발을 빠르게</td><td>기판을 약 <b>40~60 °C</b>로 가열</td></tr><tr><td>쌓인 막의 증발을 빠르게</td><td>Spray rate를 낮춰 막이 마를 시간을 줌</td></tr></tbody></table></div><p>표면을 더 매끄럽게 하려면 <b>반대 방향</b>으로 조정하면 되지만, edge coverage는 나빠지는 쪽이 된다.</p><p class="meta">원문 p.3~4</p></section>
+<section><h2 id="s7">7. Spray용 PR</h2><p>원리적으로 어떤 PR도 spray resist로 만들 수 있으므로, 먼저 필요한 mode와 해상도로 고른다. 최적 solvent 조성은 기판, 매끄러움과 edge coverage의 우선순위, 장비 조건에 달려 있다. Ready-to-use로 AZ 4999, TI spray가 있다.</p><p class="meta">원문 p.4</p></section>
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>
