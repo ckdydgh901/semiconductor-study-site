@@ -66,6 +66,16 @@ window.SITE.topics.push(
       updated: "2026-11-29"
     },
     {
+      id: "ref-peb",
+      area: "ref",
+      title: "Post Exposure Bake",
+      short: "PEB",
+      category: "Bake",
+      summary: "화학증폭형, image reversal, negative, 반사 기판에서 PEB를 하는 이유와 조건.",
+      tags: ["PEB", "Post Exposure Bake", "화학증폭형", "Image reversal", "Cross-linking", "Standing wave"],
+      updated: "2026-11-30"
+    },
+    {
       id: "ref-development",
       area: "ref",
       title: "Development",
