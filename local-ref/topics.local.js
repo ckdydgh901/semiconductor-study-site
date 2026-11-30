@@ -13,7 +13,7 @@ window.SITE.topics.push(
       category: "재료",
       summary: "Resin·PAC·Solvent의 역할, 광반응과 용해 속도, 열·화학·광학적 성질.",
       tags: ["PR", "Novolac", "DNQ", "PAC", "PGMEA", "Resin", "Solvent", "흡수 스펙트럼", "점도"],
-      updated: "2026-11-29"
+      updated: "2026-11-30"
     },
     {
       id: "ref-selection",
@@ -53,7 +53,7 @@ window.SITE.topics.push(
       category: "도포",
       summary: "원리와 두께 조절, edge bead와 도포 결함, 후막 도포.",
       tags: ["Spin coating", "rpm", "Edge bead", "Comet", "기포", "후막", "다중 코팅"],
-      updated: "2026-11-29"
+      updated: "2026-11-30"
     },
     {
       id: "ref-spray-coating",
@@ -113,7 +113,7 @@ window.SITE.topics.push(
       category: "노광",
       summary: "광반응, 노광 장비와 광원, dose, bleaching, contrast, 회절, grey-tone, N₂ 발생.",
       tags: ["Exposure", "g-line", "h-line", "i-line", "Stepper", "Mask aligner", "Contrast", "Bleaching", "회절", "Grey-tone"],
-      updated: "2026-11-29"
+      updated: "2026-11-30"
     },
     {
       id: "ref-optical",
@@ -143,7 +143,7 @@ window.SITE.topics.push(
       category: "현상",
       summary: "현상액의 종류와 선택, 분자 수준의 현상, 농도·온도·소모와 exposure dose의 영향.",
       tags: ["Development", "TMAH", "KOH", "MIF", "Selectivity", "Dark erosion", "T-topping"],
-      updated: "2026-11-29"
+      updated: "2026-11-30"
     },
     {
       id: "ref-hardbake",
@@ -153,7 +153,7 @@ window.SITE.topics.push(
       category: "Bake",
       summary: "현상 후 가열이 패턴에 하는 일: 가교, 취성, reflow, deep UV 경화.",
       tags: ["Hardbake", "Reflow", "Deep UV", "가교", "연화 온도"],
-      updated: "2026-11-29"
+      updated: "2026-11-30"
     },
     {
       id: "ref-removal",
