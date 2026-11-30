@@ -284,5 +284,25 @@ window.SITE.topics.push(
       summary: "도포·노광·현상·접착·식각·도금·lift-off·제거의 증상별 원인과 대책.",
       tags: ["Trouble-shooting", "Edge bead", "Dark erosion", "접착", "기포"],
       updated: "2026-11-30"
+    },
+    {
+      id: "ref-si-ingot",
+      area: "ref",
+      title: "Silicon ingot 생산",
+      short: "Si ingot",
+      category: "웨이퍼",
+      summary: "Quartz 환원, Siemens 정제, Czochralski와 float-zone 단결정 성장.",
+      tags: ["Si", "Czochralski", "Float-zone", "Siemens", "trichlorosilane"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-si-wafer",
+      area: "ref",
+      title: "Silicon wafer 생산과 사양",
+      short: "Si wafer",
+      category: "웨이퍼",
+      summary: "Slicing부터 polishing까지와 flat, 비저항, 두께, TTV·bow·warp 규격.",
+      tags: ["Wafer", "Wire saw", "Flat", "TTV", "비저항"],
+      updated: "2026-11-30"
     }
 );
