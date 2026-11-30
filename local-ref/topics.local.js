@@ -116,6 +116,16 @@ window.SITE.topics.push(
       updated: "2026-11-29"
     },
     {
+      id: "ref-optical",
+      area: "ref",
+      title: "PR의 광학 parameter",
+      short: "광학 parameter",
+      category: "노광",
+      summary: "흡수 계수, Cauchy 상수, Dill parameter의 수식과 PR별 수치.",
+      tags: ["흡수 계수", "Cauchy", "Dill", "굴절률", "Penetration depth"],
+      updated: "2026-11-30"
+    },
+    {
       id: "ref-peb",
       area: "ref",
       title: "Post Exposure Bake",
@@ -144,6 +154,16 @@ window.SITE.topics.push(
       summary: "현상 후 가열이 패턴에 하는 일: 가교, 취성, reflow, deep UV 경화.",
       tags: ["Hardbake", "Reflow", "Deep UV", "가교", "연화 온도"],
       updated: "2026-11-29"
+    },
+    {
+      id: "ref-removal",
+      area: "ref",
+      title: "PR 제거",
+      short: "PR 제거",
+      category: "제거",
+      summary: "안 지워지는 원인, solvent·alkali·전용 stripper, O₂ plasma.",
+      tags: ["Stripping", "Remover", "NMP", "DMSO", "Ashing"],
+      updated: "2026-11-30"
     },
     {
       id: "ref-image-reversal",
