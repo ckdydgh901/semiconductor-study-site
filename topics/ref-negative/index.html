@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negative resist 공정</title>
+<meta name="description" content="가교형 negative PR의 노광, PEB, 현상·제거와 제품별 용도">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-negative">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">Negative</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Negative resist 공정</h1>
+      <p class="meta">가교형 negative PR의 노광, PEB, 현상·제거와 제품별 용도</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/negative_resist_processing.pdf" target="_blank" rel="noopener">MicroChemicals, Processing of AZ® Negative Resists</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 원문 그림은 공개 페이지에 싣지 않으며 원문 링크에서 볼 수 있습니다. 수치와 조건은 업체 자료 기준이고, 그래프에서 읽은 값은 대략값입니다.</div>
+    </header>
+<section><h2 id="s1">1. Negative PR의 특징</h2><p><b class="k">Negative PR</b>은 positive와 반대로, 노광하지 않은 부분이 현상액에 녹고 <b>노광한 부분이 남는다</b>. Image reversal PR의 negative mode와 비슷하지만 큰 차이가 있다. 대부분의 image reversal PR과 달리 negative PR은 노광부가 <b>cross-linking</b>한다. 이것이 화학적·열적 안정성은 물론, 공정 끝에 PR을 제거하는 방법에도 영향을 준다.</p><p class="meta">원문 p.1</p></section>
+<section><h2 id="s2">2. 노광</h2><h3 id="s2-1">2-1. 감광 파장</h3><p>AZ nLOF 2000 계열, 15 nXT, 125 nXT는 약 <b>340~380 nm</b>에 감광하는 i-line PR이다. g선과 h선은 PR 막을 대부분 그냥 통과하므로, 노광할 때 filter로 걸러낼 필요는 없다.</p><h3 id="s2-2">2-2. Chemical amplification</h3><p>AZ 15 nXT와 125 nXT는 화학증폭형이다. 흡수한 광자 하나당 여러 번의 가교 반응이 일어나므로 흡수 계수를 아주 낮게 만들 수 있다. 그래서 수십 μm(15 nXT)에서 수백 μm(125 nXT)의 아주 두꺼운 막도 적당한 dose로 노광할 수 있다.</p><h3 id="s2-3">2-3. Exposure dose</h3><div class="table-wrap tbl c2"><table><colgroup><col style="width:18%"><col style="width:82%"></colgroup><thead><tr><th>Dose</th><th>결과</th></tr></thead><tbody><tr><td>부족</td><td>가교가 불완전하거나, 광학적으로 두꺼운 막에서는 가교가 기판까지 닿지 않음. 노광부가 현상액에 더 깎임. Lift-off에서 기판 근처에 negative profile(undercut)을 만들려면 오히려 바람직할 수 있음</td></tr><tr><td>과다</td><td>회절, 산란, 기판 반사로 노광되지 않아야 할 곳까지 가교. 구조가 넓어져 좁은 opening이 현상되지 않음</td></tr></tbody></table></div><h3 id="s2-4">2-4. Bleaching이 없다</h3><p>DNQ계 PR과 달리 AZ negative PR은 <b>bleaching하지 않는다</b>. 비교적 흡수가 강한 AZ nLOF 2000 계열(i선 침투 깊이 1~2 μm)은 약 10 μm보다 두꺼운 막을 기판까지 노광할 수 없다. 그 결과 기판 근처가 가교되지 않고 현상액에 녹는 상태로 남아, 점점 커지는 undercut을 얻는다. Lift-off에 특히 유리한 profile이다.</p><p class="meta">원문 p.1</p></section>
+<section><h2 id="s3">3. Post Exposure Bake</h2><h3 id="s3-1">3-1. 막에서 일어나는 일</h3><div class="table-wrap tbl c3"><table><colgroup><col style="width:24%"><col style="width:44%"><col style="width:32%"></colgroup><thead><tr><th>PR</th><th>가교 방식</th><th>PEB</th></tr></thead><tbody><tr><td>AZ nLOF 2000 계열, 15 nXT</td><td>노광이 melamine cross-linker를 활성화 → PEB에서 짧은 phenolic resin 분자들이 긴 사슬로 연결</td><td><b>필수</b>. PEB가 없으면 의미 있는 가교가 없어, 노광부가 비노광부와 비슷한 속도로 녹음</td></tr><tr><td>AZ 125 nXT</td><td>노광이 상온에서 acrylic monomer의 photopolymerization 시작</td><td>필요 없음</td></tr></tbody></table></div><h3 id="s3-2">3-2. Bake 조건</h3><p>PR에 따라 다르며 보통 <b>110~125 °C에서 1~2분</b>이다.</p><ul><li>낮거나 짧으면 가교가 약해 현상에서 노광부의 깎임이 늘어난다.</li><li>너무 뜨겁거나 길면 노광하지 않은 부분까지 열가교되어 현상이 훨씬 느려진다.</li><li>Image reversal bake와 마찬가지로, 안정한 공정에는 정해진 시간 동안 온도를 ±1~2 °C로 유지해야 한다. Oven에서는 어려워 critical한 공정에는 hotplate가 강력히 권장된다.</li><li>Hotplate에서도 기판 표면 온도의 변화는 기판에 민감하므로, 두껍거나 열전도가 나쁜 기판, gap이 있는 경우는 따로 최적화한다.</li></ul><p class="meta">원문 p.1~2</p></section>
+<section><h2 id="s4">4. 현상, lift-off, stripping</h2><div class="table-wrap tbl c3"><table><colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup><thead><tr><th>단계</th><th>권장</th><th>주의</th></tr></thead><tbody><tr><td>현상액</td><td>TMAH계 AZ 326·726·826 MIF, 그리고 AZ 303</td><td>NaOH·KOH계 AZ 351B·400K도 되는 경우가 있지만 첫 번째 선택으로 권하지는 않음</td></tr><tr><td>Stripper</td><td>NMP, DMSO 같은 유기 용매. 가교가 심하지 않으면 AZ 100 Remover도 가능</td><td>두께와 가교도에 따라 60~80 °C로 가열</td></tr><tr><td>가교가 심한 막</td><td>TechniStrip 계열이 훨씬 적합 (stripper와 lift-off 모두)</td><td>잔사 없이 제거하려면 초음파가 필요할 수 있음</td></tr><tr><td>저비점 용매</td><td>이론상 stripper로 가능</td><td>높은 온도에서 쓸 수 없어 성능이 제한됨</td></tr><tr><td>Lift-off 용액</td><td>Stripper와 같은 권장</td><td>AZ 100 Remover는 lift-off에는 적합하지 않음</td></tr></tbody></table></div><p class="meta">원문 p.2</p></section>
+<section><h2 id="s5">5. 제품별 용도</h2><h3 id="s5-1">5-1. AZ nLOF 2000 계열: lift-off</h3><p>Lift-off에 최적화한 계열이다. 약 1~15 μm 두께에서 undercut을 어느 정도까지 조절할 수 있고, 두꺼워질수록 기판 근처가 노광되지 않아(가교되지 않고 녹는 상태) undercut이 더 커진다.</p><figure class="srcfig"><img src="images/fig108.png" onerror="this.parentNode.classList.add('missing')" width="742" height="264" alt="AZ nLOF 2000 계열의 현상 결과"><p class="figref">원문 Fig. 108 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 108. 왼쪽: 2.0 μm nLOF 2020의 700 nm bar. 가운데: 3.5 μm nLOF 2035의 900 nm line. 오른쪽: 22 μm로 두껍게 바른 nLOF 2070은 기판 근처가 가교되지 않아 undercut이 매우 크다, 원문 p.2 (출처: MicroChemicals, Processing of AZ® Negative Resists)</figcaption></figure><p>가교되어 있어 높은 온도에서도 열에 의해 물러지지 않는다. 다만 증착 중 온도는 140~150 °C를 넘기지 않는 것이 좋다. 가교도가 너무 올라가 lift-off가 매우 어려워지기 때문이다. 가교가 심한 막의 lift-off·stripping에는 TechniStrip NI555가 권장된다.</p><h3 id="s5-2">5-2. AZ 15 nXT: 수직 sidewall과 도금</h3><p>약 5~25 μm 두께에서 수직 sidewall을 얻을 수 있다. 화학적 안정성이 높고 일반적인 기판에 잘 붙어 <b>전기도금</b>에 특히 적합하다. 가교가 심한 막의 stripper는 TechniStrip NI555다.</p><figure class="srcfig"><img src="images/fig109.png" onerror="this.parentNode.classList.add('missing')" width="742" height="234" alt="AZ 15 nXT 10 μm 막의 5 μm 구조"><p class="figref">원문 Fig. 109 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 109. 10 μm 두께 AZ 15 nXT에 현상한 5 μm bar, 사각 기둥, 사각 opening, 원문 p.3 (출처: MicroChemicals, Processing of AZ® Negative Resists)</figcaption></figure><h3 id="s5-3">5-3. AZ 125 nXT: 초후막</h3><p>15 nXT의 적용 범위를 약 30~150 μm까지 넓힌다. 공정을 맞추면 수백 μm도 가능하다. 두껍거나 가교가 심한 막의 stripper는 TechniStrip P1316 또는 P1331이다.</p><figure class="srcfig"><img src="images/fig110.png" onerror="this.parentNode.classList.add('missing')" width="750" height="289" alt="AZ 125 nXT 60 μm 막의 미세 구조"><p class="figref">원문 Fig. 110 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 110. 60 μm 두께 AZ 125 nXT에서 왼쪽에서 오른쪽으로 점점 작은 구조(60 → 10 μm). 높은 aspect ratio를 보여 준다, 원문 p.3 (출처: MicroChemicals, Processing of AZ® Negative Resists)</figcaption></figure><p class="meta">원문 p.2~3</p></section>
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

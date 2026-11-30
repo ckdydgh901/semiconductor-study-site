@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image reversal 공정</title>
+<meta name="description" content="Positive와 negative로 모두 쓰는 PR의 공정과 undercut 만들기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-image-reversal">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">Image reversal</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Image reversal 공정</h1>
+      <p class="meta">Positive와 negative로 모두 쓰는 PR의 공정과 undercut 만들기</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/image_reversal_resists.pdf" target="_blank" rel="noopener">MicroChemicals, Image Reversal Resists and their Processing</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 원문 그림은 공개 페이지에 싣지 않으며 원문 링크에서 볼 수 있습니다. 수치와 조건은 업체 자료 기준이고, 그래프에서 읽은 값은 대략값입니다.</div>
+    </header>
+<section><h2 id="s1">1. Image reversal PR의 용도</h2><p><b class="k">Image reversal PR</b>은 positive로도, negative(image reversal mode)로도 공정할 수 있어, 한 PR을 두 방식으로 쓰고 싶은 경우에 적합하다.</p><p>Image reversal mode에서는 공정 조건을 맞추면 <b>undercut</b>이 있는 resist sidewall을 얻는다. 주 용도는 <b>lift-off</b>다. Undercut 덕분에 증착하는 재료가 PR 측벽 끝을 덮지 않거나 덜 덮어, PR을 깨끗하게 떼어 낼 수 있다.</p><p>Image reversal bake에서 열적·화학적 내성이 약간 좋아져 습식·건식 식각이나 도금에서 어느 정도 이점도 있다. 그러나 공정 단계가 늘어 시간이 더 걸리고 수직 sidewall을 얻기 어렵거나 불가능하다는 단점이 대개 이를 상쇄한다. 그러므로 undercut이 필요 없는 대부분의 공정은 알맞은 positive 공정을 최적화하는 편이 낫다.</p><p class="meta">원문 p.1</p></section>
+<section><h2 id="s2">2. 공정 순서</h2><p>Positive 공정에 <b>image reversal bake</b>와 <b>flood exposure</b>가 추가된다. 이 두 단계가 처음 노광한 부분은 현상액에 녹지 않게, 아직 노광하지 않은 부분은 녹게 만든다. 두 단계를 빼면 보통의 positive PR처럼 동작해 positive 모양의 sidewall이 되며, undercut은 image reversal mode에서만 얻는다.</p><div class="flow"><span class="chip c1">Coating·softbake</span><span class="arrow">→</span><span class="chip c2">1차 노광 (mask)</span><span class="arrow">→</span><span class="chip c1">N₂ 배출 대기</span><span class="arrow">→</span><span class="chip c2">Image reversal bake</span><span class="arrow">→</span><span class="chip c1">Rehydration</span><span class="arrow">→</span><span class="chip c2">Flood exposure</span><span class="arrow">→</span><span class="chip c1">현상</span></div><p class="meta">원문 p.1</p></section>
+<section><h2 id="s3">3. 1차 노광</h2><p>패턴을 정하는 첫 노광은 photomask로, <b>현상 후 기판에 남을 부분</b>을 노광한다. 따라서 mask는 positive용과 반대(inverted)다. 이 exposure dose가 resist profile을 크게 좌우한다.</p><figure class="srcfig"><img src="images/fig104.png" onerror="this.parentNode.classList.add('missing')" width="349" height="360" alt="1차 노광 dose와 undercut"><p class="figref">원문 Fig. 104 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 104. Image reversal 공정에서 1차 exposure dose가 낮을수록 현상 후 undercut이 커지는 경향, 원문 p.1 (출처: MicroChemicals, Image Reversal Resists and their Processing)</figcaption></figure><div class="table-wrap tbl c3"><table><colgroup><col style="width:18%"><col style="width:42%"><col style="width:40%"></colgroup><thead><tr><th>Dose</th><th>막 속에서 일어나는 일</th><th>결과</th></tr></thead><tbody><tr><td>너무 낮음</td><td>Image reversal bake가 표면 근처조차 전환하지 못함</td><td>현상 때 깎임이 늘어 막이 크게 얇아지고, 그만큼 undercut도 줄어듦</td></tr><tr><td>낮음</td><td>기판 근처가 표면보다 훨씬 적은 빛을 받아 대체로 녹는 상태로 남음</td><td>Undercut이 뚜렷</td></tr><tr><td>높음</td><td>기판까지 균일하게 노광</td><td>Undercut이 거의 없음</td></tr><tr><td>너무 높음</td><td>산란, 회절, 반사로 어두워야 할 곳까지 노광</td><td>남는 구조가 원하는 것보다 훨씬 커지고, 좁은 space는 현상이 어렵거나 불가</td></tr></tbody></table></div><p>Undercut은 막 두께가 빛의 침투 깊이(AZ 5214E, TI 35 ESX는 예컨대 1~2 μm)에 비해 클수록, 받는 dose의 깊이 분포가 커져 더 뚜렷해진다.</p><p class="meta">원문 p.1~2</p></section>
+<section><h2 id="s4">4. Image reversal bake</h2><h3 id="s4-1">4-1. 막에서 일어나는 일</h3><p>노광 후 기판을 가열하면 <b>노광된 부분은 현상되는 능력을 잃고</b>, 노광되지 않은 부분은 감광성을 그대로 유지한다. 최적 조건은 PR과 원하는 profile에 따라 다르며 보통 <b>110~130 °C에서 몇 분</b>이다. 자세한 값은 technical data sheet를 따른다.</p><h3 id="s4-2">4-2. Bake 조건의 영향</h3><div class="table-wrap tbl c3"><table><colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup><thead><tr><th>온도·시간</th><th>전환되는 범위</th><th>결과</th></tr></thead><tbody><tr><td>너무 낮음·짧음</td><td>강하게 노광된 표면 부분조차 전환하지 못함</td><td>노광부까지 크게 깎여 막이 얇아지고 치수 정확도 저하, undercut이 생길 수 있음</td></tr><tr><td>낮음·짧음</td><td>주로 강하게 노광된 표면</td><td>뚜렷하고 점점 커지는 undercut</td></tr><tr><td>높음·김</td><td>약하게 노광된 기판 근처까지</td><td>Undercut이 덜 뚜렷</td></tr><tr><td>너무 높음·김</td><td>아직 현상하지 않은 PR의 PAC 상당량이 열분해 (Fig. 105)</td><td>Flood exposure 뒤의 현상이 느려짐</td></tr></tbody></table></div><figure class="srcfig"><img src="images/fig105.png" onerror="this.parentNode.classList.add('missing')" width="372" height="355" alt="bake 온도와 시간에 따른 남은 DNQ 비율"><p class="figref">원문 Fig. 105 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 105. Image reversal bake에서 온도와 시간에 따라 PAC의 일부가 파괴된다, 원문 p.2 (출처: MicroChemicals, Image Reversal Resists and their Processing)</figcaption></figure><div class="table-wrap tbl c4"><table><colgroup><col style="width:25%"><col style="width:27%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Bake 온도</th><th>2분 후 남은 DNQ</th><th>8분 후</th><th>14분 후</th></tr></thead><tbody><tr><td>100 °C</td><td>약 99 %</td><td>약 95 %</td><td>약 91 %</td></tr><tr><td>110 °C</td><td>약 97 %</td><td>약 87 %</td><td>약 77 %</td></tr><tr><td>120 °C</td><td>약 90 %</td><td>약 67 %</td><td>약 50 %</td></tr><tr><td>130 °C</td><td>약 77 %</td><td>약 35 %</td><td>약 17 %</td></tr><tr><td>140 °C</td><td>약 53 %</td><td>약 7 %</td><td>약 1 %</td></tr></tbody></table></div><p>그래프의 값은 눈으로 읽은 대략값이다.</p><h3 id="s4-3">4-3. 기포</h3><p>AZ 5214E와 TI image reversal PR은 DNQ계라 노광할 때 N₂가 나온다. 이 N₂가 빠져나갈 시간이 없으면, image reversal bake에서 PR이 물러지면서 기포가 생길 수 있다. 현상 후에야 profile의 crater 같은 구조로 보이기도 한다.</p><p>따라서 <b>reversal bake 전에 N₂를 빼는 대기</b>가 중요하다. 필요한 시간은 PR과 특히 두께에 달려 있어, 약 1~2 μm 막은 몇 분, 10 μm를 넘는 막은 몇 시간이다. 두꺼운 막이 필요하면 노광 중에 gas가 나오지 않는 lift-off용 negative PR(AZ nLOF 2000 계열)을 대신 검토하는 것이 좋다.</p><h3 id="s4-4">4-4. 기판과 장비</h3><ul><li>안정한 공정을 위해 reversal bake 온도는 정해진 시간 동안 <b>±1~2 °C</b>로 일정해야 한다.</li><li>Convection oven에서는 지키기 어려우므로, critical한 공정에는 hotplate가 강력히 권장된다.</li><li>Hotplate에서도 기판 표면(곧 PR 막)의 온도 변화는 기판에 민감하다. 두껍거나 열전도가 나쁜 기판, hotplate와 기판 사이에 gap이 있는 경우는 조건을 따로 최적화한다.</li></ul><p class="meta">원문 p.2</p></section>
+<section><h2 id="s5">5. Flood exposure</h2><p>Reversal bake 뒤에 mask 없이 전면을 노광해, 아직 노광되지 않은 부분을 현상할 수 있게 만든다. 기판까지 이어지는 undercut을 얻으려면 기판 근처도 충분한 dose를 받아야 한다.</p><p>Overexposure는 공정을 해치지 않는다. 이미 노광된 부분은 reversal bake로 감광성을 잃었기 때문이다. 그래서 같은 막을 <b>positive mode로 노광할 때 필요한 dose의 2~3배 이상</b>이 권장된다.</p><p>약 3 μm를 넘는 후막에서는 positive 후막 노광과 같은 점을 챙겨야 한다.</p><ul><li>Reversal bake 뒤의 막은 물이 없는 상태이고 DNQ계 PR의 노광에는 최소한의 물이 필요하므로, <b>flood exposure 전에도 rehydration</b>이 필요하다 (<a href="../ref-rehydration/index.html">Rehydration</a>).</li><li>Dose가 비교적 크므로, 노광 중 나오는 N₂로 기포나 균열이 생길 수 있다.</li></ul><p class="meta">원문 p.3</p></section>
+<section><h2 id="s6">6. 현상과 undercut</h2><h3 id="s6-1">6-1. Development rate</h3><p>주로 사용한 PR과 image reversal bake의 온도·시간에 좌우된다. Bake가 뜨겁고 길수록 열분해된 PAC의 비율이 커진다. 일반적인 현상액에서 분당 1 μm를 넘는 속도가 바람직하지만 필수는 아니다.</p><h3 id="s6-2">6-2. Undercut의 형성</h3><p><b>Over-development</b>의 정도(기판이 드러난 뒤의 현상 시간이 전체 현상 시간에서 차지하는 비율)가 undercut을 크게 좌우한다. Undercut은 주로 PR이 다 열린 <b>뒤에</b> 점점 뚜렷해진다.</p><figure class="srcfig"><img src="images/fig106.png" onerror="this.parentNode.classList.add('missing')" width="399" height="556" alt="현상 시간별 resist 단면"><p class="figref">원문 Fig. 106 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 106. 현상 단계별 단면. Undercut이 주로 기판이 드러난 뒤에 발달한다. 시간은 현상 시작부터, 원문 p.3 (출처: MicroChemicals, Image Reversal Resists and their Processing)</figcaption></figure><ul><li>3~11초: 표면에서부터 둥근 홈이 점점 깊어진다.</li><li>19초: 기판까지 열리며 sidewall이 거의 수직에 가깝다.</li><li>22~46초: 시간이 갈수록 아래쪽이 더 파여 undercut이 커진다.</li></ul><p><b>30 % over-development</b>가 최적화의 좋은 출발점이다. Aspect ratio가 큰 경우에는, 양쪽에서 파고든 undercut이 좁은 PR 구조를 끊어(short-circuit) 기판에서 떨어뜨리지 않게 주의한다.</p><p class="meta">원문 p.3</p></section>
+<section><h2 id="s7">7. PR 두께와 lift-off</h2><p>방향성이 있는 증착(directed evaporation)에서는 올리는 재료의 두께가 PR 두께보다 두꺼워질 수도 있다. 증발한 재료가 열린 부분 위에서 천천히 서로 붙으며, 뒤이어 오는 재료에 대해 점점 좁아지는 shadow mask를 만들기 때문이다.</p><figure class="srcfig"><img src="images/fig107.png" onerror="this.parentNode.classList.add('missing')" width="492" height="205" alt="undercut과 증착 두께"><p class="figref">원문 Fig. 107 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 107. Undercut profile과 방향성 증착을 쓰면, 이론상 PR 두께보다 두꺼운 층도 올릴 수 있다(오른쪽), 원문 p.4 (출처: MicroChemicals, Image Reversal Resists and their Processing)</figcaption></figure><ul><li>그래도 lift-off를 쉽고 깨끗하게 하려면 PR 두께를 올리는 재료보다 <b>훨씬 두껍게</b> 하는 것이 좋다.</li><li>방향성이 없는 sputtering은 sidewall에도 항상 막이 덮이므로 더욱 그렇다.</li><li>PR 두께의 상한은 필요한 해상도와, 후막 공정이 더 복잡해지는 점이 정한다.</li></ul><p class="meta">원문 p.3~4</p></section>
+<section><h2 id="s8">8. Image reversal PR과 negative PR의 선택</h2><div class="table-wrap tbl c3"><table><colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup><thead><tr><th>항목</th><th>Image reversal PR</th><th>Negative PR</th></tr></thead><tbody><tr><td>사용 방식</td><td>Positive·negative 둘 다</td><td>Negative만</td></tr><tr><td>Flood exposure</td><td>필요</td><td>필요 없음 (공정이 단순)</td></tr><tr><td>N₂ 배출·rehydration</td><td>DNQ계라 필요</td><td>AZ nLOF 2000 계열, 15 nXT, 125 nXT는 DNQ가 없어 불필요</td></tr><tr><td>가교 정도</td><td>현상액에 안 녹게 되지만 많아야 중간 정도</td><td>강하게 가교</td></tr><tr><td>열적·화학적 안정성</td><td>상대적으로 낮음</td><td>높음. Metal 증착 중 둥글어지지 않음</td></tr><tr><td>제거(strip·lift)</td><td>상대적으로 쉬움</td><td>가교 때문에 더 어려움. 특히 앞 공정 온도가 130~140 °C를 넘으면</td></tr></tbody></table></div><p class="meta">원문 p.4</p></section>
+<section><h2 id="s9">9. Image reversal PR 제품</h2><div class="table-wrap tbl c3"><table><colgroup><col style="width:22%"><col style="width:18%"><col style="width:60%"></colgroup><thead><tr><th>제품</th><th>막 두께</th><th>특징</th></tr></thead><tbody><tr><td>AZ 5214E</td><td>1~2 μm</td><td>얇고 고해상도. 희석하면 더 얇게도 가능하지만, 얇아질수록 undercut을 얻기 어려움(침투 깊이가 막보다 훨씬 크면 기판까지 거의 균일하게 노광되어 dose 기울기가 없음)</td></tr><tr><td>TI 35E, TI 35ESX</td><td>3~5 μm</td><td>5214E 다음 두께. 더 두꺼우면 노광 때의 N₂가 reversal bake에서 기포를 만들 수 있어 점점 까다로움</td></tr><tr><td>TI xLift-X</td><td>10 μm 초과 가능</td><td>두꺼울수록 rehydration과 N₂ 배출에 시간이 많이 듦. 대부분의 용도에는 negative PR AZ nLOF 2070이 합리적 대안</td></tr></tbody></table></div><p class="meta">원문 p.4</p></section>
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

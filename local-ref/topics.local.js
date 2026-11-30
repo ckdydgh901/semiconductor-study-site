@@ -46,6 +46,16 @@ window.SITE.topics.push(
       updated: "2026-11-30"
     },
     {
+      id: "ref-rehydration",
+      area: "ref",
+      title: "Rehydration",
+      short: "Rehydration",
+      category: "노광 준비",
+      summary: "노광 전 PR 막의 물 흡수: 필요한 이유, 시간·습도·온도, 후막의 문제.",
+      tags: ["Rehydration", "습도", "DNQ", "후막", "Development rate"],
+      updated: "2026-11-30"
+    },
+    {
       id: "ref-arc",
       area: "ref",
       title: "Anti-reflective coating (TARC·BARC)",
@@ -94,5 +104,25 @@ window.SITE.topics.push(
       summary: "현상 후 가열이 패턴에 하는 일: 가교, 취성, reflow, deep UV 경화.",
       tags: ["Hardbake", "Reflow", "Deep UV", "가교", "연화 온도"],
       updated: "2026-11-29"
+    },
+    {
+      id: "ref-image-reversal",
+      area: "ref",
+      title: "Image reversal 공정",
+      short: "Image reversal",
+      category: "특수 공정",
+      summary: "Image reversal bake와 flood exposure, undercut과 lift-off, 제품 선택.",
+      tags: ["Image reversal", "Undercut", "Lift-off", "Flood exposure", "AZ 5214E"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-negative",
+      area: "ref",
+      title: "Negative resist 공정",
+      short: "Negative",
+      category: "특수 공정",
+      summary: "가교형 negative PR의 노광·PEB·현상·제거와 제품별 용도.",
+      tags: ["Negative", "Cross-linking", "PEB", "Lift-off", "nLOF", "nXT"],
+      updated: "2026-11-30"
     }
 );
