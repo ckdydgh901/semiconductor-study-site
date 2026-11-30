@@ -16,6 +16,16 @@ window.SITE.topics.push(
       updated: "2026-11-29"
     },
     {
+      id: "ref-pretreatment",
+      area: "ref",
+      title: "기판 전처리",
+      short: "전처리",
+      category: "전처리",
+      summary: "세정, dehydration bake, HMDS·TI Prime, 접착이 문제되는 경우와 contact angle.",
+      tags: ["전처리", "HMDS", "Adhesion promoter", "TI Prime", "Piranha", "RCA", "Contact angle"],
+      updated: "2026-11-30"
+    },
+    {
       id: "ref-spin-coating",
       area: "ref",
       title: "Spin coating",
