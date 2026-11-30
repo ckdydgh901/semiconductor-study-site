@@ -274,5 +274,15 @@ window.SITE.topics.push(
       summary: "분자 사이 상호작용, 용해 조건, Hansen diagram, 증기압·안전 지표, 물성표.",
       tags: ["Solvent", "용해도", "Hansen", "증기압", "인화점"],
       updated: "2026-11-30"
+    },
+    {
+      id: "ref-troubleshooting",
+      area: "ref",
+      title: "Lithography 문제 해결",
+      short: "문제 해결",
+      category: "문제 해결",
+      summary: "도포·노광·현상·접착·식각·도금·lift-off·제거의 증상별 원인과 대책.",
+      tags: ["Trouble-shooting", "Edge bead", "Dark erosion", "접착", "기포"],
+      updated: "2026-11-30"
     }
 );
