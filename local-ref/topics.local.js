@@ -33,7 +33,7 @@ window.SITE.topics.push(
       category: "Bake",
       summary: "Solvent를 얼마나, 어떻게 빼는가. 덜 굽거나 더 구웠을 때와 장비·기판의 영향.",
       tags: ["Softbake", "Prebake", "Solvent", "Dark erosion", "Hotplate", "Oven"],
-      updated: "2026-11-29"
+      updated: "2026-11-30"
     },
     {
       id: "ref-exposure",
