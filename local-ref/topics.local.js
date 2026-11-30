@@ -184,5 +184,55 @@ window.SITE.topics.push(
       summary: "가교형 negative PR의 노광·PEB·현상·제거와 제품별 용도.",
       tags: ["Negative", "Cross-linking", "PEB", "Lift-off", "nLOF", "nXT"],
       updated: "2026-11-30"
+    },
+    {
+      id: "ref-wet-etch",
+      area: "ref",
+      title: "Wet etching의 기초",
+      short: "Wet 식각 기초",
+      category: "식각",
+      summary: "산·염기, buffer, 착물, 식각 단계와 PR mask의 안정성.",
+      tags: ["pH", "pKs", "Buffer", "Complex", "Under-etching", "HF"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-metal-etch",
+      area: "ref",
+      title: "금속의 wet etching",
+      short: "금속 식각",
+      category: "식각",
+      summary: "Al, Cr, Au, Cu, Ni, Ag, Ti의 식각액과 반응식, 선택성.",
+      tags: ["Al", "Cr", "Au", "Aqua regia", "Ti"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-si-etch",
+      area: "ref",
+      title: "Si와 SiO₂의 wet etching",
+      short: "Si·SiO₂ 식각",
+      category: "식각",
+      summary: "KOH·TMAH 이방성 식각, HF/HNO₃, HF·BHF.",
+      tags: ["KOH", "TMAH", "이방성", "HF", "BHF", "선택비"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-dry-etch",
+      area: "ref",
+      title: "Dry etching",
+      short: "Dry 식각",
+      category: "식각",
+      summary: "물리·화학적 식각, CF₄ plasma 반응, Bosch process, PR 요건.",
+      tags: ["Plasma", "RIE", "CF₄", "Bosch", "선택비"],
+      updated: "2026-11-30"
+    },
+    {
+      id: "ref-lift-off",
+      area: "ref",
+      title: "Lift-off",
+      short: "Lift-off",
+      category: "패턴 형성",
+      summary: "PR 선택, 증착 조건, flood exposure, 용액과 fence 대책.",
+      tags: ["Lift-off", "Undercut", "Evaporation", "Sputtering"],
+      updated: "2026-11-30"
     }
 );

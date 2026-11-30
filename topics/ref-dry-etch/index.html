@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry etching</title>
+<meta name="description" content="물리·화학적 식각, CF₄ plasma의 반응, Bosch process와 PR의 요건">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-dry-etch">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">Dry 식각</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Dry etching</h1>
+      <p class="meta">물리·화학적 식각, CF₄ plasma의 반응, Bosch process와 PR의 요건</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/dry_etching_photoresist.pdf" target="_blank" rel="noopener">MicroChemicals, Dry Etching</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 수치와 조건은 업체 자료 기준입니다.</div>
+    </header>
+<section><h2 id="s1">1. 원리와 평가 기준</h2><p>Dry etching은 액체에 녹은 물질이 아니라 <b>(적어도 일부) 이온화한 gas</b>의 원자·분자로 재료를 깎는다. 입자의 운동 에너지에 의한 <b>물리적</b> 침식과, 재료와 gas의 <b>화학</b> 반응이 있다.</p><div class="table-wrap tbl c3"><table><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><thead><tr><th>구분</th><th>물리적 침식</th><th>화학적 침식</th></tr></thead><tbody><tr><td>과정</td><td>이온이 재료 원자와 부분 탄성 충돌</td><td>Plasma의 radical이 휘발성 화합물을 만듦</td></tr><tr><td>재료 선택성</td><td>거의 없음</td><td>큼</td></tr><tr><td>방향성</td><td>이온이 기판에 수직인 전기장으로 가속되어 이방성</td><td>압력이 높을수록 점점 등방성</td></tr><tr><td>식각 속도</td><td>낮음</td><td>훨씬 높음</td></tr></tbody></table></div><div class="table-wrap tbl c2"><table><colgroup><col style="width:36%"><col style="width:64%"></colgroup><thead><tr><th>기술</th><th>특징</th></tr></thead><tbody><tr><td>Plasma etching</td><td>화학적 침식 중심. Si·SiO₂를 염소·불소계 탄화수소로 등방성, 고선택 식각</td></tr><tr><td>Sputter etching (ion milling)</td><td>불활성 gas 이온을 가속해 물리적으로 침식</td></tr><tr><td>RIE (reactive ion etching)</td><td>둘의 결합. Plasma에서 만든 반응성 radical을 기판 쪽으로 가속</td></tr></tbody></table></div><h3 id="s1-1">1-1. 평가 기준</h3><div class="eq"><span>식각 속도 = <span class="frac"><span>깎인 두께</span><span>시간</span></span></span><span>선택비 = <span class="frac"><span>재료 A의 식각 속도</span><span>재료 B의 식각 속도</span></span></span><span>이방성 = <span class="frac"><span>표면에 수직인 식각 속도</span><span>표면에 평행한 식각 속도</span></span></span></div><div class="eqhelp"><p><b>식 읽는 법</b></p><p><b>선택비</b>는 함께 노출된 두 재료의 속도비다. Mask인 PR과 식각할 재료일 수도, 차례로 식각할 위아래 두 층일 수도 있다.</p><p><b>이방성</b>은 1이면 완전 등방성(옆으로도 같은 속도), 클수록 수직으로만 파인다. 등방성일수록 mask 아래가 많이 파인다(under-etching).</p><p><b>계산 예</b>: 500 nm를 2분에 깎으면 250 nm/min. 이때 PR이 100 nm 깎였다면 재료 : PR 선택비는 5다(가정한 숫자).</p><p>식은 원문의 정의를 식 모양으로 옮긴 것이다. 넷째 기준 <b>uniformity</b>는 기판 전면에서 식각 속도가 얼마나 균일한가다.</p></div><p class="meta">원문 p.1</p></section>
+<section><h2 id="s2">2. Si와 SiO₂의 plasma 식각</h2><h3 id="s2-1">2-1. SiO₂</h3><p>SiO₂에는 tetrafluoromethane(CF₄) 같은 불소계 탄화수소(C<sub>x</sub>F<sub>y</sub>H<sub>z</sub>)를 쓴다.</p><div class="table-wrap tbl c2"><table><colgroup><col style="width:45%"><col style="width:55%"></colgroup><thead><tr><th>단계</th><th>반응식</th></tr></thead><tbody><tr><td>① 전자 충돌로 F radical 생성</td><td>e<sup>−</sup> + CF₄ → CF₃ + F + e<sup>−</sup></td></tr><tr><td>② 휘발성 Si 화합물 생성</td><td>SiO₂ + 4 F → SiF₄ + O₂</td></tr></tbody></table></div><h3 id="s2-2">2-2. Si</h3><p>Si에는 염소·불소가 든 탄소 화합물(C<sub>x</sub>F<sub>y</sub>Cl<sub>z</sub>)을 쓴다. CF₄의 예다.</p><div class="table-wrap tbl c2"><table><colgroup><col style="width:45%"><col style="width:55%"></colgroup><thead><tr><th>단계</th><th>반응식</th></tr></thead><tbody><tr><td>① 전자 충돌로 F radical 생성</td><td>e<sup>−</sup> + CF₄ → CF₃ + F + e<sup>−</sup></td></tr><tr><td>② 휘발성 Si 화합물 생성</td><td>Si + 4 F → SiF₄</td></tr></tbody></table></div><div class="eqhelp"><p><b>반응식 읽는 법</b></p><p>전자(e⁻)는 CF₄에 부딪혀 F를 떼어 낼 뿐 소모되지 않아 양쪽에 그대로 있다. 이렇게 생긴 <b>F radical이 실제 식각제</b>이고, 생성물 <b>SiF₄가 휘발성</b>이라 gas로 빠져나가 식각이 계속된다.</p><p>SiO₂를 식각하면 산소가 O₂로 함께 나오고, Si에서는 SiF₄만 생긴다.</p></div><h3 id="s2-3">2-3. O₂와 H₂ 첨가로 선택비 조절</h3><p class="rx">CF₃ + O → COF₂ + F<br>H + F → HF<br>CF₄ + H + Si → CH<sub>x</sub>F<sub>y</sub> (polymer)</p><div class="eqhelp"><p><b>반응식 읽는 법</b></p><p>첫 식: 산소가 CF₃를 가져가며 <b>F를 하나 더 내놓아</b> F radical 농도가 늘어난다.</p><p>둘째 식: 수소는 F를 HF로 묶어 <b>F radical 농도를 줄인다</b>.</p><p>셋째 식: 수소가 있으면 Si 표면에 화학적으로 아주 둔감한 불화 polymer가 쌓여 식각을 막는다. x, y가 정해지지 않은 개략식이다.</p></div><div class="table-wrap tbl c2"><table><colgroup><col style="width:14%"><col style="width:86%"></colgroup><thead><tr><th>첨가</th><th>효과</th></tr></thead><tbody><tr><td>O₂</td><td>Si 식각 속도는 CF₄ 중 O₂ <b>약 12 %</b>에서 최대, SiO₂는 <b>약 20 %</b>에서 최대. O₂가 태우므로 PR mask는 더 많이 깎임</td></tr><tr><td>H₂</td><td>F radical이 줄어 식각이 느려지는데 Si가 SiO₂보다 더 많이 느려짐. Polymer가 Si 위에 쌓여 Si 식각이 멈춤</td></tr></tbody></table></div><p>곧 O₂와 H₂의 양으로 <b>Si : SiO₂ 식각 속도비</b>를 원하는 쪽으로 맞춘다.</p><h3 id="s2-4">2-4. Deep RIE: Bosch process</h3><p><b>이방성 Si 식각</b>과 <b>불화 polymer 증착</b>을 번갈아 한다. Plasma에 둔감한 polymer가 식각된 측벽과 PR 측벽을 보호하므로, 가파른 측벽과 아주 높은 aspect ratio를 얻는다.</p><div class="table-wrap tbl c2"><table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>성능</th><th>값</th></tr></thead><tbody><tr><td>Aspect ratio</td><td>50 초과</td></tr><tr><td>Si 식각 속도</td><td>10 μm/min 초과</td></tr><tr><td>선택비 Si : SiO₂</td><td>450 초과</td></tr><tr><td>선택비 Si : PR</td><td>150 초과</td></tr></tbody></table></div><p class="meta">원문 p.1~2</p></section>
+<section><h2 id="s3">3. 금속의 plasma 식각</h2><p>식각되려면 생성물이 <b>충분히 휘발</b>해야 한다.</p><div class="table-wrap tbl c3"><table><colgroup><col style="width:18%"><col style="width:26%"><col style="width:56%"></colgroup><thead><tr><th>금속</th><th>Gas</th><th>생성물과 특징</th></tr></thead><tbody><tr><td>Al</td><td>HBr, 염소 함유 gas</td><td>AlBr₃ 또는 AlCl₃. 충분히 휘발</td></tr><tr><td>W</td><td>불소 함유 gas</td><td>WF₆ (표준 상태에서 알려진 gas 중 가장 밀도가 큼)</td></tr><tr><td>Ti</td><td>할로겐 gas + Ar</td><td>원문: TiCl₃, TiF₃의 증기압이 매우 낮아 순수 plasma 공정은 부적합. Ar을 섞어 sputter 식각을 늘림</td></tr><tr><td>Cu, Ag, Au</td><td>수소 함유 gas</td><td>150 °C 아래에서는 충분히 휘발하는 halide가 없음. 불안정한 hydride를 만들어 ion·photon의 도움으로 수 nm/min 탈착</td></tr></tbody></table></div><p class="meta">원문 p.2</p></section>
+<section><h2 id="s4">4. PR 공정의 요구</h2><h3 id="s4-1">4-1. 수직 sidewall</h3><p>가장 가파른 profile에는 high contrast PR과 contrast를 높이는 공정 조건이 필요하다.</p><ul><li>PR 선택: 1 μm 미만은 AZ 701 MiR, 1~3 μm는 AZ ECI 3000 계열, 더 두꺼우면 AZ 9260 (필요한 두께와 열 안정성에 따라).</li><li>Softbake 최적화 등으로 dark erosion을 줄이면서 development rate를 높게 유지.</li><li>Selectivity가 높게 희석한 현상액: AZ 326·726 MIF, 또는 충분히 희석한 AZ 400K·351B.</li></ul><h3 id="s4-2">4-2. Resist lens</h3><p>타원체 모양을 기판에 옮기려면, 직사각 단면으로 현상한 PR을 softening point 위로 가열해 둥글게 만든다. 모든 positive PR이 가능하며 AZ 1500, 4500, 9200 계열은 softening point가 약 100~110 °C로 낮다.</p><h3 id="s4-3">4-3. 식각 후 PR 제거</h3><p>보통의 stripper로 대개 제거된다. 식각 중의 높은 온도(plasma의 deep UV가 거들 수 있음)는 PR 표면을 가교한다. 제거가 어려워지면 5절의 과열 대책을 쓰고, stripping 중 초음파도 도움이 된다. 심하게 가교한 경우 positive에는 TechniStrip P1316, AZ nLOF 2000 같은 novolak계 negative에는 TechniStrip NI555가 권장된다. (<a href="../ref-removal/index.html">PR 제거</a>)</p><p class="meta">원문 p.2~3</p></section>
+<section><h2 id="s5">5. 열에 의한 PR 연화 대책</h2><p>식각 중의 발열로 PR mask의 모서리가 물러지면 그 모양이 기판에 그대로 옮겨진다.</p><div class="table-wrap tbl c2"><table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>방향</th><th>방법</th></tr></thead><tbody><tr><td>열 전달 개선</td><td>기판과 holder의 열 결합 최적화 (휘고 응력 있는 기판에는 turbo pump oil 몇 방울)</td></tr><tr><td>열 흡수·방출</td><td>Holder를 두껍게 해 열 buffer 확보, 뒷면의 black anodised Al로 적외선 방출</td></tr><tr><td>발열 줄이기</td><td>식각(원문 표현: 증착) 속도를 낮추거나, 냉각 시간을 둔 다단계 공정</td></tr><tr><td>PR 쪽</td><td>열에 더 안정한 AZ 701 MiR, AZ ECI 3000. 충분한 softbake로 잔류 solvent 최소화</td></tr></tbody></table></div><p class="meta">원문 p.3</p></section>
+<section><h2 id="s6">6. 기포 대책</h2><p>식각 뒤 PR에 기포나 거품 같은 모습이 보이기도 한다. 원인은 대개 <b>질소, solvent, 물</b>이다.</p><div class="table-wrap tbl c2"><table><colgroup><col style="width:20%"><col style="width:80%"></colgroup><thead><tr><th>원인</th><th>설명과 대책</th></tr></thead><tbody><tr><td>물</td><td>현상 중 PR에 스며든 물이 증발. 현상 후 약 80~100 °C(반드시 softening point 아래)로 구워 물을 줄이면 열 변형 없이 해결</td></tr><tr><td>잔류 solvent</td><td>Softbake가 짧거나 낮으면 남은 solvent가 증발하며 기포 형성</td></tr><tr><td>질소</td><td>현상까지 끝낸 DNQ계 positive 구조는 아직 감광성이 있어, plasma의 단파장 복사로 노광되며 N₂를 많이 냄. 식각 전에 <b>mask 없는 flood exposure</b>를 하고 N₂가 빠질 시간을 둠</td></tr></tbody></table></div><p>Image reversal mode의 PR은 현상 후 감광성이 없고, negative PR은 노광 때 N₂를 내지 않으므로 질소 문제는 없다.</p><p class="meta">원문 p.3~4</p></section>
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>
