@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-reflective coating (TARC·BARC)</title>
+<meta name="description" content="반사광 간섭, swing curve, standing wave와 대책">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../local-ref/ref.css">
+</head>
+<body data-root="../../" data-topic="ref-arc">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="주제"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">ARC</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+    <header class="cover">
+      <h1>Anti-reflective coating (TARC·BARC)</h1>
+      <p class="meta">반사광 간섭, swing curve, standing wave와 대책</p>
+      <p class="meta">참고 자료: <a href="https://www.microchemicals.com/dokumente/application_notes/anti_reflective_coating_photoresist.pdf" target="_blank" rel="noopener">MicroChemicals, Anti-Reflective Coatings</a></p>
+      <div class="callout"><b>안내</b>: 원문을 문장 그대로 번역한 것이 아니라 내용을 다시 정리한 개인 공부용 노트입니다. 원문 그림은 공개 페이지에 싣지 않으며 원문 링크에서 볼 수 있습니다. 수치는 업체 자료 기준입니다.</div>
+    </header>
+<section><h2 id="s1">1. 왜 간섭이 문제인가</h2><p>얇은 PR 막의 두께와 그 균일도는 노광 파장과 같은 크기 수준이다. PR은 대개 단일 파장이나 몇 개의 선으로 노광하므로, 입사광과 PR 표면·기판에서 반사된 빛이 <b class="k">간섭</b>해 막 안의 빛 세기가 깊이 방향으로 불균일해진다. 대책이 anti-reflective coating(ARC)이며, PR 위에 올리면 TARC, 아래에 깔면 BARC다.</p><div class="table-wrap tbl c3"><table><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><th>구분</th><th>TARC (top)</th><th>BARC (bottom)</th></tr></thead><tbody><tr><td>위치</td><td>PR 위</td><td>기판과 PR 사이</td></tr><tr><td>줄이는 반사</td><td>공기/PR 계면의 I<sub>R1</sub></td><td>기판의 I<sub>R</sub></td></tr><tr><td>주로 해결하는 문제</td><td>막 두께에 따른 dose 변동 (swing curve)</td><td>깊이 방향 standing wave, 기판 요철 반사</td></tr></tbody></table></div><p class="meta">원문 p.1~3</p></section>
+<section><h2 id="s2">2. 표면 반사와 swing curve</h2><h3 id="s2-1">2-1. 원리</h3><p>노광 빛 I<sub>0</sub>의 일부는 공기/PR 계면(I<sub>R1</sub>)과 PR/기판 계면(I<sub>R2</sub>)에서 반사된다. 수직 입사라면 두 반사광의 경로차는 막 두께의 두 배다. 이 경로차가 PR 안 파장의 정수배이면 보강 간섭으로 전체 반사가 최대가 되고, 반 파장만큼 달라지면 상쇄 간섭으로 최소가 된다. 두 반사광이 I<sub>0</sub>에 비해 클수록, 그리고 서로 세기가 비슷할수록 효과가 크며, 이는 PR 막의 광학 두께와 기판 반사율 등에 달려 있다.</p><figure class="srcfig"><img src="images/fig77.png" onerror="this.parentNode.classList.add('missing')" width="300" height="498" alt="TARC 유무에 따른 두 반사광"><p class="figref">원문 Fig. 77 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 77. 두 반사광의 세기가 비슷할수록 간섭이 강하다(왼쪽). TARC는 I<sub>R1</sub>을 줄여 간섭을 최소화한다(오른쪽), 원문 p.1 (출처: MicroChemicals, Anti-Reflective Coatings)</figcaption></figure><h3 id="s2-2">2-2. 실제 영향</h3><p>i선(365 nm), 굴절률 약 1.6인 PR에서 PR 안의 반 파장은 약 114 nm다. 막 두께가 <b>57 nm</b>만 달라져도 경로차가 그만큼 바뀐다. 그래서 wafer 안이나 wafer 사이의 두께 불균일이 그 자리의 실효 exposure dose를 바꾼다.</p><p>막 두께와 필요한 dose(또는 development rate)의 관계를 그린 것이 <b class="k">swing curve</b>다. 피하기 어려운 수십 nm의 두께 변동이 필요 dose를 수십 % 흔들 수 있어, critical한 공정의 재현성이 나빠진다. h선과 i선을 함께 쓰는 broadband 노광에서는 주기가 서로 다른 swing curve가 겹쳐 평균되므로 훨씬 약하다.</p><figure class="srcfig"><img src="images/fig78.png" onerror="this.parentNode.classList.add('missing')" width="745" height="525" alt="TARC 유무에 따른 swing curve"><p class="figref">원문 Fig. 78 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 78. 0.34 μm dense line의 swing curve: TARC 없음(검정)과 있음(빨강). 점은 측정, 선은 이론, 원문 p.2 (출처: MicroChemicals, Anti-Reflective Coatings)</figcaption></figure><div class="table-wrap tbl c3"><table><colgroup><col style="width:44%"><col style="width:28%"><col style="width:28%"></colgroup><thead><tr><th>그래프에서 읽은 값 (dose to clear)</th><th>TARC 없음</th><th>TARC 있음</th></tr></thead><tbody><tr><td>최저~최고</td><td>약 62~96 mJ/cm²</td><td>약 73~87 mJ/cm²</td></tr><tr><td>한 주기 안의 진폭(peak-to-valley)</td><td>약 20~27 mJ/cm²</td><td>약 5~11 mJ/cm²</td></tr><tr><td>주기(막 두께)</td><td>약 0.11 μm</td><td>약 0.11 μm</td></tr></tbody></table></div><p>극대는 반사광이 가장 강하게 보강 간섭하는 두께, 극소는 상쇄 간섭하는 두께다. 값은 눈으로 읽은 대략값이다.</p><h3 id="s2-3">2-3. TARC</h3><p>PR 표면의 TARC는 렌즈의 반사 방지 코팅처럼 I<sub>R1</sub>을 줄인다. I<sub>R2</sub>와의 간섭은 여전히 있지만 I<sub>R1</sub>이 작아 진폭, 곧 swing curve의 극대·극소 차이가 크게 줄어든다.</p><p>AZ용으로 최적화한 TARC는 AZ Aquatar다. 코팅·softbake를 마친 PR 위에 spin coater로 바르고 말리면 되며, 수용성이라 현상 중에 저절로 없어진다. 쓰기 쉽더라도, 그 공정에 정말 필요하고 원하는 개선이 있는지는 비교 실험으로 확인하는 것이 좋다.</p><p class="meta">원문 p.1~2</p></section>
+<section><h2 id="s3">3. 기판 반사와 standing wave</h2><h3 id="s3-1">3-1. 원리</h3><p>PR 안으로 들어가 기판 쪽으로 가는 빛 I<sub>T</sub>와 기판에서 반사되어 올라오는 빛 I<sub>R</sub>이 간섭한다. 그 결과 빛 세기가 기판에 수직한 방향(입사 방향)으로 주기적으로 변하며, 주기는 PR 안 파장의 절반(i선, n ≈ 1.6이면 약 114 nm)이다. I<sub>T</sub>와 I<sub>R</sub>이 비슷할수록, 즉 기판 반사가 강하고 PR 흡수가 작을수록 뚜렷하다.</p><figure class="srcfig"><img src="images/fig79.png" onerror="this.parentNode.classList.add('missing')" width="300" height="503" alt="BARC 유무에 따른 입사광과 기판 반사광"><p class="figref">원문 Fig. 79 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 79. I<sub>T</sub>와 I<sub>R</sub>의 세기가 비슷할수록 간섭이 강하다(왼쪽). BARC는 I<sub>R</sub>을 줄인다(오른쪽), 원문 p.3 (출처: MicroChemicals, Anti-Reflective Coatings)</figcaption></figure><figure class="srcfig"><img src="images/fig80.png" onerror="this.parentNode.classList.add('missing')" width="330" height="767" alt="기판 반사율에 따른 PR 안의 빛 세기 분포"><p class="figref">원문 Fig. 80 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 80. 기판 반사율 0, 33, 67, 100 %에서의 PR 속 빛 세기(파랑 → 흰색으로 강함), 원문 p.3 (출처: MicroChemicals, Anti-Reflective Coatings)</figcaption></figure><p>Fig. 80은 막 두께가 침투 깊이와 비슷한 경우의 계산이다. 반사율 0 %에서는 mask slit의 회절 무늬만 있고, 반사율이 커질수록 깊이 방향의 sin² 분포가 지배한다. 광학적으로 더 얇은 막이라면 흡수가 거의 없어 깊이에 상관없이 I<sub>T</sub> ≈ I<sub>R</sub>이므로 변조가 더 뚜렷해진다.</p><h3 id="s3-2">3-2. 실제 영향</h3><p>현상한 resist sidewall에 기판과 나란한 물결(ripple)이 생기고, 그 간격은 빛 세기의 sin² 주기를 보여 준다. Development rate도 깊이에 따라 주기적으로 변해, 극단적으로 반사율 100 %라면 기판 근처의 세기 극소에서 0까지 떨어질 수 있다. Broadband 노광은 g·h·i선의 서로 다른 무늬가 겹쳐 비교적 균일해지지만, 단일 파장 노광에서는 이 효과가 뚜렷하게 드러난다.</p><h3 id="s3-3">3-3. BARC</h3><p>BARC는 기판에서 반사되는 빛을 최소화해 sin² 분포의 진폭을 줄인다. AZ Barli II는 단일 i선 노광용 BARC다. PR보다 먼저 기판에 spin coating하고, 위에 올릴 PR의 solvent에 견디도록 <b>200 °C</b>로 bake한다. 이때 열가교되므로, 현상으로 열린 부분과 resist stripping 뒤에 남은 BARC는 <b>건식 식각으로만</b> 제거할 수 있다.</p><figure class="srcfig"><img src="images/fig81.png" onerror="this.parentNode.classList.add('missing')" width="736" height="348" alt="BARC 유무에 따른 positive PR 구조 SEM"><p class="figref">원문 Fig. 81 — 그림은 공개 페이지에 싣지 않습니다. 위의 원문 링크에서 확인하세요.</p><figcaption>Fig. 81. BARC 없음(왼쪽)과 AZ Barli II 사용(오른쪽), 원문 p.4 (출처: MicroChemicals, Anti-Reflective Coatings)</figcaption></figure><p>BARC를 제대로 쓰면 resist profile의 standing wave가 줄고, 요철 기판의 반사 때문에 노광되면 안 되는 곳이 현상되어 생기는 hole 같은 artifact도 줄어든다.</p><p class="meta">원문 p.3~4</p></section>
+    <footer class="site-footer">
+      <p>출처: MicroChemicals GmbH Application Notes (업체 기술 자료이며 동료 심사 논문이 아닙니다). 원문의 저작권은 해당 업체에 있습니다. 개인 공부용 노트입니다.</p>
+      <p><span id="updatedAt"></span> · <a href="../../index.html#area-ref">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

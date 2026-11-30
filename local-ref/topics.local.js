@@ -46,6 +46,16 @@ window.SITE.topics.push(
       updated: "2026-11-30"
     },
     {
+      id: "ref-arc",
+      area: "ref",
+      title: "Anti-reflective coating (TARC·BARC)",
+      short: "ARC",
+      category: "노광",
+      summary: "반사광 간섭이 만드는 swing curve와 standing wave, TARC와 BARC.",
+      tags: ["ARC", "TARC", "BARC", "Swing curve", "Standing wave", "간섭", "AZ Aquatar", "AZ Barli"],
+      updated: "2026-11-30"
+    },
+    {
       id: "ref-exposure",
       area: "ref",
       title: "Exposure",
