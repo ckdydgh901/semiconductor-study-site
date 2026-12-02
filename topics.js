@@ -305,7 +305,7 @@ window.SITE = {
       summary: "Cleaning 리뷰(오염 종류·RCA·Surface Roughness), 듀얼 다마신과 Etch stopper·Low-K, CMP(평탄화·Preston 법칙·Pad·Slurry·Zeta potential·Ceria·Disk), STI·W·Cu CMP, 지난 주 숙제(플라즈마 색)를 정리한 노트.",
       tags: ["더인 교육", "18일차", "CMP", "Cleaning", "RCA", "듀얼 다마신", "Etch Stopper", "Low-K", "Preston", "CMP Pad", "Slurry", "Abrasive", "Fumed Silica", "Colloidal Silica", "Zeta Potential", "Ceria", "CMP Disk", "STI CMP", "W CMP", "Cu CMP", "RMG", "HKMG", "플라즈마", "EEDF"],
       date: "2026-11-26",
-      updated: "2026-11-28",
+      updated: "2026-12-02",
       notion: "https://app.notion.com/p/4246b8b7c6bb80149a6efc618f2eafb3"
     },
     {
