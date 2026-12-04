@@ -9,7 +9,8 @@ SP = sys.argv[1].rstrip("/\\") + "/"; tag, pid = sys.argv[2], sys.argv[3]
 PROJ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "topics")).replace("\\", "/") + "/"
 out = PROJ + pid + "/images/"; os.makedirs(out, exist_ok=True)
 meta = []
-for i, f in enumerate(sorted(glob.glob(SP + tag + "/raw*.bin")), 1):
+# 번호순 정렬: 문자 정렬이면 100장 이상에서 raw100이 raw11 앞에 끼어든다 (2026-12-04)
+for i, f in enumerate(sorted(glob.glob(SP + tag + "/raw*.bin"), key=lambda p: int(os.path.basename(p)[3:-4])), 1):
     raw = open(f, "rb").read()
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
     big = len(raw) > 1500 * 1024 or im.width > 1500

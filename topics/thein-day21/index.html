@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더인 교육 21일차</title>
+<meta name="description" content="더인 교육 21일차: 반도체 산업의 데이터 분석(수율·불량·장비 유의차·최적화), 박스 플롯·관리도(SPC), 머신러닝 분류, JMP 실습(분포·이상치 제외·그래프 빌더·t-검정·ANOVA·상관·회귀 분석), 가설 검정 정리 노트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="thein-day21">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="영역"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">21일차</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>더인 교육 21일차</h1>
+      <p class="meta">날짜: 2026-12-03 · 종류: 교육</p>
+      <p class="meta">원본: 사용자 노션 필기 (더인 교육 21일차)</p>
+
+      <div class="toc-box">
+        <b>목차</b>
+        <p><a href="#s1">들어가며</a> · <a href="#s2">데이터 분석 프로세스</a> · <a href="#s3">데이터의 종류와 분석 도구</a> · <a href="#s4">분석 사례</a> · <a href="#s5">박스 플롯</a> · <a href="#s6">관리도 (SPC)</a> · <a href="#s7">머신러닝 알고리즘</a> · <a href="#s8">오후 시간 JMP 학습</a> · <a href="#s9">테이블에서 요약 눌러서 어떤걸 할 수 있는지 배운다.</a> · <a href="#s10">조건문을 이용해서 수율에 따라서 양품인지 불량인지 구분하는 연습을 해보자</a> · <a href="#s11">t-검정과 ANOVA</a> · <a href="#s12">산점도 행렬과 상관 분석</a> · <a href="#s13">가설검정 이론 공부하기</a> · <a href="#s14">회귀 분석</a> · <a href="#s15">공정 능력</a></p>
+        <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. 들어가며</h2>
+      <figure><img src="images/fig01.png" width="1105" height="672" alt="강의 슬라이드 — 데이터 분석 사례: 수율 · 불량 · 장비 유의차 · 최적화" loading="lazy"><figcaption>강의 슬라이드 — 데이터 분석 사례: 수율 · 불량 · 장비 유의차 · 최적화 (출처: 사용자 노션 캡처)</figcaption></figure>
+
+      <h3 id="s1-1">(1) 수율</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 수율 쪽에 많이 배치가 될 것이다. 그리고 여기와 Trade-off 관계에 있는 제조/생산 팀과 부딪히게 된다.</p>
+        <p>- 수율 향상에 대해 얘기를 많이하지만 회사에서는 수율 뿐만 아니라 생산성 향상에 대해서 신경써야한다.</p>
+        <p>- 수율을 높이기 위해서 생산을 감소하더라도 수율을 높여야한다 vs. 단시간에 고객사의 니즈를 만족시키기 위해서 수율은 줄이더라도 생산을 늘려야한다. → <b><u>면접 때 이러한 밸런스 질문이 나올 수 있고, 갖고 있는 지식을 토대로 논리적으로 풀어나갈 수 있어야 한다.</u></b></p>
+        <p>- <b><u>제조업에서 AI를 통한 수율 예측이 가능할까? → 실제 산업 현장에서는 1+1=2가 아니라 1+1=1이고, 1+1=3일 때가 있기 때문이다. 왜냐하면 우리가 알 수 없는 미지의 인자들이 있기 때문이다. (Photo 공정에서도 탈모 강사님이 말했던 develop 이슈 같은 것들)</u></b></p>
+      </div>
+
+      <h3 id="s1-2">(2) 불량</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 공정 엔지니어는 공정 쪽에서 생기는 불량, 장비 엔지니어는 장비 쪽에서 생기는 파츠 불량, 소모품 등등 원인 분석을 진행</p>
+      </div>
+
+      <h3 id="s1-3">(3) 장비 유의차</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이번 강의에서 집중할 내용</p>
+        <p>- 장비 엔지니어만 하는 것이 아니라 공정 엔지니어도 신경쓰는 일이다.</p>
+        <p>- 제품 내에서 산포를 줄이기 위해서 노력한다. (삼성에서의 6시그마를 언급) 6시그마를 지키겠다는 것은 산포를 줄이고 불량이 10000개 중에 3~4개 나오게 하겠다. 라는 의미이다.</p>
+        <p>- 장비가 연식이 다르기 때문에 장비 간의 퍼포먼스가 다르다.</p>
+      </div>
+
+      <h3 id="s1-4">(4) 최적화</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 제품들은 계속 변화를 한다. 그리고 제품군이 엄청나게 다양하다. 각 제품들의 RCP(레시피)가 다르다. 그리고 각 레시피들을 계속 수정하게 된다.</p>
+        <p class="sub">→ 이번 수업을 통해서 실험계획법(BOE) 같은 것을 배워볼 예정</p>
+        <p>- <b><u>R&amp;D에서는 초기 제품을 생산해낸다. 수율이 매우 낮은 상태겠지? 20~30% 정도도 허다하다. 그리고 나서 개발단으로 넘긴다. 개발단에서는 70~80%로 수율을 올리게 된다. 그리고 양산단에서는 90~95%로 올린다. 이랬는데 양산(생산) 라인에서 수율이 안나오면 여기에서도 튜닝이 이루어져야 한다. </u></b></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. 데이터 분석 프로세스</h2>
+      <figure><img src="images/fig02.png" width="1092" height="652" alt="강의 슬라이드 — 데이터 분석 프로세스: 수집 · 정제 · 분석 및 시각화 · 활용" loading="lazy"><figcaption>강의 슬라이드 — 데이터 분석 프로세스: 수집 · 정제 · 분석 및 시각화 · 활용 (출처: 사용자 노션 캡처)</figcaption></figure>
+
+      <h3 id="s2-1">(1) 수집</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 데이터가 당연히 있을 텐데 얼마나 데이터를 수집해야 하는지, 어떻게 데이터를 수집해야 하는지 결정해야한다.</p>
+        <p class="sub">ex) 팀장님이 데이터 유의차 분석을 진행해서 가져와봐? → 데이터를 10개 가지고 가져가면 이걸로 되겠어? 라는 반응이 나오겠지. 수집하는 양 자체는 데이터를 가지고 설득할 수 있을 만큼이어야 한다.</p>
+        <p>- 그러면 공정 단에서 수집을 해야할까? 장비 단에서 몇 개의 데이터를 수집해야할까?</p>
+        <p class="sub">ex) 청주 공정 NAND Flash M11, M12 복층 구조에 있다. 그렇다면 여기에서는 데이터를 어떻게 수집해야할까? 각 M11, M12를 구분해서 수집해야할까?</p>
+      </div>
+
+      <h3 id="s2-2">(2) 정제</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이상 데이터가 나오면 그냥 걸러내는게 아니라 이상 데이터 자체를 분석해야한다. 그런데 이상 데이터가 자체가 별로 없기 때문에 이상 데이터가 왜 발생했는지 찾아내는게 어렵다.</p>
+        <p>- 장비가 쭉 공정이 진행되다가 장비가 꺼졌다 커지면 이전과 완벽하게 동일하지 않다. 그러면 실험 LOT을 몇 개 흘려보내고 괜찮다면 작업을 진행하게 된다.</p>
+        <p>- 이건 사실 인지만 하고 실제로 현업에 가서 이러한 일들에 마주하고 해결해야할 몫이다. 이건 미리 배우고 간다는 개념이 아니다. <b><u>그래서 이런 건 데이터 분석 역량에 대한 질문을 받게 될 때 어떻게 대답할지 고민할 때 고민할거리에 들어가면 좋겠다고 하셨음.</u></b></p>
+      </div>
+
+      <h3 id="s2-3">(3) 분석 및 시각화</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 분석하는 역량은 더 이상 AI가 잘 하기 때문에, 이제는<b><u> 해석할 수 있는 역량이 중요하다. 분석 보다 분석한 결과를 해석하는 게 AI 시대에 더 중요</u></b>하다.</p>
+        <p>- 시각화한 내용을 동료나 팀장님에게 보고 해야한다.</p>
+      </div>
+
+      <h3 id="s2-4">(4) 활용</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 작은 결과라도 얻어낼 때까지 진행하게 된다.</p>
+        <p>- 결국에 이런 초반 공정 엔지니어가 차트 보고 의미도 모르는 채로 계속 보고 있다고 한다. 아침마다 수율 회의나 공정 회의를 한다. 그런거 같이 들어가서 뭔 소리인지도 모르고 듣고 있을것이다. 나중에 그런 날이 온다면 모르는 단어 받아적고 선배한테 물어보고 이쁨받는 후배 엔지니어가 돼라!</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s3">3. 데이터의 종류와 분석 도구</h2>
+      <figure><img src="images/fig03.png" width="1090" height="607" alt="강의 슬라이드 — Data의 유형: 이산형 Data와 연속형 Data" loading="lazy"><figcaption>강의 슬라이드 — Data의 유형: 이산형 Data와 연속형 Data (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이산형 Data는 구분되는 데이터라고 말한다. 예를 들면 양품/불량 데이터이다.</p>
+        <p>- 연속형 Data는 연산이 가능하고, 숫자의 크기가 의미가 있는 데이터를 말한다. 온도 습도 압력 두께 이런 것들이 연속형 데이터이다.</p>
+        <p>- 그러면 어떠한 일들을 하는가? 양품/불량을 두고 두께가 어떨 때 어떠한지 등을 파악하고 양품이 많이 나오게 하기 위해 두께를 앞으로는 어떻게 해야할지 결정해야한다.</p>
+        <p>- 다만 평균으로부터의 차이가 늘 의미가 있는건 아니다.</p>
+      </div>
+      <figure><img src="images/fig04.png" width="1222" height="519" alt="강의 슬라이드 — 분석 도구: 엑셀 · JMP · Python" loading="lazy"><figcaption>강의 슬라이드 — 분석 도구: 엑셀 · JMP · Python (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 중소기업 같은 경우에는 엑셀을 사용한다. 기초적인 통계 분석 툴</p>
+        <p>- 이번 시간에 배울 JMP이다. 하이닉스에서 많이 사용하고, 인텔에서도 사용한다고 한다. 전 하이닉스 사장님이 인텔 분이셔서 사용하신다고 한다.</p>
+        <p>- python을 이용한 데이터 분석은 저물어 가고 있다. 바이브 코딩이 되기 때문이다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s4">4. 분석 사례</h2>
+      <figure><img src="images/fig05.png" width="1131" height="486" alt="강의 슬라이드 — 분석 사례: CMP 장비의 5zone Carrier와 Wafer별 데이터 표" loading="lazy"><figcaption>강의 슬라이드 — 분석 사례: CMP 장비의 5zone Carrier와 Wafer별 데이터 표 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실제 강사님이 분석했던 사례이다.</p>
+        <p>- Carrier에 Wafer를 넣고 갈아야하는 상황이다. 여기에서 도는 모든 것의 rpm은 레시피이며, Slurry는 농도 같은게 레시피이다.</p>
+        <p>- 해당 장비는 5zone CMP이고, zone에 따라서 4,6 zone 장비도 있다. 이건 5zone AMAT 장비이다.</p>
+        <p>- RR에 가한 압력이 숫자로 나타낸 것이다. Y1~Y150까지 적혀 있는게 좌표 하나하나의 두께?를 나타내고 있는 것이다. 1mm 단위로 나눠서 150개로 나눈 것이다.</p>
+      </div>
+      <figure><img src="images/fig06.png" width="531" height="498" alt="판서 — Wafer 반지름 150" loading="lazy"><figcaption>판서 — Wafer 반지름 150 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig07.png" width="1051" height="654" alt="강의 슬라이드 — 압력과 두께, Deep learning Diagram, 결과(Eng’r Best · DoE Best)" loading="lazy"><figcaption>강의 슬라이드 — 압력과 두께, Deep learning Diagram, 결과(Eng’r Best · DoE Best) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그래서 가한 압력 대비 두께가 어떠한지 분석을 한 것이다.</p>
+        <p>- 빨간선을 잘 따라가게 되면 식을 잘 예측하고, 잘 따라간다는 것을 의미한다.</p>
+        <p>- 강사님이 하신 것은 엔지니어의 노하우를 받아서 그걸 바탕으로 어떠헥 하면 더 평평하게 만들 수 있을지 고민하는 것이다.</p>
+        <p>- 빨간색은 기존의 엔지니어가 진행하고 있던 레시피였다. 파란색은 현직자의 노하우와 데이터 분석을 가미한 결과로 조금 더 평평해진 것을 파단할 수 있다. 그리고 기존의 레시피는 기존의 파란색의 edge 부분이 팍 튀었지만 빨간색은 완</p>
+        <p class="sub">→ 대부분의 Wafer 불량은 Edge 쪽에서 발생하고 케이하기도 어렵다. 왜그러한가?</p>
+      </div>
+      <figure><img src="images/fig08.png" width="588" height="364" alt="판서 — Wafer Edge 부분의 표면 형상" loading="lazy"><figcaption>판서 — Wafer Edge 부분의 표면 형상 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig09.png" width="591" height="159" alt="Wafer별 RR · Zone · Y1~Y150 데이터 표" loading="lazy"><figcaption>Wafer별 RR · Zone · Y1~Y150 데이터 표 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Zone이 있을 때 1Zone과 2Zone 과 아무런 관계가 없지 않다. Z1, Z2, Z3가 독립적인 관계가 아니다. 각 위치들이 x 축 값들이 독립적인 관계가 아니다.</p>
+        <p>- 3 → 3+3+1</p>
+        <p>- y=ax1+bx2+cx3+dx1x2+ex1x3+fx2x3+gx1x2x3</p>
+        <p>- 이런식으로 총 7개까지도 고려 해야하지만, 실제로는 영향이 있는 것이 무엇인지, 여기에 이것 이외에도 제곱과 같은 인자가 추가 되어야 하는지 등을 고려해야한다.</p>
+        <p>- 결국 분석을 하기 위해서는 각 변수들이 독립적이지 않다는 것을 고려해야한다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s5">5. 박스 플롯</h2>
+      <figure><img src="images/fig10.png" width="1099" height="645" alt="강의 슬라이드 — Box-plot: Q1 · Median · Q3 · IQR · Outliers" loading="lazy"><figcaption>강의 슬라이드 — Box-plot: Q1 · Median · Q3 · IQR · Outliers (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 박스 플롯에 대한 설명이다.</p>
+      </div>
+      <figure><img src="images/fig11.png" width="1423" height="900" alt="판서 — 정규분포와 박스 플롯의 산포 비교 (B &gt; A)" loading="lazy"><figcaption>판서 — 정규분포와 박스 플롯의 산포 비교 (B &gt; A) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 정규분포에서의 중위수와 박스플롯에서의 중위수는 같을 수도 있고 다를 수도 있다.</p>
+        <p>- 정규분포에서는 주로 평균으로 다루게 되고, 박스 플롯에서는 중위수를 다루게 된다.</p>
+        <p>- 그림이 조금 이상하긴 한데 하여간 다시 정리해보면 되고, 이상치라는 값은 IQR의 1.5배 라는 것 정도 캐치 하면 될 듯함.</p>
+        <p>- 그리고 그림을 잘 못 그린 것이긴 하지만 A의 산포가 B보다 더 좁은 경우이다.</p>
+        <p>- 사분위수 범위라는게 IQR 이라는 것이다.</p>
+        <p>- 만약에 100개의 값이 들어와야 하는데, 96개의 범위로 줄여졌다면 IQR이 바뀌면서 이전에는 Min과 Max 안에 들어온 값이 변할 수 있게 된다.</p>
+        <p><b><span class="mark-yel">→ 여기에서 배워가야하는 것은 이 박스 플롯이 무엇인지, IQR이 어떻게 정의되는지, 산포는 어떤게 크고 작은 것인지, 박스 플롯이 바뀐다면 왜 바뀌게 되는 것인지, 중위수와 평균의 개념은 어떻게 다른 것인지</span></b></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s6">6. 관리도 (SPC)</h2>
+      <figure><img src="images/fig12.png" width="1126" height="541" alt="강의 슬라이드 — 관리도란?" loading="lazy"><figcaption>강의 슬라이드 — 관리도란? (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 중심선이라는 것은 타겟 값이라고 한다. 1000A 의 두께로 타겟을 잡을 때에 대한 얘기이다.</p>
+        <p>- 관리 상한선, 하한선이 존재하고 990~1010A 이런식으로 존재한다고 말하면 된다.</p>
+        <p>- SPC는 통계적 공정 관리를 얘기한다.</p>
+        <p>- 히스토그램에 대해 언급하셨으나 난 뭔지 모르겠는데?</p>
+      </div>
+      <figure><img src="images/fig13.png" width="1141" height="559" alt="강의 슬라이드 — 관리한계(CL · UCL · LCL)와 변동 원인(우연 원인 · 이상 원인)" loading="lazy"><figcaption>강의 슬라이드 — 관리한계(CL · UCL · LCL)와 변동 원인(우연 원인 · 이상 원인) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- CL - 중심선</p>
+        <p>- UCL - 상한선</p>
+        <p>- LCL - 하한선</p>
+        <p>- 변동 원인에는 우연 원인이 있고, 이상 원인이 있으나 이상 원인이 찾기 어렵다고 한다. 근데 이상 원인이 예측이 어렵다고 한다. 알기 쉬운 경우는 선례가 있는 경우이다. 다만 찾기가 어려우니 신입사원을 뽑아서 그 일을 하라는 의미겠지?</p>
+      </div>
+      <figure><img src="images/fig14.png" width="969" height="603" alt="강의 슬라이드 — 관리도 판정: 관리 이탈, 연, 한계 가까이의 점, 경향과 주기성, 안정상태" loading="lazy"><figcaption>강의 슬라이드 — 관리도 판정: 관리 이탈, 연, 한계 가까이의 점, 경향과 주기성, 안정상태 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 빨간색 선을 먼저 보자. 여기에서의 X바..? 카이바? 하여간 이게 타겟 값이라고 한다. 아무것도 모르는 상태에서 보면 1번만 문제가 있다고 생각할 수도 있을 것이다.</p>
+        <p>- 1번 지점: 관리 이탈로 이건 누가봐도 수정해야 할 것 같지?</p>
+        <p>- 2번 지점: 연속해서 7개 이상의 지점이 문제가 생길 때는 문제가 생겼으니 이렇게 되다가는 계속 감소하는 추세겠네? 라고 생각하고 수정을 해야한다.</p>
+        <p>- 3번 지점: 이건 뭐여.</p>
+        <p>- 4번 지점: 경향성이 계속해서 증가하다가 이러다간 나갈 것 같다는 생각이 들 때이다. 증가이건, 감소이건 추세에 대한 얘기이다.</p>
+        <p class="sub">– 실제로 4번 지점이 내려가는데 파악을 못하고 있다면 이메일, 카톡, 문자로 알려준다. 사람이 항상 자리를 지킬 수 있는게 아니니까.</p>
+        <p class="sub">– 이거 하도 받으면 나중에는 무뎌진다는 의미로 스팸처럼 생각한다는 의미겠지</p>
+        <p>- 5번 지점: 우리가 원하는 이상적인 상황일 뿐이다.</p>
+      </div>
+      <figure><img src="images/fig15.png" width="1101" height="385" alt="강의 슬라이드 — 관리도의 종류: 계량형 관리도와 계수형 관리도" loading="lazy"><figcaption>강의 슬라이드 — 관리도의 종류: 계량형 관리도와 계수형 관리도 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 데이터의 형태도 중요하다? 계량형 관리도와 계수형 관리도가 존재한다. 이 것도 그렇구나~ 하고 넘어가면 될 것 같다.</p>
+      </div>
+      <figure><img src="images/fig16.png" width="1114" height="667" alt="강의 슬라이드 — 관리도 차트 종류 표 (계량치 · 계수치)" loading="lazy"><figcaption>강의 슬라이드 — 관리도 차트 종류 표 (계량치 · 계수치) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 어떤 것을 관리할지에 따라서 어떤 것을 사용할지를 결정해야한다.</p>
+        <p>- 여기에서 R은 Range를 의미한다.</p>
+        <p>- 이건 뭐 그렇구나 하고 넘어가면 될 듯하다.</p>
+        <p>- 실제로 데이터를 분석하면 실제로 모든 데이터를 분석하는게 아니라 10개씩 건너 뛰면서 분석을 한다. 그래서 실제로는 데이터 분석이 쉽지만은 않다.</p>
+        <p>- 계측에 대한 이슈도 계속 고민해봐야한다. 왜냐하면 계측을 다 할 수가 없는 것이기 때문이다.</p>
+      </div>
+      <figure><img src="images/fig17.png" width="1036" height="637" alt="강의 슬라이드 — Sensor-1 관리도 (3-Sigma)" loading="lazy"><figcaption>강의 슬라이드 — Sensor-1 관리도 (3-Sigma) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실제로 데이터들은 이런식으로 나오게 되고, 이상치들이 툭툭 튀게 된다.</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 이상치로 뜬 값들을 어떻게 처리할 것인가?</p>
+        <p>A.</p>
+        <p>(1) 크게 벗어나지 않았으니 공정을 그대로 진행한다.</p>
+        <p>(2) 크게 벗어난 데이터들을 갖고 있기 때문에 더 이상 공정을 진행할 수 없으니 레시피를 폐기한다.</p>
+        <p>(3) 고쳐 쓴다. 근데 이제 고쳐 사용할 비용과 버리고 새롭게 세팅할 비용을 비교해서 무엇이 더 효율적인지를 비교한다.</p>
+        <p>→ 실제 현업에서는 데이터 수집하는 것 자체가 어렵다면 이상치를 포함시키고 진행할 때가 있다.</p>
+        <p>ref) 이런 유형의 고민이 많다. Sputtering에서 Target의 일부를 다 사용한 어쩌구저쩌구. 그리고 수입차를 고쳐쓸 때 그 비용과 새롭게 산다. 이런 비슷한 고민들.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s7">7. 머신러닝 알고리즘</h2>
+      <figure><img src="images/fig18.png" width="1093" height="613" alt="강의 슬라이드 — 머신러닝 알고리즘: 지도학습 · 비지도 학습과 주요 신경망" loading="lazy"><figcaption>강의 슬라이드 — 머신러닝 알고리즘: 지도학습 · 비지도 학습과 주요 신경망 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 지도 학습과 비지도 학습으로 나뉜다. 그리고 반지도 학습도 있다.</p>
+        <p>- GAN이 생성형 AI의 시초라고 한다.</p>
+        <p>- 이런 내용은 혼자 공부하면서 내 말로 설명할 수 있게 정리해놓는 게 중요하겠다.</p>
+        <p>- 유의차 분석, 선형 회귀 분석</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s8">8. 오후 시간 JMP 학습</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 내일은 DOE 실험계획법에 대해서 할 예정</p>
+      </div>
+
+      <h3 id="s8-1">새 데이터 테이블 열기</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 열 더블 클릭시 테이블 명 교체 가능</p>
+      </div>
+      <figure><img src="images/fig19.png" width="238" height="208" alt="JMP — 열 목록 (공정a · pressure)" loading="lazy"><figcaption>JMP — 열 목록 (공정a · pressure) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이건 숫자와 문자를 알려주는 것임.</p>
+      </div>
+      <figure><img src="images/fig20.png" width="633" height="436" alt="JMP — 열 정보 창: 데이터 유형 · 모델링 유형" loading="lazy"><figcaption>JMP — 열 정보 창: 데이터 유형 · 모델링 유형 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 만약에 제대로 안되어있으면 열정보가 들어가서 데이터 유형 바꿔주면 됨.</p>
+      </div>
+      <figure><img src="images/fig21.png" width="781" height="739" alt="JMP — 모델링 유형 선택 (연속형 · 순서형 · 명목형)" loading="lazy"><figcaption>JMP — 모델링 유형 선택 (연속형 · 순서형 · 명목형) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 데이터 유형에서 숫자를 연속형과 명목형(이산형)으로 바꿀 수 있다.</p>
+        <p>[첨부 파일: example.csv — 파일은 노션 원본에 있음]</p>
+        <p>- 캐글에서 다운받아서 변형시킨 예시라고 함.</p>
+        <p>- 해당 데이터에 결측치와 이상치 값들이 존재한다.</p>
+      </div>
+      <figure><img src="images/fig22.png" width="1144" height="759" alt="JMP — 그냥 붙여넣어 열 이름이 1번 행에 들어간 상태" loading="lazy"><figcaption>JMP — 그냥 붙여넣어 열 이름이 1번 행에 들어간 상태 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그냥 복사 붙여넣기 하면 열 자체로 들어가야할 값들이 1번 행에 들어가 있다.</p>
+        <p>- 열1 누르고 control + shift + v 누르면 제대로 복사됨.</p>
+      </div>
+      <figure><img src="images/fig23.png" width="1144" height="760" alt="JMP — 열 이름까지 제대로 붙여넣은 상태" loading="lazy"><figcaption>JMP — 열 이름까지 제대로 붙여넣은 상태 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게 해도 되고, 그냥 파일 눌러서 가져와도 열린다.</p>
+      </div>
+      <figure><img src="images/fig24.png" width="1246" height="808" alt="JMP — 도움말 → 샘플 데이터 폴더" loading="lazy"><figcaption>JMP — 도움말 → 샘플 데이터 폴더 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 필요한 데이터들을 이런식으로 다양한 예시 데이터들이 있다.</p>
+        <p>- <b><span class="mark-red">그래서 데이터 들을 뽑아서 엑셀에다가 옮겨놓거나, 폴더 자체를 다운받아놓으면 평가판 1달 끝나면 못쓰기 때문에 꼭 미리 옮겨놓아라!</span></b></p>
+      </div>
+      <figure><img src="images/fig25.png" width="1095" height="969" alt="샘플 데이터 폴더" loading="lazy"><figcaption>샘플 데이터 폴더 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 괜찮은 데이터들이 많다고 함</p>
+      </div>
+
+      <h3 id="s8-2">분포 분석과 이상치 제외</h3>
+      <figure><img src="images/fig26.png" width="1146" height="754" alt="JMP — 분석 → 분포 메뉴" loading="lazy"><figcaption>JMP — 분석 → 분포 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig27.png" width="832" height="601" alt="JMP — 분포 창 (Y, 열 지정)" loading="lazy"><figcaption>JMP — 분포 창 (Y, 열 지정) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 더블 클릭하거나 누르고 Y, 열 누르면 들어가짐</p>
+        <p>- 그리고 확인 누르기</p>
+      </div>
+      <figure><img src="images/fig28.png" width="421" height="1287" alt="JMP — Sensor-1의 분포: 히스토그램 · 박스 플롯 · 분위수 · 요약 통계량" loading="lazy"><figcaption>JMP — Sensor-1의 분포: 히스토그램 · 박스 플롯 · 분위수 · 요약 통계량 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게 되는 걸 <u>히스토그램</u>이라고 한다.</p>
+        <p>- 한 칸당 세로 기준 50개씩 끊기게 된다.</p>
+        <p>- 우측에는 박스 플롯이 나타나고 있다. 이해하기 쉽게 하기 위해서 마름모가 추가 되어있다.</p>
+        <p>- 다이아몬드가 표시 되어있는 곳이 평균을 의미한다. 박스 플롯에서는 중위수를 사용하기 때문에 평균 값이랑 차이가 난다. 평균 값은 마름모이다.</p>
+        <p class="sub">– 단 둘이 실제로 차이가 얼마 안나서 비슷하게 존재하는 것이다.</p>
+        <p>- 위 아래 검은색 점들이 이상 데이터이다.</p>
+      </div>
+      <figure><img src="images/fig29.png" width="493" height="1290" alt="JMP — Sensor-1 분포에서 이상치 선택" loading="lazy"><figcaption>JMP — Sensor-1 분포에서 이상치 선택 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 해당 화면에서 이상치들을 그림에서 드래그 하면 밖으로 나갔을 때 해당 행들이 표시되어 있다. 실제로 분석할 때도 제외하고 분석할 예정이라고 한다.</p>
+      </div>
+      <figure><img src="images/fig30.png" width="1140" height="1246" alt="JMP — 선택한 행 우클릭 → 제외/제외 해제" loading="lazy"><figcaption>JMP — 선택한 행 우클릭 → 제외/제외 해제 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이러면 제외가 되어서 아래처럼 된다.</p>
+      </div>
+      <figure><img src="images/fig31.png" width="1146" height="825" alt="JMP — 21개 행이 제외된 데이터 테이블" loading="lazy"><figcaption>JMP — 21개 행이 제외된 데이터 테이블 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig32.png" width="1135" height="832" alt="JMP — 분석 → 분포 메뉴 다시 실행" loading="lazy"><figcaption>JMP — 분석 → 분포 메뉴 다시 실행 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig33.png" width="832" height="595" alt="JMP — 분포 창에 Sensor-1 지정" loading="lazy"><figcaption>JMP — 분포 창에 Sensor-1 지정 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig34.png" width="424" height="1291" alt="JMP — 이상치를 제외한 뒤의 Sensor-1 분포" loading="lazy"><figcaption>JMP — 이상치를 제외한 뒤의 Sensor-1 분포 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그러면 이렇게 다시 들어가보면 이상치 값들이 다시 변해져 있다.</p>
+        <p>- 그래서 이상치에 대한 기준이 있어야하고, 그걸 통해서 정해나가야 한다.</p>
+      </div>
+      <div class="cols2"><figure><img src="images/fig35.png" width="315" height="345" alt="JMP — 분위수 (중앙값 3009.795)" loading="lazy"><figcaption>JMP — 분위수 (중앙값 3009.795) (출처: 사용자 노션 캡처)</figcaption></figure><figure><img src="images/fig36.png" width="300" height="231" alt="JMP — 요약 통계량 (평균 3007.9861)" loading="lazy"><figcaption>JMP — 요약 통계량 (평균 3007.9861) (출처: 사용자 노션 캡처)</figcaption></figure></div>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 중앙값과 평균값이 다른 것을 파악할 수 있다. 다시 반복하지만 박스플롯에서는 중위수라는 값을 사용해서 평균 값이랑은 다르다.</p>
+      </div>
+      <figure><img src="images/fig37.png" width="394" height="255" alt="JMP — 요약 통계량 → 요약 통계량 사용자 정의" loading="lazy"><figcaption>JMP — 요약 통계량 → 요약 통계량 사용자 정의 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig38.png" width="430" height="1414" alt="JMP — 요약 통계량 옵션 목록" loading="lazy"><figcaption>JMP — 요약 통계량 옵션 목록 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서는 필요한 통계 수치들이 있다면 들어가서 확인해볼 수 있겠다.</p>
+      </div>
+      <figure><img src="images/fig39.png" width="420" height="1060" alt="JMP — Sensor-1의 빨간 세모 메뉴" loading="lazy"><figcaption>JMP — Sensor-1의 빨간 세모 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Sensor-1의 빨간색을 누르면 다양한 기능이 있다.</p>
+      </div>
+      <figure><img src="images/fig40.png" width="1069" height="565" alt="JMP — 가로 방향으로 본 Sensor-1 분포" loading="lazy"><figcaption>JMP — 가로 방향으로 본 Sensor-1 분포 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이런식으로 가로로 해서 볼 수 있다.</p>
+        <p>- 여러가지 기능 혼자서 눌러보기</p>
+      </div>
+      <figure><img src="images/fig41.png" width="1146" height="835" alt="JMP — 행이 제외된 상태의 데이터 테이블" loading="lazy"><figcaption>JMP — 행이 제외된 상태의 데이터 테이블 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig42.png" width="1140" height="835" alt="JMP — 행 메뉴" loading="lazy"><figcaption>JMP — 행 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 만약에 제외한 것 해제하고 싶다면 좌측의 시그마 왼쪽 아래 눌러서 열고, 행 상태 지우기 열어서 지우면 된다.</p>
+      </div>
+      <figure><img src="images/fig43.png" width="121" height="52" alt="JMP — 행 번호 영역 왼쪽 위의 메뉴 버튼" loading="lazy"><figcaption>JMP — 행 번호 영역 왼쪽 위의 메뉴 버튼 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig44.png" width="1135" height="936" alt="JMP — 행 메뉴 → 행 상태 지우기" loading="lazy"><figcaption>JMP — 행 메뉴 → 행 상태 지우기 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig45.png" width="832" height="601" alt="JMP — 분포 창에 Sensor-1 · Sensor-2 지정" loading="lazy"><figcaption>JMP — 분포 창에 Sensor-1 · Sensor-2 지정 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig46.png" width="814" height="1261" alt="JMP — Sensor-1 · Sensor-2 분포" loading="lazy"><figcaption>JMP — Sensor-1 · Sensor-2 분포 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 만약에 Sensor를 두 개 보고 싶으면 화면에 들어가서 “분석 → 분포 → Y, 열에 두 개 추가하면 된다.</p>
+      </div>
+
+      <h3 id="s8-3">X로 Y 적합</h3>
+      <figure><img src="images/fig47.png" width="1143" height="837" alt="JMP — 도구 모음의 X로 Y 적합 버튼" loading="lazy"><figcaption>JMP — 도구 모음의 X로 Y 적합 버튼 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 해당 xy 좌표에 xy 있는 것을 누르면 좌측 하단에 분석 형태가 나와있다.</p>
+      </div>
+      <figure><img src="images/fig48.png" width="838" height="802" alt="JMP — X로 Y 적합 창 (좌측 하단의 분석 형태)" loading="lazy"><figcaption>JMP — X로 Y 적합 창 (좌측 하단의 분석 형태) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 어떤식으로 데이터가 존재하는지에 따라서 어떤 분석 방법을 선택할지 결정하게 된다.</p>
+        <p>- 뒤에서 더 자세하게 배울 예정이다.</p>
+      </div>
+
+      <h3 id="s8-4">그래프 빌더</h3>
+      <figure><img src="images/fig49.png" width="1141" height="838" alt="JMP — 그래프 → 그래프 빌더 메뉴" loading="lazy"><figcaption>JMP — 그래프 → 그래프 빌더 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 시각화를 위한 “그래프 → 그래프 빌더”</p>
+      </div>
+      <figure><img src="images/fig50.jpg" width="1400" height="999" alt="JMP — 그래프 빌더에 Sensor-1 드래그" loading="lazy"><figcaption>JMP — 그래프 빌더에 Sensor-1 드래그 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 들어가서 Sensor를 눌러서 드래그 하면 되는데 이 때 상단에 막대 그래프로 바꿔준다.</p>
+      </div>
+      <figure><img src="images/fig51.jpg" width="1400" height="1003" alt="JMP — 막대 그래프로 바꾼 상태 (평균 Sensor-1)" loading="lazy"><figcaption>JMP — 막대 그래프로 바꾼 상태 (평균 Sensor-1) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이런식으로 하면 안되기 때문에 Lot을 드래그해서 x축 으로 끌어온다</p>
+      </div>
+      <figure><img src="images/fig52.jpg" width="1400" height="993" alt="JMP — Lot을 x축에 놓은 상태 (평균 Sensor-1 대 Lot)" loading="lazy"><figcaption>JMP — Lot을 x축에 놓은 상태 (평균 Sensor-1 대 Lot) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게되면 Lot 별로 웨이퍼를 볼 수 있다.</p>
+        <p>- 이걸 왜하는가? 시각적으로 Lot 간의 차이를 알았으니 그 다음부터 통계적 분석을 하는 것이다. 일단 시각화를 해놓고 진행한다.</p>
+      </div>
+      <figure><img src="images/fig53.png" width="1270" height="1507" alt="JMP — 도움말 → 샘플 데이터 폴더" loading="lazy"><figcaption>JMP — 도움말 → 샘플 데이터 폴더 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig54.png" width="1261" height="1492" alt="샘플 데이터에서 Wafer 검색" loading="lazy"><figcaption>샘플 데이터에서 Wafer 검색 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 도움말 → 샘플 데이터 열어서 Wafer 불러오기</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s9">9. 테이블에서 요약 눌러서 어떤걸 할 수 있는지 배운다.</h2>
+      <figure><img src="images/fig55.png" width="1275" height="1158" alt="JMP — 테이블 → 요약 메뉴" loading="lazy"><figcaption>JMP — 테이블 → 요약 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 데이터를 요약할 수 있는 창이다. 어떤식으로 요약을 할 지를 결정하게 된다.</p>
+      </div>
+      <figure><img src="images/fig56.png" width="1236" height="780" alt="JMP — 요약 창" loading="lazy"><figcaption>JMP — 요약 창 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Operator는 그룹으로, Y는 통계량으로 집어넣어라. 그리고 평균을 넣어라</p>
+      </div>
+      <figure><img src="images/fig57.jpg" width="1400" height="746" alt="JMP — 그룹에 Operator, 통계량에서 평균 선택" loading="lazy"><figcaption>JMP — 그룹에 Operator, 통계량에서 평균 선택 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig58.png" width="1084" height="748" alt="JMP — 미리보기: Operator별 평균(Y)" loading="lazy"><figcaption>JMP — 미리보기: Operator별 평균(Y) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그러면 미리보기에 창이 뜨게 된다. 각 Operator 별로 진행 wafer에 대한 평균이 나오게 된다.</p>
+        <p class="sub">→ Wafer 자체의 수율, 실적 등이라고 말할 수 있겠다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s10">10. 조건문을 이용해서 수율에 따라서 양품인지 불량인지 구분하는 연습을 해보자</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 명목형(아마 양/불) 그리고 다른 변수가 연속형일 때 사용할 수 있다.</p>
+      </div>
+      <figure><img src="images/fig59.png" width="1267" height="1159" alt="JMP — 열 우클릭 → 계산식" loading="lazy"><figcaption>JMP — 열 우클릭 → 계산식 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 칼럼 하나를 Y축 우측에 추가한다. 더블클릭으로</p>
+        <p>- 계산 식에 들어가서 조건문을 선택한다.</p>
+      </div>
+      <figure><img src="images/fig60.png" width="1192" height="748" alt="JMP — 계산식 편집기의 조건(If)" loading="lazy"><figcaption>JMP — 계산식 편집기의 조건(If) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 if 조건을 채워주는 것이고,</p>
+      </div>
+      <figure><img src="images/fig61.png" width="1237" height="738" alt="JMP — If 조건식: Y &gt; 75이면 &quot;good&quot;, 아니면 &quot;bad&quot;" loading="lazy"><figcaption>JMP — If 조건식: Y &gt; 75이면 "good", 아니면 "bad" (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 문자는 따옴표를 추가해줘야한다.</p>
+      </div>
+      <figure><img src="images/fig62.png" width="643" height="616" alt="JMP — 열 정보: 데이터 초기화 → 랜덤 → 랜덤 정규 (평균 0, 표준편차 1)" loading="lazy"><figcaption>JMP — 열 정보: 데이터 초기화 → 랜덤 → 랜덤 정규 (평균 0, 표준편차 1) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 열 누르고 열 정보 누르고, 데이터 초기화에서, 랜덤을 누른다.</p>
+      </div>
+      <figure><img src="images/fig63.png" width="1323" height="1431" alt="JMP — 랜덤 정규로 만든 열의 분포" loading="lazy"><figcaption>JMP — 랜덤 정규로 만든 열의 분포 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그리고 랜덤 정규에서 0, 1 세팅하고 그래프에서 분포까지 확인해봤다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s11">11. t-검정과 ANOVA</h2>
+      <figure><img src="images/fig64.png" width="1279" height="1168" alt="JMP — 행을 제외한 뒤 분석 → X로 Y 적합" loading="lazy"><figcaption>JMP — 행을 제외한 뒤 분석 → X로 Y 적합 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 제외 시켜놓고 X, Y 적합으로 작업한다.</p>
+        <p>- X는 Operator 이고, Y는 Y에 누르게 된다면 좌측에서 “일원 분석”이 자동으로 눌려지게 된다.</p>
+        <p class="sub">– 이러면 원인이 하나이다?</p>
+      </div>
+      <figure><img src="images/fig65.png" width="837" height="583" alt="JMP — X로 Y 적합 창: Y에 Y, X에 Operator (일원 분석)" loading="lazy"><figcaption>JMP — X로 Y 적합 창: Y에 Y, X에 Operator (일원 분석) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig66.png" width="967" height="886" alt="JMP — Y 대 Operator의 일원 분석 (A · B)" loading="lazy"><figcaption>JMP — Y 대 Operator의 일원 분석 (A · B) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게 뜬게 기본 상태이고, 여기에서 분석을 진행해야한다.</p>
+        <p>- 빨간 세모 표시에서 t-검정을 누르게 된다.</p>
+      </div>
+      <figure><img src="images/fig67.png" width="1210" height="1312" alt="JMP — 빨간 세모 → t-검정" loading="lazy"><figcaption>JMP — 빨간 세모 → t-검정 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- t-검정을 통해 평균 차이를 체크한다.</p>
+      </div>
+      <figure><img src="images/fig68.png" width="963" height="883" alt="JMP — t-검정 결과 (A · B)" loading="lazy"><figcaption>JMP — t-검정 결과 (A · B) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 가설 검정과 관련해서 다음 시간에 자세하게 설명을 해주실 것이다.</p>
+        <p>- 결국에는 Prob와 관련된 값들이 중요하고, 저 값들이 p-value와 관련된 것이다. 그리고 p-value 그리고 이게 유의수준 a=0.05 이런 것과 관련이 되는 것이다.</p>
+        <p>이제는 C를 포함해서 3개의 차이를 보자!</p>
+      </div>
+      <div class="note cmt"><b>[댓글]</b>
+        <p class="cmt-ctx">대상: “결국에는 Prob와 관련된 값들이 중요하고, 저 값들이 p-value와 관련된 것이다. 그리고 p-val…”</p>
+        <p>뭔가 ADsP 공부할 때 봤던 것 같은데..!</p>
+      </div>
+      <figure><img src="images/fig69.png" width="1015" height="1048" alt="JMP — 빨간 세모 → 평균/ANOVA" loading="lazy"><figcaption>JMP — 빨간 세모 → 평균/ANOVA (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 3개를 비교할 때부터 t-검정을 못하게 된다. 그래서 3개 일 때부터는 평균/ANOVA로 진행하게 된다.</p>
+      </div>
+      <figure><img src="images/fig70.png" width="1021" height="988" alt="JMP — 일원 ANOVA 결과 (A · B · C)" loading="lazy"><figcaption>JMP — 일원 ANOVA 결과 (A · B · C) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 3개가 되면서 복잡해지게 되는데, “Prob > F” 를 보면 된다. 앞에서 두 개를 비교할 때는 prob 와 t 였고, 세 개를 비교할 때는 prob와 F 여서 t-test를 하였는가, F-test를 하였는가에 따라서 결론이 달라진다.</p>
+        <p>- 사후 분석을 진행하게 된다는 데 무슨 말인지 모르겠네. 나중에 한다고 함..</p>
+      </div>
+      <figure><img src="images/fig71.png" width="1083" height="654" alt="강의 슬라이드 — 유의차 분석: 세 변수간 평균 차이 검정" loading="lazy"><figcaption>강의 슬라이드 — 유의차 분석: 세 변수간 평균 차이 검정 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 가설을 세운다고 함. 차이가 있다 대립이 된다. P-Value 값을 가지고 결과 값을 통해서 귀무가설의 기각여부를 결정하게 된다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s12">12. 산점도 행렬과 상관 분석</h2>
+      <figure><img src="images/fig72.png" width="1083" height="657" alt="강의 슬라이드 — 산점도 행렬 (그래프 &gt; 산점도 행렬)" loading="lazy"><figcaption>강의 슬라이드 — 산점도 행렬 (그래프 &gt; 산점도 행렬) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 변수들 간에 패턴을 갖고 있는지.</p>
+      </div>
+      <figure><img src="images/fig73.jpg" width="1400" height="768" alt="JMP — 그래프 → 산점도 행렬 메뉴" loading="lazy"><figcaption>JMP — 그래프 → 산점도 행렬 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig74.png" width="832" height="616" alt="JMP — 산점도 행렬 창" loading="lazy"><figcaption>JMP — 산점도 행렬 창 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Y열에 데이터를 다 넣고 확인을 누르면 산점도가 뜨게 된다.</p>
+      </div>
+      <figure><img src="images/fig75.png" width="1239" height="1381" alt="JMP — 산점도 행렬 결과" loading="lazy"><figcaption>JMP — 산점도 행렬 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig76.png" width="1219" height="829" alt="JMP — 분석 → 다변량 방법 → 다변량" loading="lazy"><figcaption>JMP — 분석 → 다변량 방법 → 다변량 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 위에와 똑같이 긁어와서 Y에 넣고 확인 누르면 아래와 같이 뜨게 된다.</p>
+      </div>
+      <figure><img src="images/fig77.png" width="1350" height="543" alt="JMP — 다변량 상관 행렬" loading="lazy"><figcaption>JMP — 다변량 상관 행렬 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 상관 분석이라는 것은 두 변수 간의 관계가 있는지를 분석하는 방법 중에 하나이다.</p>
+        <p>- -1 ≤ r ≤ 1 의 값을 갖게 된다.</p>
+        <p>- r=1일 때는 양의 상관관계, r=-1일 때는 음의 상관관계를 갖는다. 그리고 절댓값이 절댓값 기준으로 0.3과 0.7 사이일 때는 약한 상관 관계, 절댓값 기준으로 0.7에서 1사이 일 때는 강한 상관관계를 갖는다.</p>
+      </div>
+      <figure><img src="images/fig78.png" width="960" height="925" alt="판서 — 상관계수 r = 1, r = −1, r이 0에 가까운 경우" loading="lazy"><figcaption>판서 — 상관계수 r = 1, r = −1, r이 0에 가까운 경우 (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s13">13. 가설검정 이론 공부하기</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 위키독스에 gitsam 기초통계학 (경제), 통계적 가설 검정</p>
+        <p class="sub">– 이거 찾으려고 들어갔는데 신기한 것들이 있네</p>
+      </div>
+      <figure><img src="images/fig79.png" width="1248" height="1516" alt="위키독스 화면" loading="lazy"><figcaption>위키독스 화면 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p><a href="https://wikidocs.net/282000" target="_blank" rel="noopener">1. 통계적 가설 검정의 오류</a></p>
+        <p>- 가설이 세워져있을 때 그 가설이 옳은지 아닌지를 판단하기 위해서 이런 판단 기준인 가설 검증이 세우고 데이터 분석을 진행한다고 이해하면 될 듯하다.</p>
+      </div>
+
+      <h3 id="s13-1">가설 검정의 오류</h3>
+      <figure><img src="images/fig80.png" width="1099" height="592" alt="위키독스 — Type I error (1종 오류)" loading="lazy"><figcaption>위키독스 — Type I error (1종 오류) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig81.png" width="771" height="460" alt="위키독스 — Type II error (2종 오류)" loading="lazy"><figcaption>위키독스 — Type II error (2종 오류) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실제 통계에서 다루는 건 Type 1 error를 다룬다고 한다.</p>
+      </div>
+      <figure><img src="images/fig82.png" width="1105" height="427" alt="위키독스 — 유의수준과 판단 기준" loading="lazy"><figcaption>위키독스 — 유의수준과 판단 기준 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 대부분의 통계들은 정규 분포를 가정하고 사용한다.</p>
+        <p>예시를 들어줬다.</p>
+        <p>- 평균 170cm</p>
+        <p>- 평균 키가 173이 나오고 어쩌고??</p>
+      </div>
+
+      <h3 id="s13-2">가설 검정</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>귀무 H0: A 그룹 평균 키 = B 그룹 평균키</p>
+        <p>대립 H1: A 그룹 평균 키 =/ B 그룹 평균키</p>
+      </div>
+      <figure><img src="images/fig83.png" width="798" height="469" alt="판서 — 정규분포: 평균 170cm, 표준편차 3cm" loading="lazy"><figcaption>판서 — 정규분포: 평균 170cm, 표준편차 3cm (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 평균 값이 170cm 일때 표준 편차가 3cm이고, 173cm 이면 1시그마 값을 가진다.</p>
+        <p>- 0.05 라고 표기된 부분이 좀 거시기 하긴 하지만 유의수준이라고 한다면 어딘가에 1인 영역에서 역으로 0.05만큼의 면적을 갖는 위치에서의 키 값을 의마한다고 생각하면된다.</p>
+        <p>- 귀무 가설을 선택하지 않고 대립 가설을 선택하는 과정?에 대해서 보인 것이다. (예전에 공부해봤던 내용)</p>
+        <p>- 그래서 유의 수준을 정해놓았고, P-Value가 0.05보다 더 작은 값에 들어가게 되면 0.05>p-value 값을 가지고 귀무 가설인 H0를 기각을 할 수 있게 된다. 0.05보다 p-value가 크면 면적이 0.05보다 커졌기 때문에 귀무 가설 기각할 수 없다.</p>
+        <p>- 0.05>p-value 기각 o 차이가 있다.</p>
+        <p>- 0.05&lt;p-value 기각 x 차이가 없다.</p>
+      </div>
+      <figure><img src="images/fig84.png" width="1057" height="460" alt="위키독스 — p-value란 무엇인가?" loading="lazy"><figcaption>위키독스 — p-value란 무엇인가? (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig85.png" width="1098" height="643" alt="위키독스 — 유의수준, 통계량, p-value 주의 사항" loading="lazy"><figcaption>위키독스 — 유의수준, 통계량, p-value 주의 사항 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 아 이런 필드에서는 이런식으로 정의 내리고 이해하는 구나~ 정도만 잡고 넘어가기.</p>
+        <p>t-test와 p-test !</p>
+        <p>- 아까 두 그룹일 때는 t-test로 했고, 세 그룹일 때는 p-test로 했었다.</p>
+        <p>H0: 뮤A = 뮤B = 뮤C</p>
+        <p>H1: not H0</p>
+      </div>
+      <figure><img src="images/fig86.png" width="513" height="649" alt="JMP — t-검정 결과의 Prob 값" loading="lazy"><figcaption>JMP — t-검정 결과의 Prob 값 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- p-value 값이 0.0087 이라는 의미이다. 그리고 양쪽에 있으니까 0.0174</p>
+        <p>- prob > t 값을 보고 알아내면 된다.</p>
+      </div>
+      <figure><img src="images/fig87.png" width="1072" height="699" alt="강의 슬라이드 — 세 변수간 평균 차이 검정 (P-value = 0.0674)" loading="lazy"><figcaption>강의 슬라이드 — 세 변수간 평균 차이 검정 (P-value = 0.0674) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 세 개를 비교할 때도 Prob > F 인데, 0.0674가 P-value가 된다.</p>
+        <p>- 상관 분석을 할 때는 산점도 행렬도 같이 확인해야한다?</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s14">14. 회귀 분석</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- X로 Y 적합에서 Y에는 Sensor-3, X에는 Sensor-4를 넣었다</p>
+      </div>
+      <figure><img src="images/fig88.png" width="1270" height="1150" alt="JMP — Sensor-3 대 Sensor-4의 이변량 적합 (산점도)" loading="lazy"><figcaption>JMP — Sensor-3 대 Sensor-4의 이변량 적합 (산점도) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 맨 우측의 값을 지우게 되면, 기울기가 더 가깝게 잘 보이게 된다.</p>
+      </div>
+      <figure><img src="images/fig89.png" width="1410" height="1129" alt="JMP — 맨 우측 값을 지운 산점도" loading="lazy"><figcaption>JMP — 맨 우측 값을 지운 산점도 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig90.png" width="1479" height="1318" alt="JMP — 빨간 세모 → 선형 적합" loading="lazy"><figcaption>JMP — 빨간 세모 → 선형 적합 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게 눌러서 선형 적합을 시켜주면 된다.</p>
+      </div>
+      <figure><img src="images/fig91.png" width="616" height="1249" alt="JMP — 선형 적합 결과" loading="lazy"><figcaption>JMP — 선형 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이 식이 의미가 있는지 없는지는 p-value 값을 보면 된다. 이 경우에는 &lt;.0001* 값이라는 것은 매우 작기 때문에 통계적으로 유의하다는 의미이다.</p>
+        <p>- 그렇다고 이걸 통계적으로 적합하다고 얘기할 수는 없다. 그 이유는 R^2 값 때문이다.</p>
+      </div>
+
+      <h3 id="s14-1">R^2 에 대해서 알아보자.</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 결정계수를 의미한다. 확률로 계산이 된다. 상관계수는 -1≤ R ≤ 1 이 된다.</p>
+        <p>- 결정계수는 상관계수의 제곱을 의미한다. 0≤ R^2 ≤ 1</p>
+        <p class="sub">– 1쪽으로 갈수록 잘 적합이 되었다. 0쪽으로 가면 잘 적합이 되지 않은 것이라고 한다.</p>
+        <p class="sub">– 그렇지만 그 값 자체가 절대적인 의미를 갖고 있다기 보다는 전보다 1쪽에 가깝게 변하였는가? 아니면 이 값자체를 어떻게 판단하는가?</p>
+      </div>
+      <figure><img src="images/fig92.png" width="1143" height="844" alt="JMP — 분석 → 다변량 방법 → 다변량" loading="lazy"><figcaption>JMP — 분석 → 다변량 방법 → 다변량 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 상관 계수를 분석할 때 분석 → 다변량 방법 → 다변량을 했고, 해당 값을 보면 0.5131이 나오는데, 이걸 제곱하면 결정계수 값이 되는 것이다.</p>
+      </div>
+      <figure><img src="images/fig93.png" width="825" height="1188" alt="JMP — Sensor-3 · Sensor-4의 상관(0.5131)과 산점도 행렬" loading="lazy"><figcaption>JMP — Sensor-3 · Sensor-4의 상관(0.5131)과 산점도 행렬 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig94.png" width="747" height="1296" alt="JMP — 다항식 적합(차수 2) 결과" loading="lazy"><figcaption>JMP — 다항식 적합(차수 2) 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 일단 가장 먼저 봐야하는건 p-value이다.</p>
+        <p>- 회귀분석을 하는 이유는 y와 x 간의 선형적인 관계가 만들어질 것이다. 우리는 x와 y를 관통하는 식 하나를 만들고 싶다.</p>
+      </div>
+      <figure><img src="images/fig95.png" width="1396" height="1353" alt="JMP — 모형 적합 창" loading="lazy"><figcaption>JMP — 모형 적합 창 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 모형 적합을 누르게 되면 이렇게 뜬다.</p>
+        <p>- 그리고 이걸 통해서 수율 예측을 하게 된다</p>
+      </div>
+      <figure><img src="images/fig96.png" width="1045" height="745" alt="JMP — 모형 적합: Y에 yield, 모형 효과에 Sensor" loading="lazy"><figcaption>JMP — 모형 적합: Y에 yield, 모형 효과에 Sensor (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게 x축과 y축에 각각을 넣어주면 된다.</p>
+      </div>
+      <figure><img src="images/fig97.png" width="1132" height="1375" alt="JMP — 반응 yield의 모형 적합 결과" loading="lazy"><figcaption>JMP — 반응 yield의 모형 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig98.png" width="523" height="342" alt="판서 — Y 예측식 ax + b와 가설 H0: a = 0, H1: a ≠ 0" loading="lazy"><figcaption>판서 — Y 예측식 ax + b와 가설 H0: a = 0, H1: a ≠ 0 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 기울기 a 가 0이냐 아니냐에 따라서 a=0 이면 y=b가 되기 때문에 사실 예측이 되는 것이고, a가 0이 아니면 기울기를 갖고..</p>
+        <p>- 이러다가 수율 예측이 어렵다는 얘기를 하셨음</p>
+      </div>
+      <figure><img src="images/fig99.png" width="781" height="303" alt="JMP — 잔차 대 예측값 그림" loading="lazy"><figcaption>JMP — 잔차 대 예측값 그림 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig100.png" width="595" height="420" alt="JMP — 실제값 대 예측값 그림" loading="lazy"><figcaption>JMP — 실제값 대 예측값 그림 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 무슨 잔차 분석에 대한 얘기를 하시는데 이게 무슨 소리인지~</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s15">15. 공정 능력</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>들어가며 - 청주 NAND / 이천 DRAM (수도권 근무)</p>
+        <p>- NAND는 맨날 적자에 치킨 게임이다가 흑자 가끔 남</p>
+        <p>- 청주가 살기 좋고, 이천이 아무것도 없다고 한다.</p>
+        <p>- 청주는 기숙사 준다고 함. 1인 1실 준다고 함. 이천은 수도권이면 안준다고 함.</p>
+        <p>- Photo, Etch 문화가 빡세고 / Depo, C&amp;C가 유하다.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>필기는 사용자가 노션에 정리한 원문 그대로이며, 이미지는 교재·강의 슬라이드·판서 촬영본입니다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

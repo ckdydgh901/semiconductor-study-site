@@ -309,6 +309,18 @@ window.SITE = {
       notion: "https://app.notion.com/p/4246b8b7c6bb80149a6efc618f2eafb3"
     },
     {
+      id: "thein-day21",
+      area: "thein",
+      title: "더인 교육 21일차 정리",
+      short: "21일차",
+      category: "더인 교육",
+      summary: "반도체 산업의 데이터 분석(수율·불량·장비 유의차·최적화), 박스 플롯과 관리도(SPC), 머신러닝 분류, JMP 실습(분포·이상치 제외·그래프 빌더·t-검정·ANOVA·상관·회귀 분석), 가설 검정, 공정 능력을 정리한 노트.",
+      tags: ["더인 교육", "21일차", "데이터 분석", "JMP", "수율", "박스 플롯", "IQR", "관리도", "SPC", "UCL", "LCL", "머신러닝", "히스토그램", "이상치", "t-검정", "ANOVA", "P-value", "가설 검정", "상관 분석", "회귀 분석", "결정계수", "DOE", "6시그마"],
+      date: "2026-12-03",
+      updated: "2026-12-04",
+      notion: "https://app.notion.com/p/42b6b8b7c6bb807fa912f38d92999840"
+    },
+    {
       id: "kocw-interconnect",
       area: "study",
       title: "KOCW 세종대 이원준 교수님 — Interconnect 정리",
