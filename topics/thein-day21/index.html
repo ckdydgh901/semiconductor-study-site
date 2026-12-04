@@ -149,7 +149,7 @@
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- Zone이 있을 때 1Zone과 2Zone 과 아무런 관계가 없지 않다. Z1, Z2, Z3가 독립적인 관계가 아니다. 각 위치들이 x 축 값들이 독립적인 관계가 아니다.</p>
         <p>- 3 → 3+3+1</p>
-        <p>- y=ax1+bx2+cx3+dx1x2+ex1x3+fx2x3+gx1x2x3</p>
+        <p>- y=ax₁+bx₂+cx₃+dx₁x₂+ex₁x₃+fx₂x₃+gx₁x₂x₃</p>
         <p>- 이런식으로 총 7개까지도 고려 해야하지만, 실제로는 영향이 있는 것이 무엇인지, 여기에 이것 이외에도 제곱과 같은 인자가 추가 되어야 하는지 등을 고려해야한다.</p>
         <p>- 결국 분석을 하기 위해서는 각 변수들이 독립적이지 않다는 것을 고려해야한다.</p>
       </div>
@@ -177,8 +177,8 @@
       <h2 id="s6">6. 관리도 (SPC)</h2>
       <figure><img src="images/fig12.png" width="1126" height="541" alt="강의 슬라이드 — 관리도란?" loading="lazy"><figcaption>강의 슬라이드 — 관리도란? (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
-        <p>- 중심선이라는 것은 타겟 값이라고 한다. 1000A 의 두께로 타겟을 잡을 때에 대한 얘기이다.</p>
-        <p>- 관리 상한선, 하한선이 존재하고 990~1010A 이런식으로 존재한다고 말하면 된다.</p>
+        <p>- 중심선이라는 것은 타겟 값이라고 한다. 1000 Å 의 두께로 타겟을 잡을 때에 대한 얘기이다.</p>
+        <p>- 관리 상한선, 하한선이 존재하고 990~1010 Å 이런식으로 존재한다고 말하면 된다.</p>
         <p>- SPC는 통계적 공정 관리를 얘기한다.</p>
         <p>- 히스토그램에 대해 언급하셨으나 난 뭔지 모르겠는데?</p>
       </div>
@@ -215,6 +215,7 @@
       <figure><img src="images/fig17.png" width="1036" height="637" alt="강의 슬라이드 — Sensor-1 관리도 (3-Sigma)" loading="lazy"><figcaption>강의 슬라이드 — Sensor-1 관리도 (3-Sigma) (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 실제로 데이터들은 이런식으로 나오게 되고, 이상치들이 툭툭 튀게 된다.</p>
+        <p>- 관리 상하한선이라고 하는 건 고객사에게 맞추기 위한 것이라고 한다. 그렇지만 회사에서는 안쪽에서 선을 하나 더 그어서 안쪽의 한계를 지키도록 한다. 그걸 맞추면 더 줄일려고 한다.</p>
       </div>
       <div class="note qa"><b>[질문 노트]</b>
         <p class="q">Q. 이상치로 뜬 값들을 어떻게 처리할 것인가?</p>
@@ -448,7 +449,7 @@
       <figure><img src="images/fig68.png" width="963" height="883" alt="JMP — t-검정 결과 (A · B)" loading="lazy"><figcaption>JMP — t-검정 결과 (A · B) (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 가설 검정과 관련해서 다음 시간에 자세하게 설명을 해주실 것이다.</p>
-        <p>- 결국에는 Prob와 관련된 값들이 중요하고, 저 값들이 p-value와 관련된 것이다. 그리고 p-value 그리고 이게 유의수준 a=0.05 이런 것과 관련이 되는 것이다.</p>
+        <p>- 결국에는 Prob와 관련된 값들이 중요하고, 저 값들이 p-value와 관련된 것이다. 그리고 p-value 그리고 이게 유의수준 α=0.05 이런 것과 관련이 되는 것이다.</p>
         <p>이제는 C를 포함해서 3개의 차이를 보자!</p>
       </div>
       <div class="note cmt"><b>[댓글]</b>
@@ -523,15 +524,15 @@
 
       <h3 id="s13-2">가설 검정</h3>
       <div class="note"><b>[사용자 노트 필기]</b>
-        <p>귀무 H0: A 그룹 평균 키 = B 그룹 평균키</p>
-        <p>대립 H1: A 그룹 평균 키 =/ B 그룹 평균키</p>
+        <p>귀무 H₀: A 그룹 평균 키 = B 그룹 평균키</p>
+        <p>대립 H₁: A 그룹 평균 키 ≠ B 그룹 평균키</p>
       </div>
       <figure><img src="images/fig83.png" width="798" height="469" alt="판서 — 정규분포: 평균 170cm, 표준편차 3cm" loading="lazy"><figcaption>판서 — 정규분포: 평균 170cm, 표준편차 3cm (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 평균 값이 170cm 일때 표준 편차가 3cm이고, 173cm 이면 1시그마 값을 가진다.</p>
         <p>- 0.05 라고 표기된 부분이 좀 거시기 하긴 하지만 유의수준이라고 한다면 어딘가에 1인 영역에서 역으로 0.05만큼의 면적을 갖는 위치에서의 키 값을 의마한다고 생각하면된다.</p>
         <p>- 귀무 가설을 선택하지 않고 대립 가설을 선택하는 과정?에 대해서 보인 것이다. (예전에 공부해봤던 내용)</p>
-        <p>- 그래서 유의 수준을 정해놓았고, P-Value가 0.05보다 더 작은 값에 들어가게 되면 0.05>p-value 값을 가지고 귀무 가설인 H0를 기각을 할 수 있게 된다. 0.05보다 p-value가 크면 면적이 0.05보다 커졌기 때문에 귀무 가설 기각할 수 없다.</p>
+        <p>- 그래서 유의 수준을 정해놓았고, P-Value가 0.05보다 더 작은 값에 들어가게 되면 0.05>p-value 값을 가지고 귀무 가설인 H₀를 기각을 할 수 있게 된다. 0.05보다 p-value가 크면 면적이 0.05보다 커졌기 때문에 귀무 가설 기각할 수 없다.</p>
         <p>- 0.05>p-value 기각 o 차이가 있다.</p>
         <p>- 0.05&lt;p-value 기각 x 차이가 없다.</p>
       </div>
@@ -541,8 +542,8 @@
         <p>- 아 이런 필드에서는 이런식으로 정의 내리고 이해하는 구나~ 정도만 잡고 넘어가기.</p>
         <p>t-test와 p-test !</p>
         <p>- 아까 두 그룹일 때는 t-test로 했고, 세 그룹일 때는 p-test로 했었다.</p>
-        <p>H0: 뮤A = 뮤B = 뮤C</p>
-        <p>H1: not H0</p>
+        <p>H₀: μ<sub>A</sub> = μ<sub>B</sub> = μ<sub>C</sub></p>
+        <p>H₁: not H₀</p>
       </div>
       <figure><img src="images/fig86.png" width="513" height="649" alt="JMP — t-검정 결과의 Prob 값" loading="lazy"><figcaption>JMP — t-검정 결과의 Prob 값 (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
@@ -573,13 +574,13 @@
       <figure><img src="images/fig91.png" width="616" height="1249" alt="JMP — 선형 적합 결과" loading="lazy"><figcaption>JMP — 선형 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 이 식이 의미가 있는지 없는지는 p-value 값을 보면 된다. 이 경우에는 &lt;.0001* 값이라는 것은 매우 작기 때문에 통계적으로 유의하다는 의미이다.</p>
-        <p>- 그렇다고 이걸 통계적으로 적합하다고 얘기할 수는 없다. 그 이유는 R^2 값 때문이다.</p>
+        <p>- 그렇다고 이걸 통계적으로 적합하다고 얘기할 수는 없다. 그 이유는 R² 값 때문이다.</p>
       </div>
 
-      <h3 id="s14-1">R^2 에 대해서 알아보자.</h3>
+      <h3 id="s14-1">R² 에 대해서 알아보자.</h3>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 결정계수를 의미한다. 확률로 계산이 된다. 상관계수는 -1≤ R ≤ 1 이 된다.</p>
-        <p>- 결정계수는 상관계수의 제곱을 의미한다. 0≤ R^2 ≤ 1</p>
+        <p>- 결정계수는 상관계수의 제곱을 의미한다. 0≤ R² ≤ 1</p>
         <p class="sub">– 1쪽으로 갈수록 잘 적합이 되었다. 0쪽으로 가면 잘 적합이 되지 않은 것이라고 한다.</p>
         <p class="sub">– 그렇지만 그 값 자체가 절대적인 의미를 갖고 있다기 보다는 전보다 1쪽에 가깝게 변하였는가? 아니면 이 값자체를 어떻게 판단하는가?</p>
       </div>
@@ -603,7 +604,7 @@
         <p>- 이렇게 x축과 y축에 각각을 넣어주면 된다.</p>
       </div>
       <figure><img src="images/fig97.png" width="1132" height="1375" alt="JMP — 반응 yield의 모형 적합 결과" loading="lazy"><figcaption>JMP — 반응 yield의 모형 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
-      <figure><img src="images/fig98.png" width="523" height="342" alt="판서 — Y 예측식 ax + b와 가설 H0: a = 0, H1: a ≠ 0" loading="lazy"><figcaption>판서 — Y 예측식 ax + b와 가설 H0: a = 0, H1: a ≠ 0 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig98.png" width="523" height="342" alt="판서 — Y 예측식 ax + b와 가설 H₀: a = 0, H₁: a ≠ 0" loading="lazy"><figcaption>판서 — Y 예측식 ax + b와 가설 H₀: a = 0, H₁: a ≠ 0 (출처: 사용자 노션 캡처)</figcaption></figure>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- 기울기 a 가 0이냐 아니냐에 따라서 a=0 이면 y=b가 되기 때문에 사실 예측이 되는 것이고, a가 0이 아니면 기울기를 갖고..</p>
         <p>- 이러다가 수율 예측이 어렵다는 얘기를 하셨음</p>
