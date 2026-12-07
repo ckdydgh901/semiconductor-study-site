@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더인 교육 22일차</title>
+<meta name="description" content="더인 교육 22일차: 반도체 공정실습 — Photolithography 단계별 진행(PR coating·Soft Bake·노광·현상·Inspection·Hard Bake)과 이론, 전해도금, Wet Etching">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="thein-day22">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="영역"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">22일차</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>더인 교육 22일차</h1>
+      <p class="meta">날짜: 2026-12-02 · 종류: 교육</p>
+      <p class="meta">원본: 사용자 노션 필기 (더인 교육 22일차)</p>
+
+      <div class="toc-box">
+        <b>목차</b>
+        <p><a href="#s1">B.D</a> · <a href="#s2">Photolithography</a> · <a href="#s3">Photo 공정 단계별 진행</a> · <a href="#s4">Photo 공정 이론 정리</a> · <a href="#s5">고찰</a> · <a href="#s6">전해도금</a> · <a href="#s7">Wet Etching</a></p>
+        <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. B.D</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 레포트 형태로 한 공정마다 실험 내용 진득하게 정리하고 잘 정리하기. 그리고 화요일날에 스터디하고, 우리 팀원들과도 스터디하면서 정리하기 → 개인적으로 잘 정리되었다고 판단되면 그 중에서 헷갈리는 내용만 비상 연락망 or 이메일 찾아서 보내기</p>
+        <p>- (by 인혁 형님) 장비 이름 알아둬라?</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. Photolithography</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>막 던져놓기</p>
+        <p>- Track 장비는 당연히 양산 단에서 사용하지. 그렇지만 점도가 낮은 것들을 생산한다고 한다. 정확한 이유는 모르겠지만 일단 그렇다고 한다. 아마 점도가 낮으면 걔를 밀어준다고 했던 것 같긴한데 노즐에서 나오면서 문제가 생겨서 그럴 것 같음 (이건 다시 확인해보기)</p>
+        <p>- 우리가 여러 결함들을 봤는데, 각 결함들이 왜 생겼는지는 조금 더 고민하고 찾아봐야한다. 몇 개의 정답을 알려줬는데 스크래치가 크게 난 것은 원래 웨이퍼 자체에 있던 것이라고 한다.</p>
+        <p>- 무조건 거쳐야하는 공정은 PR coating, Soft baking, exposure, Develop은 필수 중에 필수</p>
+        <p>- D.I water로 세척하고 N₂ gun으로 쏘는데 표면 끝에 물이 맺혀서 엄청 안 날라간게 표면장력 때문이건가?</p>
+      </div>
+      <figure><img src="images/fig01.jpg" width="1400" height="1050" alt="판서 — 실습 공정 정리 (Oxidation · Deposition · Photo, PR Coating AZ 10XT)" loading="lazy"><figcaption>판서 — 실습 공정 정리 (Oxidation · Deposition · Photo, PR Coating AZ 10XT) (출처: 사용자 노션 캡처)</figcaption></figure>
+
+      <h3 id="s2-1">PR Data에 대한 정보</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p><a href="https://www.microchemicals.com/DOWNLOADS/Technical-Data-Sheets/TDS-Photoresist/" target="_blank" rel="noopener">TDS Photoresist</a></p>
+        <p>- 해당 싸이트에서는 따로 로그인 없이 접속해서 PR에 대한 정보와 SEM 이미지를 얻을 수 있다.</p>
+        <p><a href="https://www.microchemicals.com/DOWNLOADS/Safety-Data-Sheets/" target="_blank" rel="noopener">Safety Data Sheets</a></p>
+        <p>- 해당 싸이트에서는 이유를 알 수 없지만 로그인이 필요함.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s3">3. Photo 공정 단계별 진행</h2>
+
+      <h3 id="s3-1">PR coating 진행</h3>
+      <figure><img src="images/fig02.jpg" width="1400" height="788" alt="Photo 실습 — PR coating 진행" loading="lazy"><figcaption>Photo 실습 — PR coating 진행 (출처: 사용자 노션 캡처)</figcaption></figure>
+
+      <h3 id="s3-2">PR의 점도</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 우리가 사용하는 PR은 AZ 10XT 점도 520cP로 점도가 꽤 높은 편이다. 점도가 높다는 것은 곧 PR의 두께와 관련 있다. PR의 두께는 곧 패턴의 사이즈와도 관련이 있다.</p>
+        <p class="sub">– 점도가 높으면 작은 사이즈의 패턴을 만들기가 어렵다. PR의 두께와 패턴의 사이즈는 완벽하게 비례하진 않지만 비슷하게 가니까.</p>
+        <p class="sub">– 7μm 패턴을 만들고 싶으면 7μm 두께를 가지는 PR을 사용해야한다. 그리고 패턴의 선폭이 여러 개가 존재할텐데, 가장 얇은 선폭을 기준으로 PR을 선택해야한다.</p>
+        <p>- 당연한 얘기지만 적절한 PR의 두께가 필요한건 너무 두꺼우면 plasma etch를 한다고 해도 etch가 되기 어려울 수 있고, 너무 얇으면 경화되어 날라간다(?)</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. Spin Coating시에 저속에서 고속으로 rpm을 올리는 이유?</p>
+        <p>A.</p>
+        <p>- Edge에 PR이 몰려 Edge bead가 생기는 상황을 완화해주기 위함이다.</p>
+        <p>- Edge 부분에만 PR의 두께가 두껍다는 것은 규일도가 떨어진다는 것이니까 패터닝을 균일하게 할 수가 없다.</p>
+      </div>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. PR이 Overflow하면 무슨 문제가 생기는가?</p>
+        <p>A.</p>
+        <p>- 일단 PR이 뒷면을 타고 Overflow되어 Ring처럼 Wafer 끝부분에 덕지덕지 붙게 된다.</p>
+        <p>- Wet etching은 담구는 것이기 때문에 별 상관이 없을 수 있다. 하지만 Dry Etching은 Wafer를 He을 이용해서 식혀주게 되는데, 이 과정에서 PR에 의해서 Wafer를 올려두는 척과 접착이 제대로 안되고 He Gas leakage가 발생한다.</p>
+      </div>
+
+      <h3 id="s3-3">Release Time</h3>
+      <figure><img src="images/fig03.jpg" width="1400" height="788" alt="Photo 실습 — Release Time" loading="lazy"><figcaption>Photo 실습 — Release Time (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 4분 동안 진행한다.</p>
+      </div>
+
+      <h3 id="s3-4">Soft Bake</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Solvent를 날려주는 작업. 이를 통해 PR을 굳혀주고, Wafer와의 접착력을 늘려주고, 표면의 점성을 없애준다.</p>
+        <p class="sub">– 여기에서 표면이 끈적해서 문제가 될 수 있는 건 대부분 contact이 되는 상황에서 Particle 이슈가 생길 수 있음을 말해줬다.</p>
+      </div>
+
+      <h3 id="s3-5">Photo Mask</h3>
+      <figure><img src="images/fig04.jpg" width="1400" height="788" alt="Photo 실습 — Photo Mask" loading="lazy"><figcaption>Photo 실습 — Photo Mask (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 재료가 SiO₂ 즉 Glass로 이루어져있다. 그리고 Cr을 사용해서 빛이 투과 지점을 결정한다.</p>
+        <p></p>
+      </div>
+
+      <h3 id="s3-6">I-Line (365nm) 광원 사용</h3>
+      <figure><img src="images/fig05.jpg" width="1400" height="788" alt="Photo 실습 — I-Line (365nm) 노광 장비" loading="lazy"><figcaption>Photo 실습 — I-Line (365nm) 노광 장비 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 최근에는 LED를 사용한다고 하며, 여기에서는 수은램프를 사용했다고 함.</p>
+        <p>- 필터를 바꿔서 광원을 바꾼다고 말한듯함</p>
+      </div>
+
+      <h3 id="s3-7">Developer</h3>
+      <figure><img src="images/fig06.jpg" width="1400" height="788" alt="Photo 실습 — Developer (AZ 340)" loading="lazy"><figcaption>Photo 실습 — Developer (AZ 340) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Developer로는 AZ 340을 D.I water와 1:2 비율로 사용, 이때 붓고 나서 살짝 흔들어줘야한다.</p>
+        <p>- Wafer 넣고 나서도 20초간 흔들어줘야 한다. 총 시간은 1분이지만, 잘 흔들어줘야지 그 시간동안 PR이 잘 현상 될 것이다.</p>
+        <p class="sub">→ 이 시간 동안에 이렇게 제대로 흔들지 않아서 현상 잘 안되는 문제가 있었음</p>
+      </div>
+
+      <h3 id="s3-8">Rinse &amp; Dry</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Developer에서 꺼낸 후에는 D.I Water에서 Rinse &amp; Dry을 진행한다.</p>
+        <p>- 이 때 Rinse는 Cleaning이랑은 차이가 있다. Cleaning은 Chemical을 이용하는 것이라서 PR을 다 지워버릴 때 H₂SO₄ 이런 걸 사용해서 지울 수 있다.</p>
+      </div>
+
+      <h3 id="s3-9">Inspection</h3>
+      <figure><img src="images/fig07.jpg" width="1400" height="788" alt="Photo 실습 — 현미경 Inspection" loading="lazy"><figcaption>Photo 실습 — 현미경 Inspection (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이건 현미경으로 보는 것임. 패턴이 잘 나왔는지, 파티클은 없는지, 불량은 없는지 등을 확인한다.</p>
+        <p>- 현미경에서 문제를 파악하고 나서 화면에 뜨면 그 때 사진을 찍는다.</p>
+      </div>
+
+      <h3 id="s3-10">Hard Bake</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 5분동안 진행한다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s4">4. Photo 공정 이론 정리</h2>
+      <figure><img src="images/fig08.png" width="1460" height="762" alt="그림 — PR 패턴 아래 Cu(Seed) 200nm · Ti 50nm · SiO₂ 300nm · Si 525μm (4인치 Wafer) 적층 구조" loading="lazy"><figcaption>그림 — PR 패턴 아래 Cu(Seed) 200nm · Ti 50nm · SiO₂ 300nm · Si 525μm (4인치 Wafer) 적층 구조 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Cu Seed 층을 깔기 위해서 Ti층을 깔아주는 이유는 다음과 같다. Cu는 Contamination이 심하고, SiO₂와의 접착력이 매우 좋지 않다. 따라서 SiO₂층 위에 바로 Cu를 깔 수가 없다.</p>
+        <p>- 그래서 Ti를 사용하지만, Cr 또한 사용한다.</p>
+      </div>
+
+      <h3 id="s4-1">Photo 공정을 진행할 때 필수와 선택</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p><b>필수</b></p>
+        <p>- Coating, Soft Bake, Expose, Develop</p>
+        <p><b>선택</b></p>
+        <p>(1) HMDS</p>
+        <p>- glass 기판, 사파이어 기판, 패터닝이 이미 많이 진행된 Wafer</p>
+        <p>(2) O₂ Plasma treatment</p>
+        <p>- 표면이 매우 불안정해지는데, 이에 따라 PR 이던 물이던 다 붙을라고 하니 쫙 퍼지게 됨</p>
+        <p>(3) PEB</p>
+        <p>- Negative PR 일 때 많이 사용했었다. 가교된 부분이 남는 것이다. 치밀화를 통해 단단하게 만들기 위함이다.</p>
+        <p>- 요즘은 Postive PR에서도 사용한다. 엄청 좁고 얇은 패턴을 만들 때 사용</p>
+        <p>(4) Hard Bake</p>
+        <p>- Dry Etching을 하거나 강한 산을 이용한 Wet Etching을 할 때 잘 버틴다.</p>
+        <p class="sub">→ 따라서 Soft Bake보다 더 높은 온도에서 더 긴 시간동안 진행한다.</p>
+        <p>- PR이 단단하게 경화된다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s5">5. 고찰</h2>
+    </section>
+
+    <section>
+      <h2 id="s6">6. 전해도금</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>막 던져놓기</p>
+        <p>- 솔직히 중간에 V=IR 식을 통해 설명하는데 이 부분 이해를 잘못했다.</p>
+        <p>- 수용액은 황산구리 수용액이라고 한다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s7">7. Wet Etching</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>막 던져놓기</p>
+        <p>- 일단 실험을 하면서 가장 헤맸던 부분은 SiO₂를 측정해야하는데, Cu를 자꾸 잘못 측정했을 때였다. 정확히 어떤 측정 장비인지는 동영상을 통해 확인해야겠지만 빛을 이용하니 빛이 반사되는 박막에는 사용할 수가 없다. 근데 SiO₂를 찍어야하는데 Cu를 자꾸 찍으니 제대로 찍히지 않아서 0 값이 나오게 되었던 것이다. 그래서 이를 통해 어떤 패턴이 남는 것인지 정확히 이해하고 넘어갈 수 있었다.</p>
+        <p>- Wet etching은 오늘 설명을 들었던 것처럼 당연하게도 등방성 식각이 일어난다. 다만 평평한 쪽의 표면적이 박막의 측벽보다는 크기 때문에 옆으로 파고드는 정도가 적다.</p>
+        <p>- Photo 공정에서 PR이 develop 되지 않아서 남은 부분이 결국 전해도금까지 제대로 이어지지 않는 결과로 이어졌다. 그래서 왜 그랬는지 역추적 해보는 과정을 거쳤고, 그 과정에서 Developer의 농도가 낮고, 흔들면서 현상 시키지 않은 결과가 이어졌다고 판단했다.</p>
+      </div>
+      <figure><img src="images/fig09.jpg" width="1400" height="1050" alt="판서 — 전해도금 · Wet Etching 공정 순서 정리" loading="lazy"><figcaption>판서 — 전해도금 · Wet Etching 공정 순서 정리 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig10.png" width="916" height="974" alt="그림 — 전해도금 X: APCU → BOE → Acetone 순서로 식각한 단면 변화" loading="lazy"><figcaption>그림 — 전해도금 X: APCU → BOE → Acetone 순서로 식각한 단면 변화 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig11.png" width="916" height="974" alt="그림 — 전해도금 O: Acetone → APCU → BOE 순서로 식각한 단면 변화" loading="lazy"><figcaption>그림 — 전해도금 O: Acetone → APCU → BOE 순서로 식각한 단면 변화 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig12.jpg" width="1400" height="1050" alt="판서 — 실습 공정 정리 (Oxidation · Deposition · Photo)" loading="lazy"><figcaption>판서 — 실습 공정 정리 (Oxidation · Deposition · Photo) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig13.jpg" width="1179" height="1914" alt="21일차 노트 캡처 — SEM을 통해서 구리 배선확인 (142.50 μm)" loading="lazy"><figcaption>21일차 노트 캡처 — SEM을 통해서 구리 배선확인 (142.50 μm) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. 근데 이해가 잘 안되는게 왜 선폭이야 그렇다 치는데 두께가 300nm 정도이지? </p>
+        <p>레시피 상에서는 Ti 50nm, Cu 200nm 이니까 이미 250nm 이고 전해도금이 그렇게 적게 진행된건가?</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>필기는 사용자가 노션에 정리한 원문 그대로이며, 이미지는 교재·강의 슬라이드·판서 촬영본입니다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

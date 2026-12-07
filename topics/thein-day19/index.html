@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더인 교육 19일차</title>
+<meta name="description" content="더인 교육 19일차: 반도체 패키징 개요 — FOWLP, 2.5D/3D 패키징·하이브리드 본딩, 와이어 본딩·플립칩, 패키지 종류(DIP·TSOP), Back grinding, EMC 몰딩">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="thein-day19">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="영역"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">19일차</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>더인 교육 19일차</h1>
+      <p class="meta">날짜: 2026-11-27 · 종류: 교육</p>
+      <p class="meta">원본: 사용자 노션 필기 (더인 교육 19일차)</p>
+
+      <div class="toc-box">
+        <b>목차</b>
+        <p><a href="#s1">들어가며</a> · <a href="#s2">AI 반도체 패키징 2.5D/3D</a></p>
+        <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. 들어가며</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>11/27, 12/9</p>
+      </div>
+      <figure><img src="images/fig01.png" width="1168" height="510" alt="강의 슬라이드 — PoP(Package on Package)와 FOWLP(Fan-Out Wafer Level Packaging) 비교" loading="lazy"><figcaption>강의 슬라이드 — PoP(Package on Package)와 FOWLP(Fan-Out Wafer Level Packaging) 비교 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- FOWLP (Fan-Out Wafer Level Packaging) 이게 TSMC가 도입한 방식이다? 훌륭한 방식이라고 함</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. AI 반도체 패키징 2.5D/3D</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 칩렛 구조</p>
+        <p>- 하이브리드 본딩은 범프를 사용하지 않고 직접 접합시키는 방식이다.</p>
+      </div>
+      <figure><img src="images/fig02.png" width="1194" height="562" alt="강의 슬라이드 — 전자제품과 패키지 종류(Flipchip+PiP+SiP, Wafer Level Package, Fan-out WLP, HBM)" loading="lazy"><figcaption>강의 슬라이드 — 전자제품과 패키지 종류(Flipchip+PiP+SiP, Wafer Level Package, Fan-out WLP, HBM) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 와이어 본딩을 할 때는 양쪽으로 선이 나와서 있었다</p>
+        <p>- 그리고 나서 나온게 플립칩?</p>
+        <p>- HBM에서 Through silicon via에 대한 언급</p>
+      </div>
+      <figure><img src="images/fig03.png" width="1198" height="670" alt="강의 슬라이드 — 반도체 패키징 기술의 패러다임 전환 및 발전 (관통홀 → 표면실장 → 면적형 → 플립칩 → 2.5D → 3D 무범프 직접 접합)" loading="lazy"><figcaption>강의 슬라이드 — 반도체 패키징 기술의 패러다임 전환 및 발전 (관통홀 → 표면실장 → 면적형 → 플립칩 → 2.5D → 3D 무범프 직접 접합) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이제 이 내용들에 대해서 배워갈 예정이다.</p>
+      </div>
+      <figure><img src="images/fig04.png" width="1180" height="640" alt="강의 슬라이드 — 반도체 패키지 진화: 1세대(DIP/SIP)와 2세대(SOP/QFP) 비교" loading="lazy"><figcaption>강의 슬라이드 — 반도체 패키지 진화: 1세대(DIP/SIP)와 2세대(SOP/QFP) 비교 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig05.png" width="1188" height="661" alt="강의 슬라이드 — 반도체 패키징 기술 진화: 3세대(BGA) vs. 4세대(FC-BGA)" loading="lazy"><figcaption>강의 슬라이드 — 반도체 패키징 기술 진화: 3세대(BGA) vs. 4세대(FC-BGA) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- HBM molding 장비는 50억 정도?</p>
+      </div>
+      <figure><img src="images/fig06.png" width="1186" height="673" alt="강의 슬라이드 — 반도체 패키징 기술 진화 비교표: 5세대(2.5D CoWoS/EMIB)와 6세대(3D 하이브리드 본딩)" loading="lazy"><figcaption>강의 슬라이드 — 반도체 패키징 기술 진화 비교표: 5세대(2.5D CoWoS/EMIB)와 6세대(3D 하이브리드 본딩) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig07.png" width="1191" height="664" alt="강의 슬라이드 — PCB 삽입형 리드프레임 패키지 (SIP · DIP, 삼성전자 64K DRAM)" loading="lazy"><figcaption>강의 슬라이드 — PCB 삽입형 리드프레임 패키지 (SIP · DIP, 삼성전자 64K DRAM) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- DIP는 칩의 성능을 좋게 하기 위해서 사이즈가 계속 커졌다.</p>
+      </div>
+      <figure><img src="images/fig08.png" width="991" height="322" alt="강의 슬라이드 — 64M DRAM(J 리드형) 사진과 단면 구조(Bonding Wire · EMC · Die)" loading="lazy"><figcaption>강의 슬라이드 — 64M DRAM(J 리드형) 사진과 단면 구조(Bonding Wire · EMC · Die) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- JDD는 안쪽으로 굽는 모양</p>
+      </div>
+      <figure><img src="images/fig09.png" width="1000" height="364" alt="강의 슬라이드 — TSOP(Thin Small Outline Package, Gull Wing 리드), QFP · QFN" loading="lazy"><figcaption>강의 슬라이드 — TSOP(Thin Small Outline Package, Gull Wing 리드), QFP · QFN (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- TSOP는 매우 얇은 납 와이어 본딩</p>
+      </div>
+      <figure><img src="images/fig10.png" width="1179" height="649" alt="강의 슬라이드 — TSOP 두께 1mm 구현: 패키지 두께 제한과 웨이퍼 후면 연마(Backgrinding)의 필요성" loading="lazy"><figcaption>강의 슬라이드 — TSOP 두께 1mm 구현: 패키지 두께 제한과 웨이퍼 후면 연마(Backgrinding)의 필요성 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 두께가 두꺼우면 공간이 없어서 Back grinding이 필요하다.</p>
+      </div>
+      <figure><img src="images/fig11.png" width="1183" height="670" alt="강의 슬라이드 — 몰딩(Molding) 공정: EMC를 175°C에서 성형하는 Transfer Molding" loading="lazy"><figcaption>강의 슬라이드 — 몰딩(Molding) 공정: EMC를 175°C에서 성형하는 Transfer Molding (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- EMC를 가지고 175°C에서 금형을 채울 수 있도록 압력을 가해짐.</p>
+      </div>
+      <figure><img src="images/fig12.png" width="1197" height="669" alt="강의 슬라이드 — EMC 형태별 분류(펠릿형 · 과립형 · 액상형 · 시트/필름형)와 패키징 적용" loading="lazy"><figcaption>강의 슬라이드 — EMC 형태별 분류(펠릿형 · 과립형 · 액상형 · 시트/필름형)와 패키징 적용 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- EMC에는 다양한 몰딩 컴파운드가 존재한다.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>필기는 사용자가 노션에 정리한 원문 그대로이며, 이미지는 교재·강의 슬라이드·판서 촬영본입니다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>

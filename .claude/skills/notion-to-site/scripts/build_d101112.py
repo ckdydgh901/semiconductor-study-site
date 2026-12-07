@@ -2,7 +2,7 @@ import sys, os, re, json, html as H
 SC = 'C:/Users/user/OneDrive/바탕 화면/4-2학기/반도체 공부 자료 정리_노션 연동/.claude/skills/notion-to-site/scripts'
 sys.path.insert(0, SC)
 import notion2site as N
-W = 'C:/Users/user/AppData/Local/Temp/claude/a5c06dd2006c0365/dd153eae-432a-40b1-9b24-1fff828e8940/scratchpad/'
+W = os.environ.get('NOTION_W', 'C:/Users/user/AppData/Local/Temp/claude/a5c06dd2006c0365/dd153eae-432a-40b1-9b24-1fff828e8940/scratchpad/')
 
 def clean_c(s): return re.sub(r"(<br\s*/?>)+\s*$", "", s)
 

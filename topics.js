@@ -281,7 +281,7 @@ window.SITE = {
       summary: "Etch 장비·소재·공정기술(극저온 Etch, 200mm/300mm 진공 Chamber, EFEM·Load Lock), Process Chamber 구성(ESC · MFC · Shower Head), Plasma·ICP, Etch 진단(OES · EOP), 진공 펌프·Chiller·Scrubber, Ashing·Bevel Etch, 이온주입·RTP, Thin Film(CVD · PVD · ALD) 정리 노트.",
       tags: ["더인 교육", "16일차", "Etch", "극저온 식각", "EFEM", "Load Lock", "ESC", "MFC", "Shower Head", "ICP", "OES", "EOP", "Cryo pump", "Ashing", "Bevel Etch", "RTP", "Thin Film", "CVD", "PVD", "ALD"],
       date: "2026-11-23",
-      updated: "2026-11-27",
+      updated: "2026-12-07",
       notion: "https://app.notion.com/p/4216b8b7c6bb80ab9b8fc25603bbe51c"
     },
     {
@@ -293,7 +293,7 @@ window.SITE = {
       summary: "파이썬(Colab) 실습 안내, Print의 의미, 정올(jungol) 문제, 진수 표현을 정리한 노트.",
       tags: ["더인 교육", "17일차", "파이썬", "Colab", "Print", "정올", "진수 표현"],
       date: "2026-11-24",
-      updated: "2026-11-27",
+      updated: "2026-12-07",
       notion: "https://app.notion.com/p/4226b8b7c6bb805c8bcaedf909936703"
     },
     {
@@ -309,15 +309,75 @@ window.SITE = {
       notion: "https://app.notion.com/p/4246b8b7c6bb80149a6efc618f2eafb3"
     },
     {
+      id: "thein-day19",
+      area: "thein",
+      title: "더인 교육 19일차 정리",
+      short: "19일차",
+      category: "더인 교육",
+      summary: "반도체 패키징 개요: FOWLP, AI 반도체 패키징 2.5D/3D(칩렛·하이브리드 본딩), 와이어 본딩과 플립칩, HBM·TSV, 패키지 종류(DIP·TSOP), Back grinding, EMC 몰딩을 정리한 노트.",
+      tags: ["더인 교육", "19일차", "패키징", "FOWLP", "2.5D", "3D", "칩렛", "하이브리드 본딩", "와이어 본딩", "플립칩", "HBM", "TSV", "DIP", "TSOP", "Back grinding", "EMC", "몰딩"],
+      date: "2026-11-27",
+      updated: "2026-12-07",
+      notion: "https://app.notion.com/p/4256b8b7c6bb80d486daf85a11e21396"
+    },
+    {
+      id: "thein-day20",
+      area: "thein",
+      title: "더인 교육 20일차 정리",
+      short: "20일차",
+      category: "더인 교육",
+      summary: "수업 일정, Flash memory의 한계(Read·Write와 Clear 횟수 제한), draw.io 활용을 적은 짧은 노트.",
+      tags: ["더인 교육", "20일차", "Flash memory", "draw.io"],
+      date: "2026-11-30",
+      updated: "2026-12-07",
+      notion: "https://app.notion.com/p/4286b8b7c6bb80c3b685fd6eb9bcf20c"
+    },
+    {
       id: "thein-day21",
       area: "thein",
       title: "더인 교육 21일차 정리",
       short: "21일차",
       category: "더인 교육",
+      summary: "반도체 공정실습(서울테크노파크) 첫날: OM·WSI·SEM 측정, Dry/Wet Etching 패턴, Cu 확산방지막과 Hybrid Bonding 특허 정리, Dry Etching(ICP) 장비·진공·Pump·식각 레시피·MFC·APC·Wafer Cooling·ESC Chuck, Sputter를 정리한 노트.",
+      tags: ["더인 교육", "21일차", "공정실습", "서울테크노파크", "OM", "WSI", "SEM", "BSE", "SE", "Cu 확산방지막", "Hybrid Bonding", "특허", "Dry Etching", "ICP", "RIE", "진공", "Pump", "MFC", "APC", "Wafer Cooling", "ESC", "Sputter"],
+      date: "2026-12-01",
+      updated: "2026-12-07",
+      notion: "https://app.notion.com/p/4286b8b7c6bb809bb96df89174490ff3"
+    },
+    {
+      id: "thein-day22",
+      area: "thein",
+      title: "더인 교육 22일차 정리",
+      short: "22일차",
+      category: "더인 교육",
+      summary: "반도체 공정실습 둘째 날: Photolithography 단계별 진행(PR coating·PR 점도·Soft Bake·Photo Mask·I-Line 노광·현상·Inspection·Hard Bake)과 이론(HMDS·O₂ Plasma·PEB), 전해도금, Wet Etching을 정리한 노트.",
+      tags: ["더인 교육", "22일차", "공정실습", "Photolithography", "PR", "Spin Coating", "Edge bead", "Soft Bake", "Photo Mask", "I-Line", "Developer", "Hard Bake", "HMDS", "PEB", "전해도금", "Wet Etching"],
+      date: "2026-12-02",
+      updated: "2026-12-07",
+      notion: "https://app.notion.com/p/42a6b8b7c6bb80d7ad91d6368752c754"
+    },
+    {
+      id: "thein-day24",
+      area: "thein",
+      title: "더인 교육 24일차 정리",
+      short: "24일차",
+      category: "더인 교육",
+      summary: "공정능력(Cp·Cpk·Cpm), 그래프 빌더 웨이퍼 맵, K 평균·계층적 군집화, 의사결정 나무, 실험계획법(DOE)·교호작용·완전/부분 요인 실험, 반응표면실험·혼합물 설계, JMP 실습, 로지스틱회귀분석을 정리한 노트.",
+      tags: ["더인 교육", "24일차", "JMP", "공정능력", "Cp", "Cpk", "Cpm", "웨이퍼 맵", "군집화", "K 평균", "의사결정 나무", "DOE", "실험계획법", "교호작용", "요인 실험", "부분 요인 실험", "반응표면", "Box-Behnken", "혼합물 설계", "로지스틱회귀"],
+      date: "2026-12-04",
+      updated: "2026-12-07",
+      notion: "https://app.notion.com/p/42c6b8b7c6bb8051af22d767314caa62"
+    },
+    {
+      id: "thein-day23",
+      area: "thein",
+      title: "더인 교육 23일차 정리",
+      short: "23일차",
+      category: "더인 교육",
       summary: "반도체 산업의 데이터 분석(수율·불량·장비 유의차·최적화), 박스 플롯과 관리도(SPC), 머신러닝 분류, JMP 실습(분포·이상치 제외·그래프 빌더·t-검정·ANOVA·상관·회귀 분석), 가설 검정, 공정 능력을 정리한 노트.",
-      tags: ["더인 교육", "21일차", "데이터 분석", "JMP", "수율", "박스 플롯", "IQR", "관리도", "SPC", "UCL", "LCL", "머신러닝", "히스토그램", "이상치", "t-검정", "ANOVA", "P-value", "가설 검정", "상관 분석", "회귀 분석", "결정계수", "DOE", "6시그마"],
+      tags: ["더인 교육", "23일차", "데이터 분석", "JMP", "수율", "박스 플롯", "IQR", "관리도", "SPC", "UCL", "LCL", "머신러닝", "히스토그램", "이상치", "t-검정", "ANOVA", "P-value", "가설 검정", "상관 분석", "회귀 분석", "결정계수", "DOE", "6시그마"],
       date: "2026-12-03",
-      updated: "2026-12-04",
+      updated: "2026-12-07",
       notion: "https://app.notion.com/p/42b6b8b7c6bb807fa912f38d92999840"
     },
     {

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더인 교육 24일차</title>
+<meta name="description" content="더인 교육 24일차: 공정능력(Cp·Cpk·Cpm), 그래프 빌더 웨이퍼 맵, 군집화, 의사결정 나무, 실험계획법(DOE)·완전/부분 요인 실험, 반응표면실험·혼합물 설계, JMP 실습, 로지스틱회귀분석">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-topic="thein-day24">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <a id="brand" class="brand" href="../../index.html">나의 공부 공간</a>
+  <nav id="tabs" class="tabs" aria-label="영역"></nav>
+  <button id="themeBtn" class="icon-btn" aria-label="다크 모드 전환">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="목차">
+    <div class="sidebar-head">
+      <a href="#top" class="sidebar-title">24일차</a>
+    </div>
+    <nav id="toc"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="top" class="content">
+
+    <header class="cover">
+      <h1>더인 교육 24일차</h1>
+      <p class="meta">날짜: 2026-12-04 · 종류: 교육</p>
+      <p class="meta">원본: 사용자 노션 필기 (더인 교육 24일차)</p>
+
+      <div class="toc-box">
+        <b>목차</b>
+        <p><a href="#s1">공정능력</a> · <a href="#s2">그래프 빌더로 웨이퍼 산포 보기</a> · <a href="#s3">군집화 (K 평균·계층적)</a> · <a href="#s4">의사결정 나무</a> · <a href="#s5">실험계획법 (DOE)</a> · <a href="#s6">오후 수업</a> · <a href="#s7">반응표면실험</a> · <a href="#s8">실습 1</a> · <a href="#s9">실습 2</a> · <a href="#s10">엑셀 데이터 통해서 관리도 확인해보기</a> · <a href="#s11">로지스틱회귀분석</a></p>
+        <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="s1">1. 공정능력</h2>
+      <figure><img src="images/fig01.png" width="1081" height="511" alt="강의 슬라이드 — 공정능력" loading="lazy"><figcaption>강의 슬라이드 — 공정능력 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 공정 능력 지수는 회사에서 특히 품질팀에서 많이 사용</p>
+        <p>- Cpk를 많이 사용</p>
+        <p>- 기본적으로 Cp 값이 1은 넘어야 한다고 함</p>
+      </div>
+      <figure><img src="images/fig02.png" width="916" height="639" alt="강의 슬라이드 — 공정능력지수 Cp" loading="lazy"><figcaption>강의 슬라이드 — 공정능력지수 Cp (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Upper limit과 Lower limit을 갖고 있다. 이걸 6시그마로 나누게 되면 Cp 값이 나온다? 나오지 않는다?</p>
+        <p>- 어쨌거나 상한선 하한선이 있고, 타겟 값이 존재하는데 이건 타겟 값이 Cp 값에 반영이 안된다.</p>
+        <p>- 분산만 작으면 공정 능력이 우수하다고 판단해버리게 된다</p>
+      </div>
+      <figure><img src="images/fig03.png" width="894" height="613" alt="강의 슬라이드 — 공정능력지수 Cpk" loading="lazy"><figcaption>강의 슬라이드 — 공정능력지수 Cpk (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이 사례를 보면 Cp 값이 2로 같은 노란색과 초록색이 공정 능력이 같다고 판단이 되어버린다. 왜냐하면 분산만이 Cp 값에 반영되고 있다. 그래서 노란색의 경우 USL 쪽으로 치우쳐 있으나 Cp 값만 보면 노란색이 공정능력이 초록색과 우수하다.</p>
+        <p>- 따라서 Cpk 값을 같이 봐야한다.</p>
+      </div>
+
+      <h3 id="s1-1">예시 샘플 가지고 공정 능력을 파악해보자</h3>
+      <figure><img src="images/fig04.jpg" width="1400" height="1094" alt="JMP — 분석 메뉴에서 공정 능력 선택" loading="lazy"><figcaption>JMP — 분석 메뉴에서 공정 능력 선택 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig05.png" width="1222" height="778" alt="JMP — 공정 능력 대화상자" loading="lazy"><figcaption>JMP — 공정 능력 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 확인 누르면 된다</p>
+        <p>- 그리고 나서 상 하한선은 분포 값을 확인해서 결정하는데 아래와 같이 결정</p>
+      </div>
+      <figure><img src="images/fig06.png" width="856" height="501" alt="JMP — 규격 한계 입력 (2800 / 3000 / 3200)" loading="lazy"><figcaption>JMP — 규격 한계 입력 (2800 / 3000 / 3200) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig07.png" width="1359" height="1215" alt="JMP — 목표 그림" loading="lazy"><figcaption>JMP — 목표 그림 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 얼추 맞다? 그 다음 Cpk 값을 확인해보자</p>
+      </div>
+      <figure><img src="images/fig08.png" width="1351" height="1375" alt="JMP — 개별 상세 정보 보고서" loading="lazy"><figcaption>JMP — 개별 상세 정보 보고서 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 공정 능력을 보고 싶으면 공정 능력의 빨간색 버튼을 누르고 “개별 상세 정보 보고서”를 클릭한다.</p>
+      </div>
+      <figure><img src="images/fig09.png" width="1036" height="874" alt="JMP — Sensor-1 공정 능력 결과 (Cpk 0.859)" loading="lazy"><figcaption>JMP — Sensor-1 공정 능력 결과 (Cpk 0.859) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Cpk 값이 지금 보면 1이 되질 않는다. 우리가 1보다는 높길 바란다.</p>
+        <p>- 타겟 값을 낮춘다? 아니면 상한선 값을 내리는 것을 목표로 한다.</p>
+        <p>- Cpu의 값이 cpl 값보다 큰건 Cpu 즉 상한을 넘어가는 애들이 더 많고 좋지 않는 것이니까 값도 작은 것이다.</p>
+        <p>- Cpm은 타겟에서 얼마나 멀어져있는지, 산포?를 어쩌고저쩌고</p>
+      </div>
+      <figure><img src="images/fig10.png" width="765" height="412" alt="강의 슬라이드 — 공정능력지수 Cpm" loading="lazy"><figcaption>강의 슬라이드 — 공정능력지수 Cpm (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note qa"><b>[질문 노트]</b>
+        <p class="q">Q. Cpk을 올리는 방법에는 어떤게 있는가?</p>
+        <p>A.</p>
+        <p>방법1: 상한선 값을 올리게 된다. 더 루즈하게 만드는 것이다. 그러면 상한선 위에 있는 값들이 안쪽으로 들어오게 된다. 그러면 베테랑이 보면 왜 이렇게 루즈하게 해뒀어? 라고 할 수는 있지만 Cpk 자체는 작아지게 된다.</p>
+        <p>방법2: 두 번째 방법은 뭔데? 얘기 안해줬음 / 산포 자체를 줄여버리는 것이라고 한다. 이상값들을 없앨 수 있는 다양한 방법을 총동원해서.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s2">2. 그래프 빌더로 웨이퍼 산포 보기</h2>
+      <figure><img src="images/fig11.png" width="1099" height="670" alt="강의 슬라이드 — 그래프 빌더 (Wafer Stacked)" loading="lazy"><figcaption>강의 슬라이드 — 그래프 빌더 (Wafer Stacked) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이제 웨이퍼에서의 공정 산포를 분석해보자</p>
+      </div>
+      <figure><img src="images/fig12.jpg" width="1400" height="829" alt="JMP — 샘플 데이터 폴더의 Wafer Stacked" loading="lazy"><figcaption>JMP — 샘플 데이터 폴더의 Wafer Stacked (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 샘플 데이터에서 Wafer Stacked 열기</p>
+        <p>- Lot에는 Wafer가 25개 존재하지만 실제로 하다보면 Wafer가 23, 24개 존재할 경우도 있다.</p>
+        <p class="sub">→ 불량이 나서 더 이상 공정을 진행할 이유가 없다고 판단이 되었거나, 시험을 위해서 빼놓은? 경우가 있다고 한다.</p>
+      </div>
+      <figure><img src="images/fig13.jpg" width="1400" height="1231" alt="JMP — 그래프 메뉴" loading="lazy"><figcaption>JMP — 그래프 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 그래프 빌더를 통해 이걸 해보자</p>
+      </div>
+      <figure><img src="images/fig14.jpg" width="1400" height="998" alt="JMP — 그래프 빌더 (Y_Die 대 X_Die, 빈 화면)" loading="lazy"><figcaption>JMP — 그래프 빌더 (Y_Die 대 X_Die, 빈 화면) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- X die와 Y die를 각각의 x 축에 넣고, 색상에 Defect를 넣고, 펼침에 Wafer를 넣는다.</p>
+      </div>
+      <figure><img src="images/fig15.png" width="1420" height="1225" alt="JMP — Wafer별 웨이퍼 맵" loading="lazy"><figcaption>JMP — Wafer별 웨이퍼 맵 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 위에서 한 대로 세팅한 다음에 적절한 그림 방법을 선택을 해야한다.</p>
+      </div>
+      <figure><img src="images/fig16.jpg" width="1400" height="684" alt="강의 슬라이드 — 웨이퍼 맵 비교" loading="lazy"><figcaption>강의 슬라이드 — 웨이퍼 맵 비교 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 연속형 데이터를 명목형으로 바꾸지 않았기 때문에 데이터 자체를 숫자로 읽어버린 것이다.</p>
+        <p>- 좌측에 있는 모양이 다르니까.</p>
+      </div>
+      <figure><img src="images/fig17.jpg" width="1400" height="1236" alt="JMP — 데이터 테이블에서 X_Die 열 선택" loading="lazy"><figcaption>JMP — 데이터 테이블에서 X_Die 열 선택 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig18.jpg" width="1400" height="1078" alt="JMP — X_Die 열 정보 대화상자" loading="lazy"><figcaption>JMP — X_Die 열 정보 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 다시 설정으로 들어와서 세팅을 바꿔주야하는데 왜 연속형으로 바꾸는거지? 뭐 하여간 그렇게 바꾸면 된다.</p>
+      </div>
+      <figure><img src="images/fig19.jpg" width="1400" height="1171" alt="JMP — 레이블을 넣은 웨이퍼 맵" loading="lazy"><figcaption>JMP — 레이블을 넣은 웨이퍼 맵 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이런식으로 웨이퍼 기준이 아니라 Lot 별로도 볼 수 있다.</p>
+        <p><b> </b><b>SimulatedClusters.jmp</b><b> 해당 샘플 파일 열기</b></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s3">3. 군집화 (K 평균·계층적)</h2>
+      <figure><img src="images/fig20.jpg" width="1400" height="846" alt="JMP — SimulatedClusters 그래프 빌더" loading="lazy"><figcaption>JMP — SimulatedClusters 그래프 빌더 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 다른 샘플을 열어서 지도학습과 비지도 학습, 중에 비지도 학습에 대해서 배워보자</p>
+        <p>- 열고 “그래프 빌더” 열어서 각 x와 y로 옮겨줬다.</p>
+      </div>
+      <figure><img src="images/fig21.png" width="852" height="60" alt="JMP — 그래프 유형 아이콘" loading="lazy"><figcaption>JMP — 그래프 유형 아이콘 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig22.jpg" width="1400" height="1006" alt="JMP — 세 군집이 보이는 산점도" loading="lazy"><figcaption>JMP — 세 군집이 보이는 산점도 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 2번째를 눌러서 취소 시키면 클러스터 모양이 보인다.</p>
+        <p>- 실제로 반도체 현업에서 마주하는 공정에서는 컬럼에 있는 변수가 수십개가 존재한다.</p>
+      </div>
+      <figure><img src="images/fig23.jpg" width="1400" height="1003" alt="JMP — 분석 → 군집화 → K 평균 군집화 메뉴" loading="lazy"><figcaption>JMP — 분석 → 군집화 → K 평균 군집화 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이제 해당 군집 분석을 가지고 요리를 해보자.</p>
+        <p>- K 평균 군집화를 눌러보자.</p>
+        <p>- X,Y 긁어서 다 Y에다가 넣고 누르면 다음과 같이 된다.</p>
+      </div>
+      <figure><img src="images/fig24.png" width="832" height="427" alt="JMP — K 평균 군집화 대화상자" loading="lazy"><figcaption>JMP — K 평균 군집화 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="cols2"><figure><img src="images/fig25.png" width="346" height="682" alt="JMP — 반복적 군집화 제어판" loading="lazy"><figcaption>JMP — 반복적 군집화 제어판 (출처: 사용자 노션 캡처)</figcaption></figure><figure><img src="images/fig26.png" width="688" height="772" alt="JMP — K 평균 군집 수 3 결과" loading="lazy"><figcaption>JMP — K 평균 군집 수 3 결과 (출처: 사용자 노션 캡처)</figcaption></figure></div>
+      <div class="cols2"><figure><img src="images/fig27.png" width="622" height="1036" alt="JMP — 테이블에 색상 저장 메뉴" loading="lazy"><figcaption>JMP — 테이블에 색상 저장 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure><figure><img src="images/fig28.jpg" width="1400" height="994" alt="JMP — 색으로 나뉜 군집 3개" loading="lazy"><figcaption>JMP — 색으로 나뉜 군집 3개 (출처: 사용자 노션 캡처)</figcaption></figure></div>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>이렇게 잘 나눠진 것을 볼 수 있다.</p>
+        <p>- K 평균 군집수 = 3 에서 색상을 바꾸면 위와 같이 잘 나눠진게 된다.</p>
+        <p>이제 4개로 나눠본 것이고, 이런식으로 되는데.. 왜..? 이렇게 되는지 잘 모르겠다</p>
+      </div>
+      <figure><img src="images/fig29.jpg" width="1400" height="777" alt="JMP — 군집 4개로 나눈 결과" loading="lazy"><figcaption>JMP — 군집 4개로 나눈 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- <span class="mark-red">하여간 뭐 이렇게 되는데 왜 이렇게 되는지는 AI한테 물어서 확인해보기</span></p>
+      </div>
+      <figure><img src="images/fig30.png" width="1486" height="1354" alt="JMP — 계층적 군집화 메뉴" loading="lazy"><figcaption>JMP — 계층적 군집화 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig31.png" width="798" height="1465" alt="JMP — 계층적 군집화 덴드로그램" loading="lazy"><figcaption>JMP — 계층적 군집화 덴드로그램 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게 된다고 한다. 그냥 그렇다고 한다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s4">4. 의사결정 나무</h2>
+      <figure><img src="images/fig32.png" width="1141" height="759" alt="JMP — Titanic 데이터 테이블" loading="lazy"><figcaption>JMP — Titanic 데이터 테이블 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 타이타닉 호 생존자와 관련됨</p>
+        <p>- 머신러닝을 하게 되면 알고 있거나 알게 될 내용이라고 한다.</p>
+        <p>- 이건 김주용 교수님한테 배웠던 기억이 난다.</p>
+        <p>- 해당 샘플을 들어가기 전에 1등석이, 어린이가 더 살아남았을 가능성이 높지 않았을까? 라고 예측할 수 있다.</p>
+        <p>- 분류를 해가면서 시각적으로도 분류가 되는 것을 확인할 수 있다. 뒤를 천천히 따라가봐라.</p>
+        <p>- 전부 Text data로 되어있다.</p>
+      </div>
+      <figure><img src="images/fig33.png" width="1188" height="744" alt="JMP — 예측 모델링 → 파티션 메뉴" loading="lazy"><figcaption>JMP — 예측 모델링 → 파티션 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig34.png" width="865" height="544" alt="JMP — 파티션 대화상자" loading="lazy"><figcaption>JMP — 파티션 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig35.png" width="894" height="921" alt="JMP — Survived 분할 초기 화면" loading="lazy"><figcaption>JMP — Survived 분할 초기 화면 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게만 해서는 해석이 어렵다.</p>
+        <p>- 좌측 하단의 “분할”을 누르게 되면 어디가 가장 메인 factor인지 알 수 있다.</p>
+      </div>
+      <figure><img src="images/fig36.png" width="886" height="1084" alt="JMP — Sex로 분할한 결과" loading="lazy"><figcaption>JMP — Sex로 분할한 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 빨간색이 희생자이고, 파란색이 생존자 일 것이다.</p>
+        <p>- 여성이 남성보다 생존하는 경우의 수가 높았다라고 볼 수 있을 것이다.</p>
+      </div>
+      <figure><img src="images/fig37.png" width="925" height="1270" alt="JMP — Class·Age로 더 분할한 결과" loading="lazy"><figcaption>JMP — Class·Age로 더 분할한 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 등급에 따라서, 나이에 따라서 분할을 누르게 되면 하위 분류가 계속해서 생기게 된다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s5">5. 실험계획법 (DOE)</h2>
+      <figure><img src="images/fig38.jpg" width="1400" height="518" alt="강의 슬라이드 — 실험계획법(DoE)의 정의" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법(DoE)의 정의 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- DOE는 연구단에서 해야하고, 양산 단에서 팔려가게(?) 되는 경우도 있기 때문에 그냥 배워두면 좋겠다.</p>
+        <p>- 제품의 특성에 영향을 미치는 인자가 무엇인지 알아내는 과정이다.</p>
+        <p>- 회사에서는 경제적인 효율성을 중요하게 생각한다. 최소한의 자원으로 최대한의 결과를 낼 수 있어야한다.</p>
+        <p>- 변화에 대한 원인을 관찰할 수 있어야 한다.</p>
+        <p>- 실제로 실험에 대한 변수를 입력을 한다. 그리고 실험을 진행을 한다. 그 과정에서 여러 인자의 특성을 파악한다. 그리고 제어 가능한 인자를 파악한다. 그리고 제어가 불가능한 인자도 존재한다. 그리고 제어가 가능한 변수를 토대로 출력을 하게 되면 된다.</p>
+        <p class="sub">– 제어가 어려운 인자에는 날씨 같은 경우이다. 이런 변수들을 잡음변수라고 한다.</p>
+        <p><b><span class="mark-red">→ 학부연구생 경험 다시 확인하기 (나노결정 파라미터 조절)</span></b></p>
+      </div>
+      <figure><img src="images/fig39.png" width="1204" height="715" alt="강의 슬라이드 — DoE 준비사항 (인자, 수준)" loading="lazy"><figcaption>강의 슬라이드 — DoE 준비사항 (인자, 수준) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 2인자 2수준 실험계획법이라고 한다.</p>
+        <p>- 그렇다면 총 4가지 방법이 나와야할텐데, 왜 8가지이냐면 반복을 통해서 주어진 조건에 대한 결과의 신뢰성을 확보하고자 한다.</p>
+      </div>
+      <figure><img src="images/fig40.png" width="1201" height="597" alt="강의 슬라이드 — 실험계획법을 왜 사용하는가" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법을 왜 사용하는가 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실험계획법을 사용하는건 직감으로 실험을 진행하지 않기 위함이다.</p>
+        <p>- 어제 수업에서 말했듯이 인자들 간의 관계에도, 교호작용이 있어서 그걸 확인해볼 수 있다. (변수들간의 상호작용을 의미한다)</p>
+      </div>
+      <figure><img src="images/fig41.png" width="1203" height="535" alt="강의 슬라이드 — 실험계획법 진행" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 진행 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- gas의 유량이 높아지게 되면 pressure가 높아지게 되면 또 다른 인자에 영향을 줄 수 있다.</p>
+      </div>
+
+      <h3 id="s5-1">교호작용에 대한 설명</h3>
+      <blockquote>y = ax₁ + bx₂ + c<br>y = ax₁ + bx₂ + cx₁x₂ + d</blockquote>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이런식으로 x₁과 x₂의 교호작용을 식에 고려할 수 있어야 한다.</p>
+      </div>
+      <figure><img src="images/fig42.png" width="1191" height="691" alt="강의 슬라이드 — 실험계획법의 5대 원리" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법의 5대 원리 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 랜덤화라는건 사람들이 손을 대면 에러가 생긴다는 것이다.</p>
+        <p class="sub">– 실제로 실험을 진행할 때 샘플을 젤 때 시약 측정할 때도 휴먼에러가 생긴다.</p>
+        <p>- 반복이라는건 한 번 해서 될 일이 아니다.</p>
+        <p class="sub">– 기존의 단 한 번의 실험으로 결과를 해석할 수 없다는 것은 누구보다 잘 알지 않는가?</p>
+        <p>- 블록화라는건 실험 날짜도 동일하게, 사람도 동일하게 고려할 수 있어야 한다.</p>
+        <p>- 교락은 인자를 다 조절할 수 없기 때문에 일부만 조절?</p>
+        <p>- 직교화는 변수간의 교호작용이 없다고 가정하고 진행하는 것이다.</p>
+      </div>
+      <figure><img src="images/fig43.png" width="1201" height="526" alt="강의 슬라이드 — 실험계획법 진행" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 진행 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 스크리닝은 선별된 인자를 통해 실제 실험을 해보는 것이다.</p>
+        <p>- 특성화에서 최적화로 갈 수록 실험에 대한 정밀도가 증가한다.</p>
+      </div>
+      <figure><img src="images/fig44.png" width="1206" height="546" alt="강의 슬라이드 — 실험계획법 진행 예시 (납땜기계) 1" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 진행 예시 (납땜기계) 1 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 다시 복습이지만 인자와 같은 경우 제어가 가능한 인자에는 온도, 납땜, 속도가 있고 제어가 불가능한 인자에는 작업자, 두께 등이 있다.</p>
+      </div>
+      <figure><img src="images/fig45.png" width="1191" height="511" alt="강의 슬라이드 — 실험계획법 진행 예시 (납땜기계) 2" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 진행 예시 (납땜기계) 2 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig46.png" width="1195" height="645" alt="강의 슬라이드 — 실험계획법 진행 예시 (납땜기계) 3" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 진행 예시 (납땜기계) 3 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 낮은 결점률 방향이 좌측 상단 대각선으로 되어가는 것을 확인할 수 있다.</p>
+        <p>- 그러면 낮아진 점에서 또 다시 네 점을 잡는 등 실험을 계속해서 진행하며 최적화를 시켜간다.</p>
+      </div>
+      <figure><img src="images/fig47.png" width="1177" height="571" alt="강의 슬라이드 — 유의사항과 순서" loading="lazy"><figcaption>강의 슬라이드 — 유의사항과 순서 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 결국 목적을 설정해야한다. 결점률을 낮춰야한다.(문제 정의) → 출력과 입력 변수를 결정한다. → 인자는 무엇인지, 어느정도로 설정할지를 한다. → 구분 실험, 완전 실험으로 할지를 결정한다. → 각 조건에 따라서 실험을 진행하게 된다. → 실험 결과 분석한다. → 어떤 설정값일 때 우리가 원하는 결과를 갖는지. 그러면 그 다음 발전 방향은 어떻게 하면 될지를 결정하게 된다.</p>
+      </div>
+      <figure><img src="images/fig48.png" width="1180" height="628" alt="강의 슬라이드 — 실험배치법의 종류" loading="lazy"><figcaption>강의 슬라이드 — 실험배치법의 종류 (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s6">6. 오후 수업</h2>
+      <figure><img src="images/fig49.png" width="1197" height="600" alt="강의 슬라이드 — 요인배치법" loading="lazy"><figcaption>강의 슬라이드 — 요인배치법 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 요인배치법에 의하면 수준과 인자가 늘어남에 따라 기하급수적으로 실험 횟수가 늘어난다. 하지만 실제로는 그 횟수를 줄이는 것을 목표로 한다.</p>
+        <p>- 부분요인배치법은 전부 실험하는게 아니라 부분적으로 실험을 진행</p>
+      </div>
+      <figure><img src="images/fig50.png" width="1254" height="735" alt="강의 슬라이드 — 교호작용" loading="lazy"><figcaption>강의 슬라이드 — 교호작용 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 수율 조건을 30~50으로 나누고, 농도를 조절했을 때 수율이 어떻게 나오는지 분석</p>
+        <p>- 농도의 효과가 온도에 따라서 다르므로 교호작용을 한다는 것을 알 수 있다.</p>
+        <p class="sub">– ex) 온도가 높을 때 기체의 반응성이 높아지는 그런 관계와 같은 경우에 이런 교호 작용이 일어날 수 있다.</p>
+      </div>
+      <figure><img src="images/fig51.png" width="1195" height="502" alt="강의 슬라이드 — 풀링(Pooling)" loading="lazy"><figcaption>강의 슬라이드 — 풀링(Pooling) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig52.jpg" width="1400" height="1050" alt="판서 — 교호작용 항 정리" loading="lazy"><figcaption>판서 — 교호작용 항 정리 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 인자의 수를 줄여나가는 방법이다.</p>
+      </div>
+      <figure><img src="images/fig53.png" width="1186" height="571" alt="강의 슬라이드 — 3인자 2수준 완전요인실험 예제" loading="lazy"><figcaption>강의 슬라이드 — 3인자 2수준 완전요인실험 예제 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 인자3개에 수준 2개이므로 2³ 만큼 경우의 수가 존재한다.</p>
+      </div>
+      <figure><img src="images/fig54.png" width="1102" height="796" alt="JMP — DOE 완전 요인 설계 (X1 / X2 / X3)" loading="lazy"><figcaption>JMP — DOE 완전 요인 설계 (X1 / X2 / X3) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- DOE에서 전통적 설계, 완전요인설계 들어가서 누르기</p>
+      </div>
+      <figure><img src="images/fig55.png" width="1186" height="985" alt="JMP — 2x2x2 요인 데이터 테이블 (24행)" loading="lazy"><figcaption>JMP — 2x2x2 요인 데이터 테이블 (24행) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 반응률은 전부 노가다해서 넣어뒀음</p>
+      </div>
+      <figure><img src="images/fig56.png" width="1335" height="991" alt="JMP — 모형 적합 대화상자" loading="lazy"><figcaption>JMP — 모형 적합 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 좌측의 모형의 초록색 버튼을 누르게 되면 이러한 화면이 나온다.</p>
+      </div>
+      <figure><img src="images/fig57.png" width="1053" height="868" alt="JMP — 모형 효과 생성 (온도·시간·농도 교차)" loading="lazy"><figcaption>JMP — 모형 효과 생성 (온도·시간·농도 교차) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 교차를 눌러주게 되면 3가지까지도 고려한 교호작용을 확인할 수 있다. 원래는 2가지까지만 교호작용을 고려하는데 학습을 위해 3개 교호작용을 일부러 해본 것이다.</p>
+      </div>
+      <figure><img src="images/fig58.png" width="1036" height="1494" alt="JMP — 최소 제곱 적합 결과 전체 화면" loading="lazy"><figcaption>JMP — 최소 제곱 적합 결과 전체 화면 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 회귀 분석의 결과값과 유사한 것을 확인할 수 있다.</p>
+        <p>- p 값이 0.0001 보다 작기 때문에 해당 모델이 통계적으로 유의미하다고 판단할 수 있다.</p>
+        <p>- R 값을 보면 0.96 정도가 나오니, 이 정도면 잘 “적합” 되었다고 말할 수 있다.</p>
+      </div>
+      <figure><img src="images/fig59.png" width="703" height="276" alt="JMP — 효과 요약 (LogWorth, p 값)" loading="lazy"><figcaption>JMP — 효과 요약 (LogWorth, p 값) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 온도자체를 보면 단일로는 큰 의미를 갖지 못하지만 다른 것과 결합했을 때 의미를 갖는다는 뜻이다.</p>
+        <p>- 하위 두 항목이 통계적인 의미를 갖지 못한다고 판단해서 지워버리면 온도를 포함하는 인자들, 그러니까 교호작용을 하고 있는 인자들이 지워지게 된다. 그러니까 지우면 안된다는 것이다.</p>
+        <p>- 농도와 시간이 반응률에 가장 영향을 미치고, 온도가 큰 영향을 못 미친다고 판단할 수 있다.</p>
+      </div>
+      <figure><img src="images/fig60.png" width="760" height="640" alt="JMP — 잔차 대 예측값 그림과 스튜던트화 잔차" loading="lazy"><figcaption>JMP — 잔차 대 예측값 그림과 스튜던트화 잔차 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이건 뭐 크게 벗어나지 않았다?</p>
+      </div>
+      <figure><img src="images/fig61.png" width="1045" height="912" alt="JMP — 요인 프로파일링 → 등고선 프로파일러 메뉴" loading="lazy"><figcaption>JMP — 요인 프로파일링 → 등고선 프로파일러 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 등고선 프로파일러를 체크를 해보자.</p>
+      </div>
+      <figure><img src="images/fig62.png" width="907" height="915" alt="JMP — 등고선 프로파일러" loading="lazy"><figcaption>JMP — 등고선 프로파일러 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 농도를 바꾸면 반응률이 확 움직인다. x축 y축을 바꿔가면서 어떤 것에 대한 변화를 확인할 수 있다.</p>
+      </div>
+      <figure><img src="images/fig63.png" width="1275" height="907" alt="JMP — 등고선 격자 설정" loading="lazy"><figcaption>JMP — 등고선 격자 설정 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig64.png" width="777" height="682" alt="JMP — 온도·시간 등고선 그림" loading="lazy"><figcaption>JMP — 온도·시간 등고선 그림 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 등고선 격자를 한 것이고, 여기에서 교호작용이 있다는 것은 길게 늘렸을 때 언젠가 만난다는 점으로부터 알 수 있다.</p>
+      </div>
+      <figure><img src="images/fig65.png" width="1245" height="577" alt="강의 슬라이드 — 최적 조건 찾기 (농도를 바꿔가며 등고선 그리기)" loading="lazy"><figcaption>강의 슬라이드 — 최적 조건 찾기 (농도를 바꿔가며 등고선 그리기) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 교재를 통해 아마 교호작용이 없다면 우측처럼 된다는 것을 보이고 싶은 듯</p>
+      </div>
+      <figure><img src="images/fig66.png" width="1014" height="550" alt="JMP — 예측 프로파일러와 만족도" loading="lazy"><figcaption>JMP — 예측 프로파일러와 만족도 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 만족도를 최대로 하면 이렇게 된다는 건데, 이걸 알아서 어디다가 쓰지?</p>
+      </div>
+      <figure><img src="images/fig67.png" width="1069" height="1483" alt="JMP — 표면 프로파일러" loading="lazy"><figcaption>JMP — 표면 프로파일러 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 다양하게 이리저리 만져봐라</p>
+      </div>
+      <figure><img src="images/fig68.png" width="1222" height="652" alt="강의 슬라이드 — 부분 요인 실험이 필요한 이유" loading="lazy"><figcaption>강의 슬라이드 — 부분 요인 실험이 필요한 이유 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 실험의 초반단계인 스크린 단계에서 많이 사용한다.</p>
+      </div>
+
+      <h3 id="s6-1">부분 요인 실험</h3>
+      <figure><img src="images/fig69.png" width="1189" height="465" alt="강의 슬라이드 — 부분 요인 실험 (2⁴⁻¹, Gap·Pressure·C₂F₆ Gas·RF Power)" loading="lazy"><figcaption>강의 슬라이드 — 부분 요인 실험 (2⁴⁻¹, Gap·Pressure·C₂F₆ Gas·RF Power) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 완전 요인 실험이라고 한다면 4²으로 16번의 실험을 진행해야한다. 하지만 8번만 한다는 얘기이다.</p>
+      </div>
+      <figure><img src="images/fig70.png" width="1246" height="741" alt="JMP — DOE → 전통적 설계 → 요인 선별 메뉴" loading="lazy"><figcaption>JMP — DOE → 전통적 설계 → 요인 선별 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 이렇게하고 주어진 데이터를 잘 넣어주면 된다.</p>
+      </div>
+      <figure><img src="images/fig71.png" width="1098" height="1032" alt="JMP — 선별 설계 (반응·요인·설계 목록)" loading="lazy"><figcaption>JMP — 선별 설계 (반응·요인·설계 목록) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 우리는 16번을 다하는게 아니고 8번만 진행할 것이니까!</p>
+      </div>
+      <figure><img src="images/fig72.jpg" width="1400" height="1181" alt="JMP — 부분 요인 설계로 만든 데이터 테이블" loading="lazy"><figcaption>JMP — 부분 요인 설계로 만든 데이터 테이블 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 런 순서는 동일하게 유지 하고, 반복은 하지 않는다. 왜? 우리가 실험 횟수를 줄이려고 하는건데 실험을 반복하면 횟수가 늘어나는 것이니까</p>
+      </div>
+      <figure><img src="images/fig73.png" width="1419" height="1036" alt="JMP — 부분 요인 모형 적합 대화상자" loading="lazy"><figcaption>JMP — 부분 요인 모형 적합 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 모형 적합 누르고 실행 누르면 된다</p>
+      </div>
+      <figure><img src="images/fig74.png" width="991" height="1455" alt="JMP — 부분 요인 최소 제곱 적합 결과" loading="lazy"><figcaption>JMP — 부분 요인 최소 제곱 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- V(x) = E(x²)-{E(x)}²</p>
+        <p>- Gap과 RF Power간의 … 놓침</p>
+      </div>
+      <figure><img src="images/fig75.jpg" width="1400" height="689" alt="JMP — 효과 제거 경고 창" loading="lazy"><figcaption>JMP — 효과 제거 경고 창 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig76.png" width="574" height="448" alt="JMP — 반응 Y 실제값 대 예측값 그림" loading="lazy"><figcaption>JMP — 반응 Y 실제값 대 예측값 그림 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- R 값은 0.81이 나왔고, p 값이 0.4100라는 건 유의미한 결과가 아니다.</p>
+      </div>
+      <figure><img src="images/fig77.png" width="756" height="286" alt="JMP — 효과 요약 (Gap*RF Power 선택)" loading="lazy"><figcaption>JMP — 효과 요약 (Gap*RF Power 선택) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig78.png" width="853" height="702" alt="JMP — 효과를 줄인 뒤 실제값 대 예측값 그림과 효과 요약" loading="lazy"><figcaption>JMP — 효과를 줄인 뒤 실제값 대 예측값 그림과 효과 요약 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 여기에서 Gap 값을 지우게 되면 p 값이 훨씬 줄어들게 되고,  점점 더 유의해질 수 있다.</p>
+      </div>
+      <figure><img src="images/fig79.png" width="1222" height="441" alt="강의 슬라이드 — 부분 요인 실험 결론" loading="lazy"><figcaption>강의 슬라이드 — 부분 요인 실험 결론 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 솔직히 뒤에 몇 장 날렸고 163pg 결론</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s7">7. 반응표면실험</h2>
+      <figure><img src="images/fig80.png" width="1201" height="742" alt="강의 슬라이드 — 반응표면실험(RSM)" loading="lazy"><figcaption>강의 슬라이드 — 반응표면실험(RSM) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig81.png" width="1237" height="673" alt="강의 슬라이드 — 박스-벤켄법과 중심합성법 비교" loading="lazy"><figcaption>강의 슬라이드 — 박스-벤켄법과 중심합성법 비교 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- CCD와 같은 경우는 장비의 한계 평가를 할 때 사용하게 된다.</p>
+        <p>반응 표면 설계를 해보자</p>
+      </div>
+      <figure><img src="images/fig82.png" width="1261" height="711" alt="JMP — DOE → 전통적 설계 → 반응 표면 설계 메뉴" loading="lazy"><figcaption>JMP — DOE → 전통적 설계 → 반응 표면 설계 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig83.png" width="918" height="1012" alt="JMP — 반응 표면 설계 (설계 선택 목록)" loading="lazy"><figcaption>JMP — 반응 표면 설계 (설계 선택 목록) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig84.png" width="919" height="975" alt="JMP — Box-Behnken 설계 표시 및 수정" loading="lazy"><figcaption>JMP — Box-Behnken 설계 표시 및 수정 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig85.png" width="1369" height="1099" alt="JMP — Box-Behnken 데이터 테이블" loading="lazy"><figcaption>JMP — Box-Behnken 데이터 테이블 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 테이블 생성을 누르게 다음과 같이 뜨게 된다.</p>
+      </div>
+
+      <h3 id="s7-1">화공쪽에서 많이 사용하는 방법</h3>
+      <figure><img src="images/fig86.png" width="1204" height="736" alt="강의 슬라이드 — 혼합물 설계" loading="lazy"><figcaption>강의 슬라이드 — 혼합물 설계 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig87.png" width="1263" height="549" alt="JMP — DOE → 전통적 설계 → 혼합물 설계 메뉴" loading="lazy"><figcaption>JMP — DOE → 전통적 설계 → 혼합물 설계 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig88.png" width="1095" height="1155" alt="JMP — 혼합물 설계 대화상자" loading="lazy"><figcaption>JMP — 혼합물 설계 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 꼭짓점 3차수 잘 설정하면 됨. 그리고 꼭짓점 버튼을 누르면 됨</p>
+      </div>
+      <figure><img src="images/fig89.png" width="541" height="526" alt="JMP — 꼭짓점 설계 결과 (9런)" loading="lazy"><figcaption>JMP — 꼭짓점 설계 결과 (9런) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 런 순서만 “동일하게 유지”로 바꿔주면 된다.</p>
+      </div>
+      <figure><img src="images/fig90.png" width="1144" height="751" alt="JMP — 꼭짓점 데이터 테이블" loading="lazy"><figcaption>JMP — 꼭짓점 데이터 테이블 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Y 값 잘 작성해주면 된다.</p>
+      </div>
+      <figure><img src="images/fig91.jpg" width="1400" height="858" alt="JMP — 혼합물 모형 적합 결과" loading="lazy"><figcaption>JMP — 혼합물 모형 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 좌측 “모형”을 누르고 실행을 시켜주면 된다.</p>
+        <p>- 결정계수가 0.97 정도 되니 적합이 잘됐다.</p>
+        <p>- p값을 보면 0.05 안으로 한 개 빼고 다 들어오니 좋다. 다만 그 하나를 지워버리면 교호 작용에 의해서 변화가 일어난다.</p>
+      </div>
+      <figure><img src="images/fig92.png" width="1036" height="1237" alt="JMP — 혼합물 예측 프로파일러" loading="lazy"><figcaption>JMP — 혼합물 예측 프로파일러 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 예측 프로파일러에서 최댓값을 눌러주고, 최대화 되는 지점을 파악하자</p>
+      </div>
+      <figure><img src="images/fig93.png" width="1039" height="1234" alt="JMP — 요인 프로파일링 → 혼합물 프로파일러 메뉴" loading="lazy"><figcaption>JMP — 요인 프로파일링 → 혼합물 프로파일러 메뉴 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- “요인 프로파일링” 에서 “혼합물 프로파일러”를 눌러서 들어간다.</p>
+      </div>
+      <figure><img src="images/fig94.png" width="1036" height="1239" alt="JMP — 혼합물 프로파일러 (삼각 그림)" loading="lazy"><figcaption>JMP — 혼합물 프로파일러 (삼각 그림) (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s8">8. 실습 1</h2>
+      <figure><img src="images/fig95.png" width="1195" height="757" alt="강의 슬라이드 — 실험계획법 실습 (2X3X4 Factorial)" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 실습 (2X3X4 Factorial) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig96.png" width="1021" height="760" alt="JMP — 실습 결과: 실제값 대 예측값 그림과 효과 요약" loading="lazy"><figcaption>JMP — 실습 결과: 실제값 대 예측값 그림과 효과 요약 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 결정계수 값은 적합한 것으로 보이고 p 값을 통해 유의한 것을 확인 가능</p>
+        <p>- X2*X3 값만 지우는게 포인트 인 듯함. 왜냐하면 …</p>
+      </div>
+      <figure><img src="images/fig97.png" width="1024" height="738" alt="JMP — 유의한 인자로 다시 적합한 결과" loading="lazy"><figcaption>JMP — 유의한 인자로 다시 적합한 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s9">9. 실습 2</h2>
+      <figure><img src="images/fig98.png" width="1204" height="562" alt="강의 슬라이드 — 실험계획법 실습 (Extraction3 Data.jmp)" loading="lazy"><figcaption>강의 슬라이드 — 실험계획법 실습 (Extraction3 Data.jmp) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig99.png" width="1309" height="1482" alt="JMP — Extraction3 최소 제곱 적합 결과" loading="lazy"><figcaption>JMP — Extraction3 최소 제곱 적합 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig100.png" width="1023" height="732" alt="JMP — 유의한 인자로 다시 적합한 Yield 결과" loading="lazy"><figcaption>JMP — 유의한 인자로 다시 적합한 Yield 결과 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig101.png" width="835" height="408" alt="JMP — Yield 예측 프로파일러" loading="lazy"><figcaption>JMP — Yield 예측 프로파일러 (출처: 사용자 노션 캡처)</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 id="s10">10. 엑셀 데이터 통해서 관리도 확인해보기</h2>
+      <figure><img src="images/fig102.png" width="1465" height="951" alt="JMP — Sensor-1 Xbar &amp; R 관리도" loading="lazy"><figcaption>JMP — Sensor-1 Xbar & R 관리도 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 중간에 내용 조금 날렸음</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="s11">11. 로지스틱회귀분석</h2>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- y 데이터 값이 0 아니면 1이다.</p>
+        <p>- X형 데이터들이 연속형, Y축이 명목형 데이터가 들어가는게 반대이다.</p>
+      </div>
+      <figure><img src="images/fig103.jpg" width="1400" height="740" alt="JMP — 로지스틱 모형 적합 대화상자" loading="lazy"><figcaption>JMP — 로지스틱 모형 적합 대화상자 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig104.png" width="618" height="307" alt="JMP — 혼동 행렬" loading="lazy"><figcaption>JMP — 혼동 행렬 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 갑자기 혼동행렬에 대한 얘기를 하셨음</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>필기는 사용자가 노션에 정리한 원문 그대로이며, 이미지는 교재·강의 슬라이드·판서 촬영본입니다.</p>
+      <p><span id="updatedAt"></span> · <a id="notionLink" href="#" target="_blank" rel="noopener" hidden>Notion 원본 보기</a> · <a href="../../index.html">홈으로</a></p>
+    </footer>
+  </main>
+</div>
+
+<button id="toTop" class="to-top" aria-label="맨 위로" hidden>↑</button>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-close" aria-label="닫기">✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="../../topics.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/topic.js"></script>
+</body>
+</html>
