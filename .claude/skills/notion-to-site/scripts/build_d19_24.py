@@ -21,6 +21,19 @@ def finish(pid, extra=None):
     page = LINK.sub(lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', page)
     open(path, "w", encoding="utf-8").write(page)
 
+# 2026-12-07 사용자 요청: 틀린 두 줄을 고치고, 수정 전 문장과 이유를 [수정 메모]로 남긴다(노션에도 같은 메모가 있음).
+# 노션의 메모 줄은 원문(_raw)에서 빼고 여기서 .note.cmt 박스로 넣어, 사용자 필기 박스와 구분한다.
+MEMO1 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상: “Cpu의 값이 cpl 값보다 작은건 …”</p>'
+         '<p>수정 전: “Cpu의 값이 cpl 값보다 큰건 …” → 화면(Sensor-1 공정 능력)에서 Cpu는 0.859, Cpl은 0.987로 Cpu가 더 작아서 “큰건”을 “작은건”으로 고쳤다. (2026-12-07)</p></div>')
+MEMO2 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상: 방법1 “… Cpk 자체는 커지게 된다.”</p>'
+         '<p>수정 전: “… Cpk 자체는 작아지게 된다.” → Cpk = min{(USL − μ)/3σ, (μ − LSL)/3σ}라서 상한(USL)을 올리면 Cpu가 커지고 Cpk도 커진다(예: USL 3200 → 3300이면 Cpk 0.859 → 0.987). 그래서 “작아지게”를 “커지게”로 고쳤다. (2026-12-07)</p></div>')
+
+def d24_fix_memos(pg):
+    a = pg.index('Cpu의 값이 cpl 값보다 작은건'); a = pg.index('</div>', a) + len('</div>')
+    pg = pg[:a] + '\n      ' + MEMO1 + pg[a:]
+    b = pg.index('Cpk 자체는 커지게 된다.'); b = pg.index('</div>', b) + len('</div>')
+    return pg[:b] + '\n      ' + MEMO2 + pg[b:]
+
 PAGES = {
  'd19': dict(pid='thein-day19', title='더인 교육 19일차', side='19일차', date='2026-11-27', cap='cap19.py',
    H2=["들어가며", "AI 반도체 패키징 2.5D/3D"], H3=[], INS=[], first='들어가며', drop=('<b>들어가며</b>',),
@@ -50,7 +63,7 @@ PAGES = {
         ("@IMG69", "h3", "부분 요인 실험")],
    first='공정능력', drop=('<b>공정능력</b>',),
    # 노션이 파일 이름을 자동 링크로 만든 것(http://SimulatedClusters.jmp)은 실제 주소가 아니라 글자만 남긴다.
-   extra=lambda pg: pg.replace('[<b>SimulatedClusters.jmp</b>](http://SimulatedClusters.jmp)', '<b>SimulatedClusters.jmp</b>'),
+   extra=lambda pg: d24_fix_memos(pg.replace('[<b>SimulatedClusters.jmp</b>](http://SimulatedClusters.jmp)', '<b>SimulatedClusters.jmp</b>')),
    desc='더인 교육 24일차: 공정능력(Cp·Cpk·Cpm), 그래프 빌더 웨이퍼 맵, 군집화, 의사결정 나무, 실험계획법(DOE)·완전/부분 요인 실험, 반응표면실험·혼합물 설계, JMP 실습, 로지스틱회귀분석'),
 }
 
