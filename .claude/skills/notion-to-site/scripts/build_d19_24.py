@@ -28,7 +28,20 @@ MEMO1 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상:
 MEMO2 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상: 방법1 “… Cpk 자체는 커지게 된다.”</p>'
          '<p>수정 전: “… Cpk 자체는 작아지게 된다.” → Cpk = min{(USL − μ)/3σ, (μ − LSL)/3σ}라서 상한(USL)을 올리면 Cpu가 커지고 Cpk도 커진다(예: USL 3200 → 3300이면 Cpk 0.859 → 0.987). 그래서 “작아지게”를 “커지게”로 고쳤다. (2026-12-07)</p></div>')
 
+MEMO3 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상: “완전 요인 실험이라고 한다면 2⁴으로 16번의 실험을 …”</p>'
+         '<p>수정 전: “4²으로 16번의 실험” → 인자 4개(Gap·Pressure·C₂F₆ Gas·RF Power), 수준 2개라서 경우의 수는 수준^인자 = 2⁴ = 16이다. 값(16)은 같지만 식이 거꾸로 되어 있어서 “4²”를 “2⁴”로 고쳤다. (2026-12-07)</p></div>')
+MEMO19 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상: “J 리드형은 안쪽으로 굽는 모양”</p>'
+          '<p>수정 전: “JDD는 안쪽으로 굽는 모양” → 슬라이드(64M DRAM 사진 설명)에 “J 리드형”이라고 나와 있고, 리드가 J자처럼 패키지 안쪽으로 굽는 형태라서 “JDD”를 “J 리드형”으로 고쳤다. (2026-12-07)</p></div>')
+
+def _after_box(pg, key, memo):
+    a = pg.index(key); a = pg.index('</div>', a) + len('</div>')
+    return pg[:a] + '\n      ' + memo + pg[a:]
+
+def d19_fix_memos(pg):
+    return _after_box(pg, 'J 리드형은 안쪽으로 굽는 모양', MEMO19)
+
 def d24_fix_memos(pg):
+    pg = _after_box(pg, '2⁴으로 16번의 실험', MEMO3)
     a = pg.index('Cpu의 값이 cpl 값보다 작은건'); a = pg.index('</div>', a) + len('</div>')
     pg = pg[:a] + '\n      ' + MEMO1 + pg[a:]
     b = pg.index('Cpk 자체는 커지게 된다.'); b = pg.index('</div>', b) + len('</div>')
@@ -37,6 +50,7 @@ def d24_fix_memos(pg):
 PAGES = {
  'd19': dict(pid='thein-day19', title='더인 교육 19일차', side='19일차', date='2026-11-27', cap='cap19.py',
    H2=["들어가며", "AI 반도체 패키징 2.5D/3D"], H3=[], INS=[], first='들어가며', drop=('<b>들어가며</b>',),
+   extra=d19_fix_memos,
    desc='더인 교육 19일차: 반도체 패키징 개요 — FOWLP, 2.5D/3D 패키징·하이브리드 본딩, 와이어 본딩·플립칩, 패키지 종류(DIP·TSOP), Back grinding, EMC 몰딩'),
  'd20': dict(pid='thein-day20', title='더인 교육 20일차', side='20일차', date='2026-11-30', cap=None,
    H2=["들어가며", "Flash memory의 한계"], H3=[], INS=[], first='들어가며', drop=('<b>들어가며</b>',),
