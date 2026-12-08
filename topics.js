@@ -197,7 +197,7 @@ window.SITE = {
       summary: "Plasma etching 원리(Chemical·Sputter·Ion Enhanced·Inhibitor·DRIE), 식각 장비 분류(CCP·MERIE·ICP·ECR·Helicon), RIE의 Self bias와 Blocking capacitor, Pulsed Plasma, Si·SiO₂·Si₃N₄ 식각 화학과 선택비, Loading effect·ARDE·Uniformity, ALE와 스터디 질문을 정리한 노트.",
       tags: ["더인 교육", "7일차", "Plasma", "Etch", "RIE", "CCP", "ICP", "MERIE", "ECR", "Helicon", "Pulsed Plasma", "선택비", "Loading effect", "ARDE", "Uniformity", "ALE", "Self bias"],
       date: "2026-11-10",
-      updated: "2026-11-19",
+      updated: "2026-12-08",
       notion: "https://app.notion.com/p/4146b8b7c6bb80979b63ec579225dff0"
     },
     {
@@ -293,7 +293,7 @@ window.SITE = {
       summary: "파이썬(Colab) 실습 안내, Print의 의미, 정올(jungol) 문제, 진수 표현을 정리한 노트.",
       tags: ["더인 교육", "17일차", "파이썬", "Colab", "Print", "정올", "진수 표현"],
       date: "2026-11-24",
-      updated: "2026-12-07",
+      updated: "2026-12-08",
       notion: "https://app.notion.com/p/4226b8b7c6bb805c8bcaedf909936703"
     },
     {
@@ -338,10 +338,10 @@ window.SITE = {
       title: "더인 교육 21일차 정리",
       short: "21일차",
       category: "더인 교육",
-      summary: "반도체 공정실습(서울테크노파크) 첫날: OM·WSI·SEM 측정, Dry/Wet Etching 패턴, Cu 확산방지막과 Hybrid Bonding 특허 정리, Dry Etching(ICP) 장비·진공·Pump·식각 레시피·MFC·APC·Wafer Cooling·ESC Chuck, Sputter를 정리한 노트.",
-      tags: ["더인 교육", "21일차", "공정실습", "서울테크노파크", "OM", "WSI", "SEM", "BSE", "SE", "Cu 확산방지막", "Hybrid Bonding", "특허", "Dry Etching", "ICP", "RIE", "진공", "Pump", "MFC", "APC", "Wafer Cooling", "ESC", "Sputter"],
+      summary: "반도체 공정실습(서울테크노파크) 첫날: OM·WSI·SEM 측정, Dry/Wet Etching 패턴, Cu 확산방지막과 Hybrid Bonding 특허 정리, Dry Etching(ICP) 장비·진공·Pump·식각 레시피·MFC·APC·Wafer Cooling·ESC Chuck, CCP와 ICP 비교, Sputter(Magnetron·Target·Ar·Ti 접착층)를 정리한 노트.",
+      tags: ["더인 교육", "21일차", "공정실습", "서울테크노파크", "OM", "WSI", "SEM", "BSE", "SE", "Cu 확산방지막", "Hybrid Bonding", "특허", "Dry Etching", "ICP", "RIE", "진공", "Pump", "MFC", "APC", "Wafer Cooling", "ESC", "Sputter", "CCP", "PVD", "Magnetron", "Target", "Seed Layer"],
       date: "2026-12-01",
-      updated: "2026-12-07",
+      updated: "2026-12-08",
       notion: "https://app.notion.com/p/4286b8b7c6bb809bb96df89174490ff3"
     },
     {
@@ -350,10 +350,10 @@ window.SITE = {
       title: "더인 교육 22일차 정리",
       short: "22일차",
       category: "더인 교육",
-      summary: "반도체 공정실습 둘째 날: Photolithography 단계별 진행(PR coating·PR 점도·Soft Bake·Photo Mask·I-Line 노광·현상·Inspection·Hard Bake)과 이론(HMDS·O₂ Plasma·PEB), 전해도금, Wet Etching을 정리한 노트.",
-      tags: ["더인 교육", "22일차", "공정실습", "Photolithography", "PR", "Spin Coating", "Edge bead", "Soft Bake", "Photo Mask", "I-Line", "Developer", "Hard Bake", "HMDS", "PEB", "전해도금", "Wet Etching"],
+      summary: "반도체 공정실습 둘째 날: Photolithography 단계별 진행(PR coating·PR 점도·Soft Bake·Photo Mask·I-Line 노광·현상·Inspection·Hard Bake)과 이론(HMDS·O₂ Plasma·PEB), Track 장비, 전해도금(O₂ Plasma 처리·알파 스텝), Wet Etching을 정리한 노트.",
+      tags: ["더인 교육", "22일차", "공정실습", "Photolithography", "PR", "Spin Coating", "Edge bead", "Soft Bake", "Photo Mask", "I-Line", "Developer", "Hard Bake", "HMDS", "PEB", "전해도금", "Wet Etching", "Track", "O₂ Plasma", "Alpha-Step", "Cu seed layer"],
       date: "2026-12-02",
-      updated: "2026-12-07",
+      updated: "2026-12-08",
       notion: "https://app.notion.com/p/42a6b8b7c6bb80d7ad91d6368752c754"
     },
     {

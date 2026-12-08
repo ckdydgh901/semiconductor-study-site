@@ -47,6 +47,30 @@ def d24_fix_memos(pg):
     b = pg.index('Cpk 자체는 커지게 된다.'); b = pg.index('</div>', b) + len('</div>')
     return pg[:b] + '\n      ' + MEMO2 + pg[b:]
 
+# 2026-12-08 재동기화: 21·22일차 원문에서 파서가 모르는 모양(### 제목, <h3> 블록, 첨부 파일, 캡션 있는 그림,
+# <p> 안의 MFC 그림, 파이프 표)을 변환기가 아는 모양으로 바꾼다. 여러 번 실행해도 같은 결과가 된다.
+def prep_raw(tag):
+    path = B.W + f'{tag}_raw.txt'
+    s = open(path, encoding='utf-8').read()
+    s = re.sub(r'^### ', '#### ', s, flags=re.M)
+    s = re.sub(r'^<h3>\n(.*?)\s*\n</h3>$', r'#### \1', s, flags=re.M)
+    s = re.sub(r'^<file source="[^"]*?name=([^"&]+)" />$', r'[첨부 파일: \1 — 파일은 노션 원본에 있음]', s, flags=re.M)
+    s = re.sub(r'^(<image source="[^"]+")>\n(?:(?!</image>).*\n)*?</image>$', r'\1 />', s, flags=re.M)
+    s = re.sub(r'^<p>\n(<b>MFC.*</b>)\n\n(<image [^\n]+/>)\n</p>$', r'\1\n\n\2', s, flags=re.M)
+    def table(m):
+        rows = [r.strip().strip('|').split('|') for r in m.group(0).strip().split('\n')]
+        out = ['<table>']
+        for k, r in enumerate(rows):
+            if k == 1: continue
+            out.append('<tr>')
+            for c in r: out += ['<td>', c.strip(), '</td>']
+            out.append('</tr>')
+        return '\n'.join(out + ['</table>']) + '\n'
+    s = re.sub(r'(?:^\|.*\|\n)+', table, s, flags=re.M)
+    # 질문 노트의 답 뒤에 이어지는 안내 줄(✅)은 질문 노트 밖의 필기다.
+    s = s.replace('<p />\n\n✅', '<p />\n\n<p />\n\n✅') if '<p />\n\n<p />\n\n✅' not in s else s
+    open(path, 'w', encoding='utf-8').write(s)
+
 PAGES = {
  'd19': dict(pid='thein-day19', title='더인 교육 19일차', side='19일차', date='2026-11-27', cap='cap19.py',
    H2=["들어가며", "AI 반도체 패키징 2.5D/3D"], H3=[], INS=[], first='들어가며', drop=('<b>들어가며</b>',),
@@ -61,13 +85,19 @@ PAGES = {
      "Oxford PlasmaPro 80 RIE", "Dry Etcher의 필수 요소 - Pumping system, Gas flow system, RF system, Temperature control system",
      "Dry etch의 메커니즘", "진공", "진공에 대한 추가적인 이해 (Gas Flow Type) - 반도체공정1",
      "각 진공 영역대 별로 어떤 Pump를 사용하는지 정리", "Etch 식각 레시피", "MFC (Mass Flow Controller)", "APC",
-     "Wafer Cooling", "Wafer Cooling이 필요한 이유", " ESC Chuck"],
-   INS=[], first='실습 조 편성과 Run sheet', drop=(),
+     "Wafer Cooling", "Wafer Cooling이 필요한 이유", " ESC Chuck", "다른 책의 설명", "CCP type vs ICP type",
+     "Plasma, Target", "Magnetron Sputtering - Magnetron", "Magnetron Sputtering - Target", "비활성 기체 종류와 Ar 사용 이유",
+     "Seed Layer Cu 증착하기 전에 Ti 증착하는 이유", "Sputter 장치를 부를 때"],
+   INS=[], first='실습 조 편성과 Run sheet', drop=(), prep=True,
    desc='더인 교육 21일차: 반도체 공정실습(서울테크노파크) — OM·WSI·SEM 측정, Cu 확산방지막과 Hybrid Bonding 특허 정리, Dry Etching(ICP) 장비·진공·MFC·APC·Wafer Cooling·ESC, Sputter'),
  'd22': dict(pid='thein-day22', title='더인 교육 22일차', side='22일차', date='2026-12-02', cap='cap22.py',
    H2=[], H3=["PR Data에 대한 정보", "PR coating 진행", "PR의 점도", "Release Time", "Soft Bake", "Photo Mask",
-     "I-Line (365nm) 광원 사용", "Developer", "Rinse & Dry", "Inspection", "Hard Bake", "Photo 공정을 진행할 때 필수와 선택"],
-   INS=[], first='B.D', drop=('B.D',),
+     "I-Line (365nm) 광원 사용", "Developer", "Rinse & Dry", "Inspection", "Hard Bake", "Photo 공정을 진행할 때 필수와 선택",
+     "Track 장비", "O₂ Plasma 처리", "잠깐 딴 얘기이지만 DISCO 사의 DGP 8760 장비를 보여주셨음",
+     "도금이 끝난 후 확인 중 (아마 광학현미경이지 않을까?)", "알파 스텝(Alpha-Step)", "전체 비교",
+     "Cu seed layer Wet Etching 할 때 전해도금한 Cu는 어떻게 되는가?"],
+   INS=[], first='B.D', drop=('B.D',), prep=True,
+   cm={"001c61f7cdb0": ["클로드야 이 메모 보면 나한테 해당 작업 해야한다고 말해줘야 한다!"]},
    desc='더인 교육 22일차: 반도체 공정실습 — Photolithography 단계별 진행(PR coating·Soft Bake·노광·현상·Inspection·Hard Bake)과 이론, 전해도금, Wet Etching'),
  'd24': dict(pid='thein-day24', title='더인 교육 24일차', side='24일차', date='2026-12-04', cap='cap24.py',
    H2=["공정능력", "의사결정 나무", "실험계획법 (DOE)", "오후 수업", "반응표면실험 ", "실습 1", "실습 2",
@@ -88,6 +118,7 @@ if __name__ == '__main__':
         cap = caps(p['cap']) if p['cap'] else {}
         if not p['cap'] and not os.path.exists(B.W + f'{tag}_meta.json'):
             json.dump([], open(B.W + f'{tag}_meta.json', 'w'))
-        G.build_page(tag, p['pid'], p['title'], p['side'], p['date'], '교육', {}, cap, S(p['H2']), S(p['H3']), p['INS'],
+        if p.get('prep'): prep_raw(tag)
+        G.build_page(tag, p['pid'], p['title'], p['side'], p['date'], '교육', p.get('cm', {}), cap, S(p['H2']), S(p['H3']), p['INS'],
                      p['first'], p['drop'], p['desc'])
         finish(p['pid'], p.get('extra'))

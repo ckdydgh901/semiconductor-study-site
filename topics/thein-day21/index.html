@@ -39,7 +39,7 @@
 
       <div class="toc-box">
         <b>목차</b>
-        <p><a href="#s1">실습 조 편성과 Run sheet</a> · <a href="#s2">OM, Nano contact 3D measurement (WSI), SEM</a> · <a href="#s3">Dry Etching (ICP)</a> · <a href="#s4">Sputter</a></p>
+        <p><a href="#s1">실습 조 편성과 Run sheet</a> · <a href="#s2">OM, Nano contact 3D measurement (WSI), SEM</a> · <a href="#s3">Dry Etching (ICP)</a> · <a href="#s4">Sputter (PVD)</a></p>
         <p class="meta small">[사용자 노트 필기] 표시 = 사용자가 노션에 직접 정리한 원본 노트(내용·말투·감상은 원문 그대로). [질문 노트] = 사용자의 질문과 답. [댓글] = 사용자가 노션에 남긴 댓글. 회색 캡션은 이미지 설명.</p>
       </div>
     </header>
@@ -114,6 +114,8 @@
         <p>- BSE는 숫자 3번이라고 되어있는 곳에서, 수업 때는 전자총 바로 밑에서?라고 얘기했던 것 같다.</p>
         <p>- SE 2차전자는 양극 Bias를 살짝 걸어주면 인력에 의해 수집할 수 있다 (휘핑 하는 기계 처럼 생긴 곳)</p>
         <p>- 전자빔에서 나오는 1차 전자가 영향을 받을 수 있다고 생각할 수 있지만 kV 단위라서 엄청 강해서 영향을 거의 주지 못한다.</p>
+      </div>
+      <div class="note"><b>[사용자 노트 필기]</b>
         <p>✅<b> 아래는 Dry Etching과 Wet Etching을 설명하기 위헤서이지 우리가 만들 패턴은 이 친구가 아니다</b></p>
         <p><b>&lt;Dry etching></b></p>
       </div>
@@ -316,16 +318,86 @@
       <figure><img src="images/fig34.jpg" width="1400" height="1050" alt="교재 — 기판 온도 효과: Surface texture에 대한 온도 효과" loading="lazy"><figcaption>교재 — 기판 온도 효과: Surface texture에 대한 온도 효과 (출처: 사용자 노션 캡처)</figcaption></figure>
 
       <h3 id="s3-12">ESC Chuck</h3>
-      <figure><img src="images/fig35.jpg" width="1400" height="1050" alt="교재 — Clamp or Electrostatic Chuck" loading="lazy"><figcaption>교재 — Clamp or Electrostatic Chuck (출처: 사용자 노션 캡처)</figcaption></figure>
-      <figure><img src="images/fig36.jpg" width="1400" height="1050" alt="교재 — Electrostatic Chuck 비교표와 흡착 원리" loading="lazy"><figcaption>교재 — Electrostatic Chuck 비교표와 흡착 원리 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 웨이퍼의 온도 상승은 균일도와 선택비에 영향을 미치고 공정 저해 요인이 되기 때문에 웨이퍼를 일정 온도로 유지하기 위한 방법이 필요핟</p>
+        <p>- 냉매를 사용해도 되지만, 고진공 일 때는 웨이퍼와 정전척 간에 열전도도가 우수한 He gas를 웨이퍼 뒷면으로 흘려준다.</p>
+        <p>- 웨이퍼가 He gas의 압력에 의해서 날라가면 안되기 때문에 정전기적 힘을 걸어서 고정한다.</p>
+      </div>
+      <figure><img src="images/fig35.jpg" width="1400" height="1867" alt="교재 — ESC(정전척): 웨이퍼 온도 유지, He 냉각, 정전척 구조" loading="lazy"><figcaption>교재 — ESC(정전척): 웨이퍼 온도 유지, He 냉각, 정전척 구조 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig36.jpg" width="1400" height="1867" alt="교재 — 정전척 설명과 Plasma Source에 따른 Etch 장비 구분" loading="lazy"><figcaption>교재 — 정전척 설명과 Plasma Source에 따른 Etch 장비 구분 (출처: 사용자 노션 캡처)</figcaption></figure>
+
+      <h3 id="s3-13">다른 책의 설명</h3>
+      <figure><img src="images/fig37.jpg" width="1400" height="1050" alt="교재 — Clamp or Electrostatic Chuck" loading="lazy"><figcaption>교재 — Clamp or Electrostatic Chuck (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- ESC 척을 이용할 수도 있지만 기존의 방식은 Clamp를 사용하는 방식이었다.</p>
+      </div>
+      <figure><img src="images/fig38.jpg" width="1400" height="1050" alt="교재 — Electrostatic Chuck 비교표와 흡착 원리" loading="lazy"><figcaption>교재 — Electrostatic Chuck 비교표와 흡착 원리 (출처: 사용자 노션 캡처)</figcaption></figure>
+
+      <h3 id="s3-14">CCP type vs ICP type</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 플라즈마의 밀도가 높아지고, 이온을 제어하기가 더 쉽기 때문에 ICP 방식을 많이 사용한다.</p>
+      </div>
     </section>
 
     <section>
-      <h2 id="s4">4. Sputter</h2>
+      <h2 id="s4">4. Sputter (PVD)</h2>
       <div class="note"><b>[사용자 노트 필기]</b>
         <p>- PVD 타겟이 절연체면 RF 를 써야하지. 금속이 부도체면 전기장이 끊기잖아 플라즈마는 전기가 흐르잖아. 쭉</p>
         <p>- 그럼에도 Ar<sup>+</sup>이 느리니까 (그러면 뭐가 타겟을 때리지? Sheath 영역에 의해 양이온이 때리지!)</p>
         <p>- Metal DC, 절연층은 RF 을 쓰게 된다!</p>
+      </div>
+
+      <h3 id="s4-1">Plasma, Target</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 플라즈마는 제 4의 상태라고 하는 이유는? 기체가 아닌 이유라면 전기적인 특성을 띠고 있기 때문이다. 한쪽으로 극성을 갖게 만들수가 있기 때문이다.</p>
+        <p>- Target은 Gun이라고도 불리고 Cathode라고 불리기도 한다. Gun은 타겟을 붙여 쓰는 장치 전체를 말한다고 한다.</p>
+      </div>
+
+      <h3 id="s4-2">Magnetron Sputtering - Magnetron</h3>
+      <figure><img src="images/fig39.jpg" width="1400" height="788" alt="Sputter 실습 — Magnetron 설명" loading="lazy"><figcaption>Sputter 실습 — Magnetron 설명 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 플라즈마는 전기장을 걸어주면 뜬다는 것은 확인할 수 있었다. 막 회전하면서 플라즈마가 떠있었다. (구리 sputtering 기준 청록색)</p>
+        <p>- 저 자석이 막 돌면서 자기장을 형성하니까 자력에 전자들이 갇히게 된다. 그러면 전자들이 Ar과 충돌할 확률이 엄청나게 높아지게 된다.</p>
+        <p>- 그러면 Ar<sup>+</sup>이 Target에 집중적으로 충돌할 수 있게 된다.</p>
+        <p>- 그러면 왜 저렇게 생겼는가? 한다면 최대한 회전하면서 Target을 균일하게 제거하게 하기 위함이다.</p>
+      </div>
+
+      <h3 id="s4-3">Magnetron Sputtering - Target</h3>
+      <figure><img src="images/fig40.jpg" width="1400" height="788" alt="Sputter 실습 — Target을 들고 설명 (Ti target)" loading="lazy"><figcaption>Sputter 실습 — Target을 들고 설명 (Ti target) (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- Tarrget의 모양은 매우 다양하고 크기는 각각이 다르다. 해당 사진 Ti target이다.</p>
+        <p>- Target을 사용하다보면 특정 부분들이 집중되어서 빵꾸가 난다. 통상 30%를 사용하고 70%를 버리게 된다.</p>
+        <p>- 이 때 뒤에 자석이 어떻게 생겼는지에 따라 Target을 얼마나 효율적으로 사용할 수 있는지가 결정된다.</p>
+      </div>
+
+      <h3 id="s4-4">비활성 기체 종류와 Ar 사용 이유</h3>
+      <figure><img src="images/fig41.jpg" width="1400" height="788" alt="Sputter 실습 — 비활성 기체 종류를 적으며 설명" loading="lazy"><figcaption>Sputter 실습 — 비활성 기체 종류를 적으며 설명 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- He, Ne, Ar, Kr, Xe, Rn, Og</p>
+        <p>- Og는 인위로 만들어야 함. Rn은 라돈으로 방사선 물질임.</p>
+        <p>- He, Ne은 애초에 이온화도 어려운데 (애초에 전자껍질 개수도 적으니), 이온화를 시켜도 질량이 작다.</p>
+        <p>- Kr, Xe는 이온화는 쉽지만 질량이 커서 증착 속도가 매우 빠르다. 그렇지만 사용하지 않는 것은 가격 때문이다.</p>
+        <p>- 그래서 Ar을 사용하는 것이다.</p>
+      </div>
+
+      <h3 id="s4-5">Seed Layer Cu 증착하기 전에 Ti 증착하는 이유</h3>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 구리는 절대 전공정에서 사용하는 물질이 아니었다. (과거에는)</p>
+        <p>- 구리는 자유전자가 너무 많기 때문에 사용하기도 하면서, 그렇기 때문에 전공정에서 사용하지 않는 것이다.</p>
+        <p>- 배선 라인이 작아지고 있고, 저항이 커지고, 열이 발생하고, 소비 전력 커지고 ….. 전체적으로 문제가 생기니까 결국은 전류가 잘 통한 구리가 필요해진 것이다.</p>
+        <p>- 그렇다고 금을 사용하기에는 너무 비싸다..</p>
+        <p>- Ti 을 사용하는 첫 번째 이유는 접착을 잘해주게 하기 위해서이다. 두 번째 이유는 Barrier 역할을 하게 하기 위해서이다.</p>
+        <p>- Si가 있는 상황에서 Cu가 만나게 된다면 Cu는 자유전자가 많아 다른 물질들에 영향을 주기 때문에 장벽이 있어야 한다.</p>
+      </div>
+
+      <h3 id="s4-6">Sputter 장치를 부를 때</h3>
+      <figure><img src="images/fig42.jpg" width="1400" height="788" alt="Sputter 실습 — 장비 구성(Load Lock · TM · PM)을 그려 설명" loading="lazy"><figcaption>Sputter 실습 — 장비 구성(Load Lock · TM · PM)을 그려 설명 (출처: 사용자 노션 캡처)</figcaption></figure>
+      <figure><img src="images/fig43.png" width="689" height="595" alt="클러스터 장비 구성도 — EFEM · Load-lock · Transfer Module · Process Module" loading="lazy"><figcaption>클러스터 장비 구성도 — EFEM · Load-lock · Transfer Module · Process Module (출처: 사용자 노션 캡처)</figcaption></figure>
+      <div class="note"><b>[사용자 노트 필기]</b>
+        <p>- 아래 그림은 내가 따로 찾은 것이다. 여기에서 Module과 Chamber의 개념. Load Lock의 개념 전부 이해하고 넘어가고 싶어서 준비해왔다.</p>
+        <p>- 일단 Chamber보다는 Module이 조금 더 큰 개념으로 파악된다. 그래서 PM(Process module), TM(Transfer Module)이라고 부르는게 더 맞는 것 같다. 그리고 그 중에서도 정말 챔버에서 공정이 일어나고 있는 공간을 Process chamber라고 부르는 것 같다.</p>
+        <p>- 그리고 Load Lock이 가장 외부에 있는 것인 줄 알았으나 그건 세대에 따라 다르다고 한다. 200mm 웨이퍼 시절에는 EFEM이라는게 따로 없고, 로드락에 웨이퍼 카세트를 통째로 넣었다고 한다. 현재는 Load-port가 생기고 자동화가 되어서 현재 구조가 된 것이다.</p>
+        <p class="sub">– 참고로 예전에는 카세트라고 했고, 300mm에서는 FOUP으로 바뀌었던 것 같다. 그리고 이런 설명할 때 OHT가 나왔고.</p>
       </div>
     </section>
 
