@@ -10,7 +10,7 @@
 
   /* ---------- Build TOC ---------- */
   var toc = document.getElementById('toc');
-  var heads = $$('.part-banner, h2, h3', $('.content'));
+  var heads = $$('.part-banner, h2, h3, h4', $('.content'));
   var html = '<ul>';
   var openH3 = false;
   heads.forEach(function (h) {
@@ -26,8 +26,8 @@
       if (n && n.querySelector('h3')) hasKids = true;
       if (hasKids) { html += '<ul class="toc-h3" data-parent="' + id + '">'; openH3 = true; }
       else html += '</li>';
-    } else if (h.tagName === 'H3') {
-      html += '<li><a href="#' + id + '" data-id="' + id + '">' + label + '</a></li>';
+    } else if (h.tagName === 'H3' || h.tagName === 'H4') {
+      html += '<li' + (h.tagName === 'H4' ? ' class="toc-h4"' : '') + '><a href="#' + id + '" data-id="' + id + '">' + label + '</a></li>';
     }
   });
   if (openH3) html += '</ul></li>';

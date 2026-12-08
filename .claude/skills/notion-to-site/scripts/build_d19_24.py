@@ -47,6 +47,24 @@ def d24_fix_memos(pg):
     b = pg.index('Cpk 자체는 커지게 된다.'); b = pg.index('</div>', b) + len('</div>')
     return pg[:b] + '\n      ' + MEMO2 + pg[b:]
 
+# 21일차 "자유전자" 필기: 원문은 그대로 두고 Claude 보충을 아래에 붙였다(2026-12-08 사용자 요청, 노션에도 같은 메모).
+# 노션의 메모 줄은 변환하면 필기 박스에 섞여 들어오므로 박스에서 빼고 [수정 메모] 박스로 넣는다.
+MEMO21 = ('<div class="note cmt"><b>[수정 메모]</b><p class="cmt-ctx">대상: “구리는 자유전자가 너무 많기 때문에 …”, “… Cu는 자유전자가 많아 …” '
+          '(위 필기는 그대로 두고 Claude가 덧붙임)</p>'
+          '<p>- 구리를 배선에 쓰는 이유가 전기가 잘 통해서(비저항이 낮음)인 것은 맞다. 다만 전공정에서 꺼린 주된 이유는 자유전자가 많아서가 아니라, '
+          'Cu가 Si와 SiO₂ 속으로 잘 확산하기 때문이다. Si에서는 깊은 에너지 준위(deep level)를 만들어 누설전류를 늘리고, 절연막에서는 Cu<sup>+</sup>가 '
+          '이동해 절연 특성을 떨어뜨린다. Dry Etch가 어려운 것도 이유 중 하나다.</p>'
+          '<p>- 장벽이 필요한 이유도 자유전자의 영향이 아니라 Cu의 확산을 막기 위해서다.</p></div>')
+
+def d21_fix_memos(pg):
+    i = pg.index('Cu는 자유전자가 많아')
+    end = pg.index('</div>', i)
+    box = re.sub(r'\n[ \t]*<p>[^\n]*\[수정 메모 · Claude 보충\].*', '\n      ', pg[i:end], flags=re.S)
+    pg = pg[:i] + box + pg[end:]
+    a = pg.index('</div>', i) + len('</div>')
+    nl = '\r\n' if '\r\n' in pg else '\n'
+    return pg[:a] + nl + '      ' + MEMO21 + pg[a:]
+
 # 2026-12-08 재동기화: 21·22일차 원문에서 파서가 모르는 모양(### 제목, <h3> 블록, 첨부 파일, 캡션 있는 그림,
 # <p> 안의 MFC 그림, 파이프 표)을 변환기가 아는 모양으로 바꾼다. 여러 번 실행해도 같은 결과가 된다.
 def prep_raw(tag):
@@ -71,6 +89,41 @@ def prep_raw(tag):
     s = s.replace('<p />\n\n✅', '<p />\n\n<p />\n\n✅') if '<p />\n\n<p />\n\n✅' not in s else s
     open(path, 'w', encoding='utf-8').write(s)
 
+# 노션 제목3은 대분류(h2), 제목4는 그 아래 단계(h3), 그 안의 굵은 소제목은 h4로 둔다(2026-12-08 사용자 지시).
+# prep_raw가 제목3·4를 모두 h2로 만들기 때문에, 제목4였던 절(sub)을 앞 절에 합치고 id·번호·상단 목차를 다시 매긴다.
+def nest_levels(pg, sub):
+    nl = '\r\n' if '\r\n' in pg else '\n'
+    secs = list(re.finditer(r'[ \t]*<section>.*?</section>', pg, flags=re.S))
+    head = pg[:secs[0].start()]; tail = pg[secs[-1].end():]
+    groups = []
+    for m in secs:
+        body = m.group(0)
+        title = re.sub(r'^\d+\. ', '', re.search(r'<h2 id="[^"]+">(.*?)</h2>', body).group(1))
+        if title in sub:
+            inner = body[body.index('<section>') + len('<section>'):body.rindex('</section>')]
+            inner = re.sub(r'<h3 id="[^"]+">(.*?)</h3>', r'<h4 id="x">\1</h4>', inner)
+            inner = re.sub(r'<h2 id="[^"]+">.*?</h2>', lambda _: f'<h3 id="x">{title}</h3>', inner)
+            prev = groups[-1]
+            groups[-1] = prev[:prev.rindex('</section>')].rstrip() + nl + inner.rstrip() + nl + '    </section>'
+        else:
+            groups.append(body)
+    out, links = [], []
+    for n, g in enumerate(groups, 1):
+        k = [0, 0]
+        def number(m):
+            lv, text = int(m.group(1)), m.group(2)
+            if lv == 2:
+                text = re.sub(r'^\d+\. ', '', text); links.append(f'<a href="#s{n}">{text}</a>')
+                return f'<h2 id="s{n}">{n}. {text}</h2>'
+            if lv == 3:
+                k[0] += 1; k[1] = 0
+                return f'<h3 id="s{n}-{k[0]}">{text}</h3>'
+            k[1] += 1
+            return f'<h4 id="s{n}-{k[0]}-{k[1]}">{text}</h4>'
+        out.append(re.sub(r'<h([234]) id="[^"]+">(.*?)</h\1>', number, g))
+    head = re.sub(r'<p><a href="#s1">.*?</p>', lambda _: '<p>' + ' · '.join(links) + '</p>', head, count=1)
+    return head + (nl + nl).join(out) + tail
+
 PAGES = {
  'd19': dict(pid='thein-day19', title='더인 교육 19일차', side='19일차', date='2026-11-27', cap='cap19.py',
    H2=["들어가며", "AI 반도체 패키징 2.5D/3D"], H3=[], INS=[], first='들어가며', drop=('<b>들어가며</b>',),
@@ -88,7 +141,7 @@ PAGES = {
      "Wafer Cooling", "Wafer Cooling이 필요한 이유", " ESC Chuck", "다른 책의 설명", "CCP type vs ICP type",
      "Plasma, Target", "Magnetron Sputtering - Magnetron", "Magnetron Sputtering - Target", "비활성 기체 종류와 Ar 사용 이유",
      "Seed Layer Cu 증착하기 전에 Ti 증착하는 이유", "Sputter 장치를 부를 때"],
-   INS=[], first='실습 조 편성과 Run sheet', drop=(), prep=True,
+   INS=[], first='실습 조 편성과 Run sheet', drop=(), prep=True, extra=d21_fix_memos,
    desc='더인 교육 21일차: 반도체 공정실습(서울테크노파크) — OM·WSI·SEM 측정, Cu 확산방지막과 Hybrid Bonding 특허 정리, Dry Etching(ICP) 장비·진공·MFC·APC·Wafer Cooling·ESC, Sputter'),
  'd22': dict(pid='thein-day22', title='더인 교육 22일차', side='22일차', date='2026-12-02', cap='cap22.py',
    H2=[], H3=["PR Data에 대한 정보", "PR coating 진행", "PR의 점도", "Release Time", "Soft Bake", "Photo Mask",
@@ -98,6 +151,7 @@ PAGES = {
      "Cu seed layer Wet Etching 할 때 전해도금한 Cu는 어떻게 되는가?"],
    INS=[], first='B.D', drop=('B.D',), prep=True,
    cm={"001c61f7cdb0": ["클로드야 이 메모 보면 나한테 해당 작업 해야한다고 말해줘야 한다!"]},
+   extra=lambda pg: nest_levels(pg, ["Photo 공정 단계별 진행", "Photo 공정 이론 정리", "고찰 - 일단 PPT에 있고, 시간되면 마저 정리하기"]),
    desc='더인 교육 22일차: 반도체 공정실습 — Photolithography 단계별 진행(PR coating·Soft Bake·노광·현상·Inspection·Hard Bake)과 이론, 전해도금, Wet Etching'),
  'd24': dict(pid='thein-day24', title='더인 교육 24일차', side='24일차', date='2026-12-04', cap='cap24.py',
    H2=["공정능력", "의사결정 나무", "실험계획법 (DOE)", "오후 수업", "반응표면실험 ", "실습 1", "실습 2",
